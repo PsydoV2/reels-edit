@@ -1,6 +1,6 @@
 {
   "name": "Studio",
-  "about": "The default. Electric blue on dark footage, Inter with an Instrument Serif italic accent, soft captions that rise out of a blur.",
+  "about": "The default. Electric blue on dark footage, Inter with a Helvetica Neue italic accent, soft captions that rise out of a blur.",
   "colors": {
     "accent": "#3D7BFF",
     "accent_text": "#78A6FF",
@@ -12,10 +12,10 @@
   "fonts": {
     "sans": "Inter",
     "sans_weights": [500, 600, 700, 800],
-    "accent": "Instrument Serif",
+    "accent": "Helvetica Neue",
     "accent_italic": true,
     "accent_weight": 400,
-    "accent_scale": 1.42,
+    "accent_scale": 1.05,
     "mono": "JetBrains Mono",
     "mono_weights": [500, 700]
   },

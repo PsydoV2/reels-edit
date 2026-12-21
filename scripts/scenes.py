@@ -16,7 +16,7 @@ CSS = '''
 .tkg{position:absolute;inset:0;background:radial-gradient(ellipse 85% 40% at 50% 0%,rgba(__ACCRGB__,.15),rgba(__ACCRGB__,0) 70%),radial-gradient(rgba(255,255,255,.05) 1.6px,transparent 1.7px) 0 0/34px 34px}
 .ab{position:absolute}
 .tki{display:inline-block;opacity:0}
-.tkh{font-family:"__SANS__",sans-serif;font-weight:600;font-size:58px;white-space:nowrap}
+.tkh{font-family:__SANSSTACK__;font-weight:600;font-size:58px;white-space:nowrap}
 .tkh .sf{font-size:1.42em;margin-left:.15em}
 '''
 

@@ -36,7 +36,7 @@ All times are reel seconds; get them from `r.at("spoken phrase", after=0, end=Fa
 
 **Logos:** they resolve from `$P/assets/logos`, then `$REELS_GFX/_library/logos`. Aliases: sheets, drive, docs, workspace, ads, gemini. One-colour Simple Icons SVGs get their brand colour from `BRAND_HEX`. For a missing logo, run `fetch_logo.py <slug>` and check the result looks right. Use real logos for every tool, site or product the speaker names, and for the best-known examples of a category they describe ("video editors": Premiere Pro, DaVinci Resolve, CapCut). If Simple Icons has no mark (some brands were removed there), the script falls back to the site's favicon; if that is low-res or wrong, find the official press-kit mark and ask the user before downloading it.
 
-**New figure:** build it with `raw()` in the same language (glass card or no container, one accent colour, a living detail, a sans label). Use the brand tokens in its HTML and CSS (`__ACC__`, `__ACC2__`, `rgba(__ACCRGB__,.4)`, `"__SANS__"`), so it follows the brand. Once the creator likes it, promote it into reelkit as a method with its own SFX, and list it here.
+**New figure:** build it with `raw()` in the same language (glass card or no container, one accent colour, a living detail, a sans label). Use the brand tokens in its HTML and CSS (`__ACC__`, `__ACC2__`, `rgba(__ACCRGB__,.4)`, `__SANSSTACK__`, `__ACCENTSTACK__`), so it follows the brand. Once the creator likes it, promote it into reelkit as a method with its own SFX, and list it here.
 
 ## Screens (screenshots and screen recordings)
 
