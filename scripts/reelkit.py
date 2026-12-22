@@ -663,10 +663,10 @@ __FONTLINK__
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
-#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:"__SANS__",sans-serif;color:#fff;-webkit-font-smoothing:antialiased}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:__SANSSTACK__;color:#fff;-webkit-font-smoothing:antialiased}
 .abs{position:absolute}
-.tx{font-family:"__SANS__",sans-serif;font-weight:600;letter-spacing:-.015em;text-shadow:0 2px 18px rgba(0,0,0,.55),0 1px 3px rgba(0,0,0,.45)}
-.sf{font-family:"__SERIF__",serif;font-style:italic;font-weight:400;color:__ACC2__;text-shadow:0 2px 18px rgba(0,0,0,.5),0 1px 2px rgba(0,0,0,.35)}
+.tx{font-family:__SANSSTACK__;font-weight:600;letter-spacing:-.015em;text-shadow:0 2px 18px rgba(0,0,0,.55),0 1px 3px rgba(0,0,0,.45)}
+.sf{font-family:__ACCENTSTACK__;font-style:italic;font-weight:400;color:__ACC2__;text-shadow:0 2px 18px rgba(0,0,0,.5),0 1px 2px rgba(0,0,0,.35)}
 .mono{font-family:"__MONO__",monospace}
 .hd{line-height:1.08}.hd.wrap{white-space:normal}.hd > span + span{margin-left:.2em}
 .shade{position:absolute;pointer-events:none;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.6),rgba(0,0,0,.32) 55%,rgba(0,0,0,0));filter:blur(22px);z-index:-1}
@@ -696,10 +696,10 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
 /* captions: the "soft" style by default (each word rises out of a blur as it is spoken, keywords in the accent
    font); brand.py adds the brand's size, weight and caption style after this */
 .cap{position:absolute;left:30px;right:30px;text-align:center;opacity:0;z-index:30;
-  font-family:"__SANS__";font-weight:600;font-size:70px;line-height:1.1;letter-spacing:-.01em;white-space:nowrap;
+  font-family:__SANSSTACK__;font-weight:600;font-size:70px;line-height:1.1;letter-spacing:-.01em;white-space:nowrap;
   text-shadow:0 2px 16px rgba(0,0,0,.6),0 0 2px rgba(0,0,0,.55),0 1px 1px rgba(0,0,0,.35)}
 .cw{display:inline-block;opacity:0}
-.ck2{font-family:"__SERIF__",serif;font-style:italic;font-weight:400;font-size:1.3em;line-height:.85;color:__ACC2__;letter-spacing:0}
+.ck2{font-family:__ACCENTSTACK__;font-style:italic;font-weight:400;font-size:1.3em;line-height:.85;color:__ACC2__;letter-spacing:0}
 /* tiles */
 .tilew{display:flex;flex-direction:column;align-items:center}
 .app{background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 14px 34px rgba(0,0,0,.35),inset 0 0 0 1px rgba(0,0,0,.06)}

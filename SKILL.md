@@ -39,7 +39,7 @@ Read `reference/style.md` before designing.
    - **Real logos** whenever the speaker names a tool, site or product, and for the best-known examples of a category they describe.
 4. **Reaction GIFs** on punchlines and pain lines, 1-3 per reel, via the Giphy API (needs the user's free key).
 5. **Captions always on**, styled by the brand:
-   - `soft`: words rise out of a blur, keywords in the accent font;
+   - `soft`: words rise out of a blur, keywords in the accent font (studio: italic Helvetica Neue, `"Helvetica Neue", Helvetica, Arial, sans-serif`);
    - `bold`: big caps that pop;
    - `box`: karaoke, the spoken word on an accent box.
 6. **Camera:**
@@ -49,7 +49,7 @@ Read `reference/style.md` before designing.
 7. **Full-screen scenes** (`scripts/scenes.py`): 2-3 times in a longer reel, take the whole frame to explain a process with shapes, logos and text while the voice carries on.
 8. **Screens:** when the speaker names a site, an article or one of their own screens, capture it and show it with zooms, highlights, circles and focus blur (`reference/screens.md`).
 9. **Sound:** quiet UI effects (pops, dings, ticks, whooshes) from the sound library, or built-in synth sounds until it's filled. Music only when asked. Final mix at -14 LUFS (`reference/sound.md`).
-10. **Brand:** colours, fonts and caption style come from a brand file. Five presets ship in `brands/`; make one per creator with `reference/brand.md`.
+10. **Brand:** colours, fonts and caption style come from a brand file. Five presets ship in `brands/`; make one per creator with `reference/brand.md`. The default `studio` preset uses Inter with an italic Helvetica Neue accent (`"Helvetica Neue", Helvetica, Arial, sans-serif`).
 
 ## Pipeline
 
@@ -90,7 +90,7 @@ A style is a `Reel` subclass that changes the layout hooks in `reelkit.py` (`ban
 
 - **Keep a profile** in `$REELS_HOME/notes.md`: who they are, their niche and audience, the brand file, words to spell right (`r.spell`), and every note they've given, as "their words → the rule that came out of it". Read it before every edit, and let it override the defaults in `reference/style.md`. It lives in the workspace, never in this skill.
 - **Render one reel first** and wait for notes before batching the rest. Notes often arrive as long voice-note style messages. Pull out every concrete note and confirm each one is fixed.
-- **Ask before** downloads (GIFs, footage, sounds, fonts outside Google Fonts) and before any paid generation. Logos of tools the speaker names come from Simple Icons via `fetch_logo.py`; check each one looks right.
+- **Ask before** downloads (GIFs, footage, sounds, fonts outside Google Fonts and the system faces Helvetica Neue, Helvetica and Arial) and before any paid generation. Logos of tools the speaker names come from Simple Icons via `fetch_logo.py`; check each one looks right.
 - **Keys** (GIPHY_API_KEY) are the user's to add, in `~/.config/reels-studio.env`. Never ask for a key in chat.
 - **Privacy:** nothing private on screen (emails, phone numbers, customer names, addresses, revenue, keys) unless the creator says it's fine.
 - **Truth:** captions say what was said, and on-screen claims never go beyond the speaker's words.

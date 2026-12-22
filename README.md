@@ -24,7 +24,7 @@ bash ~/.claude/skills/reels-studio/scripts/setup.sh
 Then ask Claude Code: "make reels from ~/Movies/my-video.mp4". It reads `SKILL.md` and runs the pipeline.
 
 ## Brands
-Colours, fonts and caption style live in a brand file. Five presets ship in `brands/`: `studio` (default), `bold`, `minimal`, `warm` and `neon`. Write your own in a few lines (`reference/brand.md`):
+Colours, fonts and caption style live in a brand file. Five presets ship in `brands/`: `studio` (default: Inter with an italic Helvetica Neue accent), `bold`, `minimal`, `warm` and `neon`. Write your own in a few lines (`reference/brand.md`):
 ```json
 {"name": "My Brand", "extends": "studio", "colors": {"accent": "#FF3B6B", "accent_text": "#FF7A97"}, "captions": {"style": "box"}}
 ```

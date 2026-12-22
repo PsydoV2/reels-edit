@@ -16,6 +16,7 @@ Fields (anything left out comes from the studio preset):
   colors.marker        the highlighter on screenshots
   fonts.sans / sans_weights           every label, title and caption (a Google Fonts family)
   fonts.accent / accent_italic / accent_weight / accent_scale   the one accent phrase in a title or hook
+                                       Helvetica Neue is a system font: "Helvetica Neue", Helvetica, Arial, sans-serif
   fonts.mono / mono_weights           code windows and URLs
   captions.style       soft (words rise out of a blur, keywords in the accent font) | bold (big caps, words pop) |
                        box (karaoke: the spoken word sits on an accent box)
@@ -63,10 +64,26 @@ def _rgb(hexc):
     return ",".join(str(int(h[i:i + 2], 16)) for i in (0, 2, 4))
 
 
+# System sans faces are already on the machine. Google Fonts has no Helvetica Neue, and a missing family
+# makes the whole CSS request fail, so these never go in the Google Fonts link.
+SYSTEM_SANS = {
+    "Helvetica Neue": '"Helvetica Neue", Helvetica, Arial, sans-serif',
+    "Helvetica": "Helvetica, Arial, sans-serif",
+    "Arial": "Arial, Helvetica, sans-serif",
+}
+
+
+def css_stack(name, generic="sans-serif"):
+    """CSS font-family value for a brand font name."""
+    if name in SYSTEM_SANS: return SYSTEM_SANS[name]
+    return f'"{name}", {generic}'
+
+
 def font_link(b):
     f = b["fonts"]
     fams = []
     def fam(name, weights=None, italic=False):
+        if name in SYSTEM_SANS: return
         n = name.replace(" ", "+")
         w = sorted(set(weights or [400]))
         if italic: fams.append(f"family={n}:ital,wght@" + ";".join([f"0,{x}" for x in w] + [f"1,{x}" for x in w]))
@@ -74,6 +91,7 @@ def font_link(b):
     fam(f["sans"], f.get("sans_weights", [500, 600, 700, 800]))
     if f["accent"] != f["sans"]: fam(f["accent"], [f.get("accent_weight", 400)], f.get("accent_italic", True))
     if f["mono"] not in (f["sans"], f["accent"]): fam(f["mono"], f.get("mono_weights", [500, 700]))
+    if not fams: return ""
     return ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
             f'<link href="https://fonts.googleapis.com/css2?{"&".join(fams)}&display=block" rel="stylesheet">')
 
@@ -87,16 +105,20 @@ def tokens(b):
         "__ACC__": c["accent"], "__ACC2__": c["accent_text"], "__ACCL__": c["accent_light"],
         "__ONACC__": c["on_accent"], "__OK__": c["success"],
         "__SANS__": f["sans"], "__SERIF__": f["accent"], "__MONO__": f["mono"],
+        "__SANSSTACK__": css_stack(f["sans"], "sans-serif"),
+        "__ACCENTSTACK__": css_stack(f["accent"], "sans-serif" if f["accent"] in SYSTEM_SANS or f["accent"] == f["sans"] else "serif"),
     }
 
 
 def apply(text, b):
-    for k, v in tokens(b).items(): text = text.replace(k, v)
+    # Longest keys first: __ACC__ is a prefix of __ACCENTSTACK__, __SANS__ of __SANSSTACK__.
+    for k, v in sorted(tokens(b).items(), key=lambda kv: len(kv[0]), reverse=True):
+        text = text.replace(k, v)
     return text
 
 
 def accent_scale(b):
-    return float(b["fonts"].get("accent_scale", 1.42))
+    return float(b["fonts"].get("accent_scale", 1.05))
 
 
 # ---------- caption styles ----------
@@ -131,10 +153,10 @@ def caption_css(b):
            f'.sf{{font-style:{"italic" if b["fonts"].get("accent_italic", True) else "normal"};font-weight:{b["fonts"].get("accent_weight", 400)}}}']
     if st == "bold":
         css.append('.cap .cw{margin:0 .05em}.cap{letter-spacing:0;line-height:1.04;text-shadow:0 4px 0 rgba(0,0,0,.45),0 0 22px rgba(0,0,0,.55),0 1px 2px rgba(0,0,0,.6)}'
-                   '.ck2{font-family:"__SANS__",sans-serif;font-style:normal;font-weight:900;font-size:1.08em;line-height:1;color:__ACC2__;letter-spacing:0}')
+                   '.ck2{font-family:__SANSSTACK__;font-style:normal;font-weight:900;font-size:1.08em;line-height:1;color:__ACC2__;letter-spacing:0}')
     elif st == "box":
         css.append('.cap{line-height:1.25}.cap .cw{padding:.02em .16em .06em;border-radius:.2em;margin:0 -.04em}'
-                   '.ck2{font-family:"__SANS__",sans-serif;font-style:normal;font-weight:inherit;font-size:1em;line-height:inherit;color:__ACC2__;letter-spacing:inherit}')
+                   '.ck2{font-family:__SANSSTACK__;font-style:normal;font-weight:inherit;font-size:1em;line-height:inherit;color:__ACC2__;letter-spacing:inherit}')
     else:
         if not b["fonts"].get("accent_italic", True):
             css.append(f'.ck2{{font-style:normal;font-weight:{b["fonts"].get("accent_weight", 400)}}}')

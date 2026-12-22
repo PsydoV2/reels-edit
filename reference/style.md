@@ -44,7 +44,7 @@ Coordinates are CSS px on a 1080x1920 composition. The implementation is `script
 - Nothing smaller than 28 px. If it would be, the figure is too dense: cut items.
 - **Caption chunks:** 1-3 words, broken at punctuation and at pauses over 0.45 s. Keywords (the `keywords=` list) and numbers get the accent treatment of the caption style.
 - **Caption styles** (set in the brand):
-  - `soft`: each word is hidden until its onset, then rises out of a blur; keywords in the accent font. Calm, cinematic.
+  - `soft`: each word is hidden until its onset, then rises out of a blur; keywords in the accent font (studio: italic Helvetica Neue). Calm, cinematic.
   - `bold`: caps, each word pops in with an overshoot; keywords in a heavier weight and the accent colour. Loud.
   - `box`: the whole line shows, and the word being spoken sits on an accent box (karaoke). Easy to follow with the sound off.
 - No em or en dashes in on-screen text, no chrome gradients, no stamps.

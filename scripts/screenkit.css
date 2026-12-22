@@ -5,7 +5,7 @@
   box-shadow:0 50px 110px rgba(0,0,0,.55),0 16px 36px rgba(0,0,0,.35),0 0 0 1px rgba(255,255,255,.12)}
 .sk-bar{position:absolute;left:0;right:0;top:0;height:var(--bar);display:flex;align-items:center;gap:8px;padding:0 18px;z-index:2;
   background:linear-gradient(180deg,#2c2c31,#202024);border-bottom:1px solid rgba(255,255,255,.07);
-  font-family:"__SANS__",sans-serif;font-weight:500;font-size:15px;color:rgba(255,255,255,.74)}
+  font-family:__SANSSTACK__;font-weight:500;font-size:15px;color:rgba(255,255,255,.74)}
 .sk-bar i{width:12px;height:12px;border-radius:50%;background:#ff5f57;flex:none}
 .sk-bar i:nth-of-type(2){background:#febc2e}
 .sk-bar i:nth-of-type(3){background:#28c840}
