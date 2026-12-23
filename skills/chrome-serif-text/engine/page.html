@@ -1,0 +1,215 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+@font-face{font-family:"IT";src:url("assets/fonts/InterTight-Variable.ttf");font-weight:100 900}
+@font-face{font-family:"DD";src:url("assets/fonts/PlayfairDisplay-Italic.woff2") format("woff2");font-style:italic;font-weight:400}
+html,body{margin:0;background:#000}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:#2a2019;font-family:"IT",sans-serif}
+.lay{position:absolute;inset:0}
+#cam{position:absolute;inset:0;transform-origin:50% 44%}
+#cam video{position:absolute;left:0;top:0;width:1080px;height:1920px;display:block}
+.clip{position:absolute}
+#dots{position:absolute;inset:0;opacity:.16;mix-blend-mode:soft-light;
+  background-image:radial-gradient(circle,rgba(255,240,225,.9) 1.3px,transparent 1.9px);background-size:11px 11px;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 38%,transparent 62%);mask-image:linear-gradient(180deg,#000 0%,#000 38%,transparent 62%)}
+#back{position:absolute;inset:0}
+/* b-roll cards behind the speaker */
+.bc{position:absolute;width:300px;height:640px;border-radius:30px;overflow:hidden;
+  box-shadow:0 30px 60px rgba(40,20,5,.35);
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 62%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 62%,transparent 100%)}
+.bc img{width:100%;height:100%;object-fit:cover;display:block}
+/* lockups */
+.lock{position:absolute;left:0;top:0;width:1080px;height:0;display:none}
+.big{position:absolute;left:0;width:1080px;text-align:center;font-family:"DD",serif;font-style:italic;font-weight:400;
+  line-height:1;white-space:nowrap;filter:drop-shadow(0 8px 16px rgba(45,25,10,.32))}
+.lt{display:inline-block;background:linear-gradient(180deg,#e9e6e1 0%,#ffffff 18.7%,#c9c5bf 33.6%,#6e6a66 39%,#a8a49f 43.7%,#f4f2ee 56.2%,#ffffff 65.6%,#b9b4ad 78%,#b9b4ad 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .015em .28em;margin:0 -.015em -.28em} /* the bottom padding keeps descenders (p, y, g) inside the chrome */
+.sm{position:absolute;font-weight:500;font-size:40px;color:#fff;white-space:nowrap;text-shadow:0 2px 10px rgba(40,20,5,.45)}
+/* bars + graph behind the speaker */
+.bar{position:absolute;bottom:820px;width:86px;border-radius:14px 14px 4px 4px;transform-origin:50% 100%;
+  background:linear-gradient(180deg,rgba(255,255,255,.92) 0%,rgba(255,250,244,.62) 55%,rgba(255,248,240,0) 100%);
+  box-shadow:0 0 30px rgba(255,255,255,.18)}
+#graph{position:absolute;left:0;top:0;width:1080px;height:1920px;display:none}
+/* front */
+#front{position:absolute;inset:0}
+.side{position:absolute;right:110px;text-align:right;font-weight:500;font-size:40px;color:#fff;white-space:nowrap;display:none;
+  text-shadow:0 2px 12px rgba(30,15,5,.6)}
+.chip{position:absolute;display:none;align-items:center;gap:18px;height:84px;padding:0 30px 0 14px;border-radius:24px;
+  background:linear-gradient(180deg,rgba(46,40,38,.72),rgba(18,16,16,.78));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 0 1.5px rgba(255,255,255,.12),0 18px 40px rgba(20,10,4,.45);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.chip .ic{display:flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:16px;
+  background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.05));box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.chip .tx{font-weight:600;font-size:36px;color:#fff;white-space:nowrap;letter-spacing:0}
+.chip.ticker{background:repeating-linear-gradient(90deg,rgba(18,16,16,.80) 0 7px,rgba(44,40,38,.74) 7px 11px)}
+.ok{position:absolute;right:-16px;top:-20px;width:44px;height:44px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 6px 14px rgba(0,0,0,.35)}
+#conf{position:absolute;inset:0}
+.cf{position:absolute;left:0;top:0;width:12px;height:22px;border-radius:2px;display:none}
+/* full screen b-roll card */
+#card{position:absolute;inset:0;display:none;overflow:hidden;background:#0b0705}
+#cshade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,7,4,.55) 0%,rgba(12,7,4,.05) 40%,rgba(12,7,4,.1) 62%,rgba(12,7,4,.7) 100%)}
+#note{position:absolute;left:150px;top:470px;width:780px;height:150px;box-sizing:border-box;display:flex;align-items:center;gap:26px;padding:0 34px 0 24px;border-radius:38px;
+  background:linear-gradient(180deg,rgba(58,50,46,.62),rgba(26,22,20,.70));-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 0 0 1.5px rgba(255,255,255,.12),0 30px 60px rgba(0,0,0,.45)}
+#note .ic{display:flex;align-items:center;justify-content:center;width:88px;height:88px;border-radius:24px;background:#ff6a1f;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+#note .nt{flex:1;display:flex;flex-direction:column;gap:6px}
+#note b{font-weight:600;font-size:42px;color:#fff}#note span{font-weight:400;font-size:32px;color:rgba(255,255,255,.7)}
+#note em{font-style:normal;font-size:30px;color:rgba(255,255,255,.6);align-self:flex-start;margin-top:34px}
+#cardimg{position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;transform-origin:50% 45%}
+#card .lock{display:block}
+#grade{position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(120% 75% at 50% 45%,rgba(0,0,0,0) 58%,rgba(30,14,4,.22) 100%)}
+.burn{position:absolute;inset:0;z-index:9;mix-blend-mode:screen;pointer-events:none}
+.burn video{position:absolute;left:0;top:0;width:1080px;height:1920px;display:block}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="__END__" data-width="1080" data-height="1920">
+<div id="cam">
+  <video id="plate" class="clip" src="assets/v/plate.mp4" muted playsinline data-start="0" data-duration="__END__" data-media-start="0" data-track-index="1"></video>
+  <div id="dots"></div>
+  <div id="back" data-layout-allow-overlap>
+    __CARDS__
+    <div id="bars"></div>
+    <svg id="graph" viewBox="0 0 1080 1920"><defs>
+      <linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6a1f" stop-opacity=".30"/><stop offset="1" stop-color="#ff6a1f" stop-opacity="0"/></linearGradient>
+      <clipPath id="gclip"><rect id="gcr" x="0" y="0" width="0" height="1920"/></clipPath></defs>
+      <g clip-path="url(#gclip)"><path id="garea" fill="url(#ga)"/></g>
+      <path id="gglow" fill="none" stroke="#ff8a4a" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" opacity=".35" style="filter:blur(10px)"/>
+      <path id="gline" fill="none" stroke="#ffb27f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle id="gdot" r="11" fill="#fff"/></svg>
+    __LOCKS__
+  </div>
+  <video id="cut" class="clip" src="assets/v/cut.webm" muted playsinline data-start="0" data-duration="__END__" data-media-start="0" data-track-index="2"></video>
+</div>
+<div id="front" data-layout-allow-overlap>
+  __SIDE__
+  __CHIPS__
+  <div id="conf"></div>
+</div>
+__CARD__
+<div id="grade"></div>
+__BURNS__
+__AUD__
+</div>
+<script>
+const EV=__EV__;
+const FR=1001/30000,END=EV.END,DY=EV.DY,[CIN,COUT]=EV.card?[EV.card.in,EV.card.out]:[1e9,1e9],
+  OUT0=EV.open?EV.open.out:-9,BI=EV.bars?EV.bars.in:1e9,BO=EV.bars?EV.bars.out:1e9,GI=EV.graph?EV.graph.in:1e9;
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),P=(t,a,d)=>cl((t-a)/d);
+const io=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,oc=x=>1-Math.pow(1-x,3),ic=x=>x*x*x;
+const ob=x=>{const c1=1.5,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const hash=n=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+const $=s=>document.querySelector(s);
+function show(el,on,d='block'){const v=on?d:'none';if(el.style.display!==v)el.style.display=v}
+function burnFade(id,t0){const e=document.getElementById(id);return t=>{e.style.opacity=(1-P(t,t0,.16)).toFixed(3)}}
+__FADES__
+/* layout of the lockups: big word centred on the wall above the head, its baseline just under the top of the hair (BASE comes from the baked face) */
+const BASE=EV.BASE, MAXW=800;
+const LK=EV.LOCK.map(a=>{const el=document.getElementById(a[0]);return{el,big:el.querySelector('.big'),sm:el.querySelector('.sm'),
+  lt:[...el.querySelectorAll('.lt')],ts:a[3],tb:a[4],to:a[5],pos:a[6],seed:a[0].charCodeAt(1)}});
+function layoutLock(L,size,base){L.big.style.fontSize=size+'px';
+  let w=L.big.firstChild?[...L.lt].reduce((s,e)=>s+e.getBoundingClientRect().width,0):0;
+  if(w>MAXW){size=size*MAXW/w;L.big.style.fontSize=size+'px';w=MAXW}
+  L.big.style.top=(base-size*.86)+'px';L.size=size;L.w=w;
+  const x0=540-w/2,x1=540+w/2,smw=L.sm.getBoundingClientRect().width;
+  if(L.pos==='tl'){L.sm.style.left=Math.max(110,Math.min(x0+size*.18,980-smw))+'px';L.sm.style.top=(base-size*.86-34)+'px'}
+  else{L.sm.style.left=Math.min(x1-smw*.55,930-smw)+'px';L.sm.style.top=(base-size*.86+size*.02)+'px'}}
+const SD=EV.SIDE.map((a,i)=>{const d=document.createElement('div');d.className='side';d.textContent=a[0];d.style.top=(960+DY)+'px';
+  $('#front').appendChild(d);return{el:d,ti:a[1],to:a[2]}});
+const CH=EV.CHIPS.map(a=>{const el=document.getElementById(a[0]);el.style.top=(a[6]+(a[1]==='chip'?DY:0))+'px';if(a[5]>=0)el.style.left=a[5]+'px';else{el.style.left='540px';el.dataset.center=1}return{el,kind:a[1],ti:a[3],to:a[4],
+  tx:el.querySelector('.tx'),ok:el.querySelector('.ok')}});
+/* bars: rise one after another behind the speaker (plan "bars") */
+const BH=[180,250,210,0,0,330,290],BX=[86,206,326,0,0,668,788];
+const BARS=[];[0,1,2,5,6].forEach((k,i)=>{const d=document.createElement('div');d.className='bar';d.style.left=BX[k]+'px';d.style.height=BH[k]+'px';d.style.bottom=(820-DY)+'px';
+  $('#bars').appendChild(d);BARS.push({el:d,i})});
+/* line graph: rises left to right across the wall, behind the speaker */
+const GP=[];for(let i=0;i<=60;i++){const x=-20+i*(1120/60),u=i/60;
+  const y=DY+1040-420*Math.pow(u,1.6)+34*Math.sin(u*9.5)*(1-u*.6)+18*Math.sin(u*23.0+1.3)*(1-u);GP.push([x,y])}
+const gd='M'+GP.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L');
+$('#gline').setAttribute('d',gd);$('#gglow').setAttribute('d',gd);$('#garea').setAttribute('d',gd+' L1100 1300 L-20 1300 Z');
+const GL=$('#gline').getTotalLength();['#gline','#gglow'].forEach(s=>{$(s).style.strokeDasharray=GL;});
+/* confetti */
+const CF=[];const CC=['#f6c453','#ffd98a','#ff6a1f','#fff3d6','#e9a93a'];
+for(let i=0;i<70;i++){const d=document.createElement('div');d.className='cf';d.style.background=CC[i%5];
+  const s=.55+hash(i*3.1)*.7;d.style.width=(12*s).toFixed(1)+'px';d.style.height=(22*s).toFixed(1)+'px';$('#conf').appendChild(d);
+  CF.push({el:d,x:80+hash(i*1.7)*920,t0:(EV.confetti==null?1e9:EV.confetti)+hash(i*5.3)*.55,v:260+hash(i*7.9)*260,sw:20+hash(i*2.2)*40,r:hash(i*9.1)*360,vr:200+hash(i*4.4)*500,y0:-60-hash(i*6.6)*500})}
+/* camera */
+/* one slow push per stretch of the film (plan "camera"); the finale (graph) adds a longer push and a small lift */
+function camS(t){const c=EV.camera.find(k=>t>=k.from&&t<k.to)||EV.camera[EV.camera.length-1];
+  let s=c.s0+(c.s1-c.s0)*io(P(t,c.from,c.to-c.from));
+  if(t>=GI-.2)s+=.05*oc(P(t,GI-.16,.9))+.02*io(P(t,GI+.8,Math.max(.1,END-GI-.8)));return s}
+function camY(t){return t>=GI-.2?-26*oc(P(t,GI-.16,.9)):0}
+/* letters: blur up in, blur out */
+function drawLock(L,t,ts,tb,to){
+  const on=t>=ts-.05&&t<to+.4;show(L.el,on);if(!on)return;
+  const out=P(t,to,.3),eo=ic(out);
+  L.lt.forEach((e,i)=>{const p=P(t,tb-.06+i*.035,.42),e1=oc(p);
+    e.style.opacity=(cl(p*1.6)*(1-out)).toFixed(3);
+    e.style.transform=`translateY(${((1-e1)*36-eo*24).toFixed(1)}px) scale(${(1.12-.12*e1+.06*eo).toFixed(4)})`;
+    e.style.filter=(p<1||out>0)?`blur(${((1-e1)*14+eo*12).toFixed(2)}px)`:'none'});
+  const ps=P(t,ts,.34),es=oc(ps);L.sm.style.opacity=(cl(ps*1.8)*(1-out)).toFixed(3);
+  L.sm.style.transform=`translateY(${((1-es)*14-eo*10).toFixed(1)}px)`;L.sm.style.filter=(ps<1||out>0)?`blur(${((1-es)*6+eo*6).toFixed(2)}px)`:'none'}
+function render(t){
+  /* camera on the plate, the wall graphics and the cutout together */
+  $('#cam').style.transform=`translateY(${camY(t).toFixed(2)}px) scale(${camS(t).toFixed(5)})`;
+  const inCard=t>=CIN&&t<COUT+.02;
+  /* b-roll cards: rise in, drift up and away */
+  if(EV.open)EV.open.images.forEach((_,i)=>{const e=$('#bc'+i);const p=P(t,i*.09,.7),e1=oc(p),out=io(P(t,OUT0+i*.05,.42));
+    show(e,t<OUT0+.64);e.style.opacity=(cl(p*1.5)*(1-out)).toFixed(3);
+    e.style.transform=`translateY(${((1-e1)*120-out*140+(i===1?-8:0)*e1).toFixed(1)}px) scale(${(.94+.06*e1).toFixed(4)})`;
+    e.style.filter=(p<1||out>0)?`blur(${((1-e1)*10+out*14).toFixed(2)}px)`:'none'});
+  LK.forEach(L=>drawLock(L,t,L.ts,L.tb,L.to));
+  /* side words */
+  SD.forEach(s=>{const on=t>=s.ti-.05&&t<s.to+.3;show(s.el,on);if(!on)return;const p=P(t,s.ti,.3),e=oc(p),out=P(t,s.to,.24);
+    s.el.style.opacity=(cl(p*1.8)*(1-out)).toFixed(3);s.el.style.transform=`translateY(${((1-e)*14-out*10).toFixed(1)}px)`;
+    s.el.style.filter=(p<1||out>0)?`blur(${((1-e)*6+out*6).toFixed(2)}px)`:'none'});
+  /* chips: scale up out of a blur, text types on, out the same way */
+  CH.forEach(c=>{const on=t>=c.ti-.02&&t<c.to+.32;show(c.el,on,'flex');if(!on)return;
+    const p=P(t,c.ti,.5),e=ob(p),out=io(P(t,c.to,.28));
+    c.el.style.opacity=(cl(p*2.2)*(1-out)).toFixed(3);
+    const dx=c.kind==='chip'?(1-oc(p))*60:c.kind==='ticker'?-(1-oc(p))*60:0;
+    c.el.style.transform=`translateX(${(c.el.dataset.center?-c.w/2:0)+dx}px) scale(${(.82+.18*e-.06*out).toFixed(4)})`;
+    c.el.style.filter=(p<1||out>0)?`blur(${((1-oc(p))*10+out*10).toFixed(2)}px)`:'none';
+    const n=c.tx.dataset.full||(c.tx.dataset.full=c.tx.textContent);const k=Math.round(n.length*P(t,c.ti+.1,.016*n.length));c.tx.textContent=n.slice(0,Math.max(0,k));
+    if(c.ok){const q=P(t,c.ti+.38,.3);c.ok.style.transform=`scale(${ob(q).toFixed(3)})`;c.ok.style.opacity=cl(q*3).toFixed(3)}});
+  /* bars */
+  const bOn=t>=BI-.1&&t<BO+.5;show($('#bars'),bOn);
+  if(bOn)BARS.forEach(b=>{const p=P(t,BI+b.i*.13,.62),out=io(P(t,BO+b.i*.03,.32));
+    b.el.style.transform=`scaleY(${(oc(p)*(1-out)).toFixed(4)})`;b.el.style.opacity=(cl(p*3)*(1-out)).toFixed(3)});
+  /* graph */
+  const gOn=t>=GI;show($('#graph'),gOn);
+  if(gOn){const p=io(P(t,GI+.1,1.55));const L=GL*p;$('#gline').style.strokeDashoffset=(GL-L).toFixed(1);$('#gglow').style.strokeDashoffset=(GL-L).toFixed(1);
+    const pt=$('#gline').getPointAtLength(Math.max(.1,L));$('#gdot').setAttribute('cx',pt.x.toFixed(1));$('#gdot').setAttribute('cy',pt.y.toFixed(1));
+    $('#gdot').style.opacity=(p>0&&p<1?1:p>=1?1-P(t,GI+1.7,.3):0).toFixed(3);$('#gcr').setAttribute('width',Math.max(0,pt.x+10).toFixed(1));
+    $('#graph').style.opacity=cl(P(t,GI,.2)).toFixed(3)}
+  /* confetti */
+  CF.forEach(c=>{const u=t-c.t0;const on=u>0&&u<3.2;show(c.el,on);if(!on)return;
+    const y=c.y0+c.v*u+120*u*u,x=c.x+c.sw*Math.sin(u*3+c.r);
+    c.el.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${(c.r+c.vr*u).toFixed(1)}deg) scaleX(${Math.cos(u*6+c.r).toFixed(3)})`;
+    c.el.style.opacity=(1-P(u,2.4,.8)).toFixed(3)});
+  /* the b-roll card: in out of a blurred push, slow push, out into the burn */
+  show($('#card'),inCard);
+  if(inCard){const p=P(t,CIN,.36),e=oc(p),out=io(P(t,COUT-.2,.2));
+    $('#card').style.opacity=(cl(p*1.6)*(1-out)).toFixed(3);
+    $('#cardimg').style.transform=`scale(${(1.18-.18*e+.05*io(P(t,CIN,COUT-CIN))+.12*out).toFixed(4)})`;
+    $('#cardimg').style.filter=(p<1||out>0)?`blur(${((1-e)*18+out*16).toFixed(2)}px)`:'none';
+    const LC=CL;drawLock(LC,t,EV.card.t_after,EV.card.t_big,COUT-.12);
+    const pn=P(t,CIN+.28,.55),en=ob(pn),no=io(P(t,COUT-.2,.18));$('#note').style.opacity=(cl(pn*2.2)*(1-no)).toFixed(3);
+    $('#note').style.transform=`translateY(${((1-oc(pn))*-90).toFixed(1)}px) scale(${(.9+.1*en).toFixed(4)})`;
+    $('#note').style.filter=(pn<1||no>0)?`blur(${((1-oc(pn))*10+no*10).toFixed(2)}px)`:'none';
+    const pt=P(t,EV.card.t_before,.3);$('#LCt').style.opacity=(cl(pt*1.8)*(1-P(t,COUT-.12,.2))).toFixed(3)}
+  BF.forEach(f=>f(t));
+}
+let CL;
+window.__hf=window.__hf||{};window.__hf.buildReady=window.__hf.buildReady||{};
+window.__hf.buildReady.main=(async()=>{await document.fonts.load('italic 200px DD');await document.fonts.load('500 40px IT');await document.fonts.load('600 36px IT');
+  LK.forEach(L=>{L.el.style.display='block';layoutLock(L,320,BASE);L.el.style.display='none'});
+  const c=$('#LC');if(c){CL={el:c,big:c.querySelector('.big'),sm:$('#LCs'),lt:[...c.querySelectorAll('.lt')],pos:'tl'};
+  $('#card').style.display='block';CL.big.style.fontSize='270px';CL.big.style.top=(1440-270*.86)+'px';
+  const w=CL.lt.reduce((s,e)=>s+e.getBoundingClientRect().width,0);
+  $('#LCs').style.left=(540+w/2-190)+'px';$('#LCs').style.top='1500px';$('#LCt').style.left=(540-w/2+40)+'px';$('#LCt').style.top=(1440-270*.86-4)+'px';$('#card').style.display='none'}
+  CH.forEach(c=>{show(c.el,true,'flex');c.w=c.el.getBoundingClientRect().width;show(c.el,false)});
+  const o={_p:0,get p(){return this._p},set p(v){this._p=v;render(v*END)}};
+  const tl=gsap.timeline({paused:true});tl.fromTo(o,{p:0},{p:1,duration:END,ease:'none'},0);o.p=0;
+  window.__timelines=window.__timelines||{};window.__timelines.main=tl})();
+</script></body></html>

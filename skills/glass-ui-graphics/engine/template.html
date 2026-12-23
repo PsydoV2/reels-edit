@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+/* ===== glass-ui-graphics kit (engine/kit.css): type, studio, glass objects, colour world, burns. Scene-specific CSS goes below it. ===== */
+__KIT_CSS__
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="__END__" data-width="1080" data-height="1920">
+
+<!-- ============ STARTER SCENES: replace the words, times and objects; keep the scene shapes ============ -->
+
+<!-- S1  hook: navy studio, the speaker in front of an orange glass phone, the first words on the phone; the island turns into a comet -->
+<div id="s1" class="scene" data-layout-allow-overflow data-layout-allow-overlap><div class="in" id="s1z"><div class="in" id="s1in" style="transform-origin:50% 46%">
+  <div class="bd"></div>
+  <div class="in" id="s1ph" style="transform-origin:540px 900px">
+    <div class="phglow"></div>
+    <div class="phone"></div>
+    <div class="island" id="s1isl"></div>
+    <svg class="dd" style="left:0;top:0" width="1080" height="1920" viewBox="0 0 1080 1920"><path id="s1sq" d="M500 412 C 516 392, 538 356, 534 376 C 530 400, 520 418, 532 416 C 548 412, 566 364, 562 386 C 558 406, 552 420, 564 416 C 574 412, 580 404, 590 394" pathLength="1" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/></svg>
+    <div class="row lt" id="s1a" style="top:470px;font-size:80px"><span class="w">First </span><span class="w">few </span><span class="w">words</span></div>
+    <div class="row hv" id="s1k" style="top:556px;font-size:220px">hook</div>
+    <div class="row lt" id="s1b" style="top:790px;font-size:62px"><span class="w">rest </span><span class="w">of </span><span class="w">the </span><span class="w">line</span></div>
+  </div>
+  <div class="in" id="s1orn" style="transform-origin:540px 800px">
+    <div class="btn" id="s1btn"><svg width="42" height="42" viewBox="0 0 42 42"><path d="M8 22 L17 31 L34 11" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="otile" id="s1tile"><svg width="72" height="66" viewBox="0 0 72 66"><path d="M6 24 h12 l26 -16 v50 l-26 -16 h-12 z" fill="#fff"/><path d="M14 44 l4 16 h9 l-4 -16" fill="#fff"/><path d="M54 22 q8 11 0 22 M61 14 q14 19 0 38" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/></svg></div>
+  </div>
+  <div class="in" id="s1sub" style="transform-origin:540px 1500px">
+    <div class="seat"></div>
+    <div class="cutw"><div class="fl">
+      <video id="s1v" class="clip" src="assets/v/cut.webm" muted playsinline data-start="0" data-duration="__S1DUR__" data-media-start="0" data-track-index="3"></video>
+    </div></div>
+  </div>
+  <svg class="dd" style="left:0;top:0" width="1080" height="1920" viewBox="0 0 1080 1920">
+    <path id="s1cm" d="M604 308 L 440 308 C 300 308, 176 300, 118 410 C 52 536, 30 900, 64 1180 C 96 1420, 290 1590, 560 1566 C 800 1544, 1010 1450, 1260 1350" fill="none" stroke="#fff" stroke-width="40" stroke-linecap="round" style="opacity:0;filter:drop-shadow(0 0 10px rgba(255,255,255,.55))"/>
+  </svg>
+</div></div></div>
+
+<!-- S2  graphic only: one dark glass tile, the sentence inside it word by word, the mark changes on the word that turns the line -->
+<div id="s2" class="scene" data-layout-allow-overflow data-layout-allow-overlap>
+  <div class="dk"></div><div class="dkred" id="s2red"></div>
+  <div class="in" id="s2x" style="transform-origin:540px 920px"><div class="in" id="s2in" style="transform-origin:540px 920px">
+    <div class="streak" id="s2st"></div>
+    <div class="tile" id="s2tile">
+      <div class="redf" id="s2tr"></div>
+      <svg class="dd" id="s2ic" style="left:162px;top:112px" width="300" height="300" viewBox="0 0 300 300">
+        <line id="s2l1" x1="122" y1="222" x2="244" y2="92" stroke="#fff" stroke-width="30" stroke-linecap="round"/>
+        <line id="s2l2" x1="60" y1="160" x2="122" y2="222" stroke="#fff" stroke-width="30" stroke-linecap="round"/>
+      </svg>
+      <div class="cap2" id="s2ca" style="top:462px"><span class="w">the </span><span class="w">next </span><span class="w">sentence </span><span class="w">goes </span><span class="w">here</span></div>
+    </div>
+  </div></div>
+</div>
+
+<!-- S3  studio again, no phone: a small line, then the big word, then a thought bubble -->
+<div id="s3" class="scene" data-layout-allow-overflow data-layout-allow-overlap><div class="in" id="s3in" style="transform-origin:50% 50%">
+  <div class="bd"></div>
+  <div class="in" id="s3tx" style="transform-origin:540px 700px">
+    <div class="row lt" id="s3a" style="top:364px;font-size:54px"><span class="w">and </span><span class="w">the </span><span class="w">line </span><span class="w">ends </span><span class="w">on</span></div>
+    <div class="row hv" id="s3k1" style="top:444px;font-size:214px">one</div>
+    <div class="row hv" id="s3k2" style="top:624px;font-size:214px">idea</div>
+    <div class="bub" id="s3d2" style="left:268px;top:484px;width:15px;height:15px"></div>
+    <div class="bub" id="s3d1" style="left:236px;top:452px;width:27px;height:27px"></div>
+    <div class="bub big" id="s3bb" style="left:118px;top:350px;width:116px;height:116px"><span class="emo">💡</span></div>
+  </div>
+  <div class="in" id="s3sub" style="transform-origin:540px 1500px">
+    <div class="seat"></div>
+    <div class="cutw"><div class="fl">
+      <video id="s3v" class="clip" src="assets/v/cut.webm" muted playsinline data-start="__C2__" data-duration="__S3DUR__" data-media-start="__C2__" data-track-index="3"></video>
+    </div></div>
+  </div>
+</div></div>
+
+<!-- ============ film burn (a light leak over the dissolve), then sound ============ -->
+__BURN__
+<audio id="vo" class="clip" src="assets/audio/voice.wav" data-start="0" data-duration="__VOICE__" data-track-index="20" data-volume="1"></audio>
+__MUSIC__
+<audio id="fx00" class="clip" src="assets/audio/whoosh_soft.wav" data-start="0.000" data-duration="0.90" data-track-index="22" data-volume="0.22"></audio>
+<audio id="fx01" class="clip" src="assets/audio/whoosh1.wav" data-start="__WH1__" data-duration="0.90" data-track-index="24" data-volume="0.32"></audio>
+<audio id="fx02" class="clip" src="assets/audio/whoosh_soft.wav" data-start="__WH2__" data-duration="0.90" data-track-index="22" data-volume="0.30"></audio>
+<audio id="fx03" class="clip" src="assets/audio/pop1.wav" data-start="__POP__" data-duration="0.26" data-track-index="25" data-volume="0.42"></audio>
+</div>
+
+<script>
+(function () {
+  const END = __END__;
+/* ===== glass-ui-graphics kit (engine/kit.js) ===== */
+__KIT_JS__
+
+  /* ===== the film: scene times, scene changes, then each scene ===== */
+  const C1 = F(__C1F__), C2 = F(__C2F__);              // first frame of scene 2 and scene 3
+  win(1, 0, C1 + XD); win(2, C1, C2 + XD); win(3, C2, null);
+  xfade(2, C1); xfade(3, C2);
+  __TAIL__
+
+  // S1  hook: pull back out of blur, words on the voice, the island becomes a comet, push into the button
+  openIn("#s1in");
+  drift("#s1ph", 0, C1, 1.0, 1.035); drift("#s1orn", 0, C1, 0.985, 1.075); drift("#s1sub", 0, C1, 1.0, 1.02);
+  gsap.set("#s1tile", { rotation: -14 });
+  tl.fromTo("#s1tile", { rotation: -24, y: 30 }, { rotation: -14, y: 0, duration: 0.5, ease: "power3.out" }, 0);
+  tl.fromTo("#s1btn", { x: -60 }, { x: 0, duration: 0.5, ease: "power3.out" }, 0);
+  draw("#s1sq", 0.03, 0.34);
+  wds("#s1a", [0.05, 0.30, 0.50], { b: 14 });
+  big("#s1k", 0.70, { d: 0.3, b: 30 });
+  wds("#s1b", [1.00, 1.15, 1.30, 1.45]);
+  tl.set("#s1isl", { opacity: 0 }, F(33)); comet("#s1cm", F(33), C1);
+  pushInto("#s1z", C1, [239, 730], [540, 920], { scale: 3 });      // the check button travels to where the tile sits
+
+  // S2  the tile grows out of the push; words inside it; the check opens into a cross as everything turns red
+  meet("#s2tile", C1);
+  tl.fromTo("#s2st", { scaleX: 1, opacity: 1 }, { scaleX: 0, opacity: 0.2, duration: 16 * FR, ease: "power2.inOut" }, C1);
+  drift("#s2in", C1, C2, 1.0, 1.07);
+  tl.fromTo("#s2ic", { rotation: -32, transformOrigin: "50% 50%" }, { rotation: 0, duration: 0.7, ease: "power3.out" }, C1);
+  wds("#s2ca", [C1 + 0.2, C1 + 0.45, C1 + 0.7, C1 + 1.0, C1 + 1.2], { b: 9, y: 4, d: 0.15 });
+  const TURN = C1 + 1.6;                                           // the word that turns the line
+  tl.to("#s2l1", { attr: { x1: 84, y1: 216, x2: 216, y2: 84 }, duration: 0.34, ease: "back.out(1.7)" }, TURN);
+  tl.to("#s2l2", { attr: { x1: 84, y1: 84, x2: 216, y2: 216 }, duration: 0.34, ease: "back.out(1.7)" }, TURN);
+  tl.to(["#s2l1", "#s2l2"], { stroke: "#ff1a1a", duration: 0.3, ease: "none" }, TURN);
+  tl.fromTo("#s2ic", { rotation: 0 }, { rotation: 90, duration: 0.5, ease: "back.out(1.4)", immediateRender: false }, TURN);
+  tl.to(["#s2tr", "#s2red"], { opacity: 1, duration: 0.5, ease: "power1.out" }, TURN + 0.05);
+  tl.to("#s2tile", { borderColor: "rgba(214,22,28,0.92)", duration: 0.45, ease: "power1.out" }, TURN + 0.05);
+  sOut("#s2x", C2);
+
+  // S3  studio: focus in, small line, the big word, the bubble
+  sIn("#s3in", C2);
+  drift("#s3tx", C2, END, 1.0, 1.035); drift("#s3sub", C2, END, 1.0, 1.055);
+  wds("#s3a", [C2 + 0.3, C2 + 0.42, C2 + 0.55, C2 + 0.75, C2 + 0.9]);
+  big("#s3k1", C2 + 1.1); big("#s3k2", C2 + 1.4, { d: 0.36 });
+  bubble("#s3d2", "#s3d1", "#s3bb", C2 + 1.7);
+
+  tl.set({}, {}, END);
+  window.__timelines = window.__timelines || {};
+  window.__timelines["main"] = tl;
+  tl.seek(0);
+})();
+</script>
+</body>
+</html>

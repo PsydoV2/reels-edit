@@ -1,0 +1,2 @@
+Every sound in this folder was made in code for this repo (reels-shared/tools/make_sounds.py). Free to use, also in
+commercial videos. Swap in your own licensed sounds by saving them under the same file names.

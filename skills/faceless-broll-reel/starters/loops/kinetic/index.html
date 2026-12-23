@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=720, height=1280" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script src="assets/ae-motion.js"></script>
+    <style>
+      @font-face { font-family: 'Inter Tight'; src: url('assets/fonts/InterTight-Variable.ttf'); font-weight: 100 900; }
+      @font-face { font-family: 'Inter'; src: url('assets/fonts/Inter-Variable.ttf'); font-weight: 100 900; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 720px; height: 1280px; overflow: hidden; background: #0E0F12; }
+      #root { position: relative; width: 720px; height: 1280px; overflow: hidden; background: #0E0F12; }
+      .scene { position: absolute; inset: 0; overflow: hidden; }
+      #sa, #sb, #sd { background: #0E0F12; }
+      #sc { background: #ff6a1f; }
+      .big { position: absolute; left: 48px; font: 800 206px/1 'Inter Tight', sans-serif; letter-spacing: -0.055em; color: #fff; white-space: nowrap; }
+      #l1 { top: 250px; } #l2 { top: 462px; } #l3 { top: 690px; }
+      .barw { position: relative; display: inline-block; transform: rotate(-2deg); padding: 0 0.12em 0.06em; }
+      #bar { position: absolute; inset: 0.04em 0 -0.02em; background: #ff6a1f; border-radius: 0.14em; transform-origin: 0 50%; transform: scaleX(0); box-shadow: 0 18px 40px rgba(0,0,0,.35); }
+      #w3 { position: relative; color: #0E0F12; display: inline-block; }
+      #d3 { display: inline-block; }
+      #trace { position: absolute; left: 0; top: 0; width: 720px; height: 1280px; overflow: visible; }
+      #trace path { fill: none; stroke: #ff6a1f; stroke-width: 9; stroke-linecap: round; }
+      .lede { position: absolute; left: 50px; font: 500 70px/1 'Inter Tight', sans-serif; letter-spacing: -0.04em; color: rgba(255,255,255,.62); }
+      #b1 { top: 330px; }
+      #sw { position: absolute; left: 46px; top: 420px; font: 800 150px/1.05 'Inter Tight', sans-serif; letter-spacing: -0.055em; color: #fff; white-space: nowrap; }
+      #floor { position: absolute; left: 50px; right: 50px; top: 1010px; height: 3px; border-radius: 2px; background: rgba(255,255,255,.22); }
+      #ball { position: absolute; left: 315px; top: 920px; width: 90px; height: 90px; border-radius: 50%; background: #ff6a1f; transform-origin: 50% 100%; }
+      #ck { position: absolute; left: 50px; top: 250px; font: 700 26px/1 'Inter Tight', sans-serif; letter-spacing: .22em; text-transform: uppercase; color: rgba(14,15,18,.72); }
+      #num { position: absolute; right: 60px; top: 300px; font: 800 400px/1 'Inter Tight', sans-serif; letter-spacing: -0.06em; color: #0E0F12; font-variant-numeric: tabular-nums; text-align: right; }
+      #lab { position: absolute; left: 50px; top: 730px; font: 700 62px/1.08 'Inter Tight', sans-serif; letter-spacing: -0.04em; color: #0E0F12; }
+      #graph { position: absolute; left: 0; top: 0; width: 720px; height: 1280px; overflow: visible; }
+      #graph path { fill: none; stroke: #0E0F12; stroke-width: 7; stroke-linecap: round; }
+      #axis { stroke: rgba(14,15,18,.3) !important; stroke-width: 3 !important; }
+      #fdot { position: absolute; left: 0; top: 0; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; background: #0E0F12; box-shadow: 0 0 0 8px rgba(14,15,18,.14); }
+      #mo { position: absolute; left: 44px; top: 480px; font: 800 196px/1 'Inter Tight', sans-serif; letter-spacing: -0.06em; color: #fff; white-space: nowrap; }
+      #md { display: inline-block; color: #ff6a1f; }
+      #dsub { position: absolute; left: 52px; top: 760px; font: 500 52px/1.15 'Inter Tight', sans-serif; letter-spacing: -0.035em; color: rgba(255,255,255,.62); }
+      #dwrap { position: absolute; inset: 0; }
+      #ck, #lab, #dsub { visibility: hidden; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="8" data-width="720" data-height="1280" data-fps="30">
+      <div id="sa" class="scene">
+        <svg id="trace" viewBox="0 0 720 1280"><path id="tp" d="M-20 1120 C 200 1120, 300 960, 420 980 S 640 1080, 760 900" /></svg>
+        <div id="l1" class="big">Make</div>
+        <div id="l2" class="big">it</div>
+        <div id="l3" class="big"><span class="barw"><i id="bar"></i><span id="w3">move</span></span><span id="d3">.</span></div>
+      </div>
+      <div id="sb" class="scene">
+        <div id="b1" class="lede">Built with</div>
+        <div id="sw">springs.</div>
+        <div id="floor"></div>
+        <div id="ball"></div>
+      </div>
+      <div id="sc" class="scene">
+        <div id="ck">Every second</div>
+        <div id="num">0</div>
+        <div id="lab">frames, each one<br>eased by hand.</div>
+        <svg id="graph" viewBox="0 0 720 1280">
+          <path id="axis" d="M60 1150 L660 1150" />
+          <path id="curve" d="M60 1150 C 330 1150, 390 960, 660 960" />
+        </svg>
+        <div id="fdot"></div>
+      </div>
+      <div id="sd" class="scene">
+        <div id="dwrap">
+          <div id="mo"><span id="mw">Motion</span><span id="md">.</span></div>
+          <div id="dsub">Written in code.</div>
+        </div>
+      </div>
+    </div>
+    <script>
+      (function () {
+        function build() {
+          const { keys, slam, textRange, highlight, trim, cut, swap, settle, tx, odometer, follow, flip, react, finish } = AE;
+          const tl = gsap.timeline({ paused: true });
+
+          // A: three words punch in, the third lands in an orange bar; an orange trace runs underneath.
+          trim(tl, '#tp', 0.05, 0.75, { end: [0, 1], ease: 'kit.land' });
+          trim(tl, '#tp', 0.55, 0.7, { start: [0, 1], ease: 'kit.leave' });
+          slam(tl, '#l1', 0.2);
+          slam(tl, '#l2', 0.62);
+          tl.set('#l3', { autoAlpha: 0 }, 0); tl.set('#l3', { autoAlpha: 1 }, 1.0);
+          highlight(tl, '#bar', 1.0, { from: 'left' });
+          textRange(tl, '#w3', 1.06, 0.55, { by: 'chars', from: { yPercent: 118, rotation: 8 }, origin: '0% 100%', width: 0.5, shape: 'kit.land' });
+          keys(tl, '#d3', { y: [[1.38, -260], [1.78, 0, settle('easings.inQuad', 0.4, { freq: 3.2, decay: 8 })]], opacity: [[1.37, 0], [1.38, 1, 'hold']] });
+
+          // A -> B: whip up.
+          tx.whip(tl, { out: '#sa', in: '#sb', at: 2.4, dir: 'up', duration: 0.5 });
+
+          // B: the word swaps on a steady count; a ball drops and settles on the floor.
+          swap(tl, '#sw', [{ t: 3.0, text: 'mattes.' }, { t: 3.55, text: 'cameras.' }, { t: 4.1, text: 'shaders.' }]);
+          keys(tl, '#ball', {
+            y: [[2.55, -980], [3.05, 0, settle('easings.inQuad', 0.5, { freq: 3.0, decay: 7 })]],
+            scaleY: [[3.04, 1], [3.1, 0.82, 'ae.punch'], [3.4, 1, 'spring(0.4,0.55)']],
+            scaleX: [[3.04, 1], [3.1, 1.12, 'ae.punch'], [3.4, 1, 'spring(0.4,0.55)']],
+          }, { smear: { max: 24 } });
+
+          // B -> C: the ball opens into an orange world.
+          tx.iris(tl, { in: '#sc', out: '#sb', at: 4.75, x: 360, y: 965, r0: 45, duration: 0.6 });
+          tl.set('#sb', { autoAlpha: 0 }, 5.4);
+
+          // C: a counter spins to 60 while a speed curve draws and a dot rides it.
+          cut(tl, '#ck', 4.95);
+          odometer(tl, '#num', { from: 0, to: 60, at: 4.9, duration: 1.1, ease: 'kit.glide' });
+          cut(tl, '#lab', 5.25);
+          trim(tl, '#axis', 5.0, 0.5, { end: [0, 1], ease: 'kit.land' });
+          trim(tl, '#curve', 5.15, 0.8, { end: [0, 1], ease: 'kit.land' });
+          tl.set('#fdot', { autoAlpha: 0 }, 0); tl.set('#fdot', { autoAlpha: 1 }, 5.35);
+          follow(tl, '#fdot', '#curve', 5.35, 0.95, { ease: 'ae.easy' });
+
+          // C -> D: a 3D flip.
+          tx.flip(tl, { out: '#sc', in: '#sd', at: 6.45, axis: 'y', duration: 0.6 });
+
+          // D: the word hinges up, the orange full stop drops in, then everything leaves for the loop.
+          flip(tl, '#mw', 6.6, { by: 'chars', spread: 0.3 });
+          tl.set('#md', { autoAlpha: 0 }, 0); tl.set('#md', { autoAlpha: 1 }, 6.98);
+          keys(tl, '#md', { y: [[6.98, -320], [7.36, 0, settle('easings.inQuad', 0.38, { freq: 3.4, decay: 9 })]] }, { smear: { max: 16 } });
+          cut(tl, '#dsub', 6.95 + react(2));
+          keys(tl, '#dwrap', { y: [[7.62, 0], [7.92, -70, 'kit.leave']], opacity: [[7.62, 1], [7.9, 0, 'kit.leave']] });
+
+          finish(tl, 'main', 8);
+          window.__timelines = window.__timelines || {};
+          window.__timelines['main'] = tl;
+        }
+        const fonts = document.fonts ? Promise.all([
+          document.fonts.load("800 206px 'Inter Tight'"), document.fonts.load("500 70px 'Inter Tight'"), document.fonts.load("700 26px 'Inter Tight'"),
+        ]) : Promise.resolve();
+        fonts.then(build, build);
+      })();
+    </script>
+  </body>
+</html>

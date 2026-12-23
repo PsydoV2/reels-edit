@@ -1,0 +1,70 @@
+{
+ "name": "podcast-collage",
+ "idea": "Warm dark footage, grey graph paper and film-scratched black rotate under one red accent. One word at a time in a tight grotesk, keywords melt in huge, photo piles and stop-motion pictures, one board camera that only travels right or down.",
+ "grounds": {
+  "paper": {
+   "color": "#EBEBEB",
+   "center": "#f1f0ee",
+   "grid": [
+    64,
+    0.07,
+    1.5
+   ],
+   "weave": 0.6,
+   "scratches": 14,
+   "grain": 0.25,
+   "vignette": 0.12,
+   "ink": "#0a0a0a",
+   "light": true
+  },
+  "dark": {
+   "color": "#0F0F0F",
+   "patches": [
+    6,
+    0.16
+   ],
+   "scratches": 10,
+   "grain": 0.45,
+   "vignette": 0.3,
+   "ink": "#0a0a0a"
+  }
+ },
+ "footage": {
+  "saturation": 0.84,
+  "contrast": 1.05,
+  "brightness": -0.02,
+  "warmth": 0.02,
+  "vignette": 0.45
+ },
+ "colors": {
+  "accent": "#DB2B45",
+  "on_dark": "#ffffff",
+  "on_light": "#0a0a0a",
+  "box_dark": "#ffffff",
+  "box_light": "#080808",
+  "plate": "#0a0a0a",
+  "tile": "#ffffff",
+  "tile_ink": "#0a0a0a"
+ },
+ "type": {
+  "sans": {
+   "family": "Inter Tight",
+   "file": "InterTight-Variable.ttf",
+   "weight": 500
+  },
+  "display": {
+   "family": "Inter Tight",
+   "file": "InterTight-Variable.ttf"
+  },
+  "accent": {
+   "family": "Dekko",
+   "file": "Dekko-Regular.ttf"
+  }
+ },
+ "reel": {
+  "bg": "#0a0a0a",
+  "ink": "#ffffff",
+  "sub": "#8c8c8c",
+  "accent": "#DB2B45"
+ }
+}

@@ -1,0 +1,31 @@
+"""plan.py: @@TITLE@@. The whole reel in one place; docs/plan.md explains every line. Times are reel seconds, FR is one frame."""
+from base import *
+NF = @@NF@@; END = NF * FR
+WORDS = load("words_aligned.json"); FIX = {}                              # spelling: {"cloud": "Claude"} everywhere, or {88: "Here's"} for one word
+# ---- every jump cut in the footage: (first frame of the new shot, what hides it). check.py fails until each one is hidden
+JUMPS = [
+@@JUMPS@@
+]
+MORPH = {}                                                               # {jump frame: (4, "flow")} for a jump inside a punch or a slide: "flow", "fast" (3 frames) or "cut" (at the fastest frame)
+# ---- framings of the speaker, measured from this footage. The camera is locked: one crop per layout, dead still between the planned moves
+EYE = @@EYE@@; CROP = @@CROP@@
+SHIFT = @@SHIFT@@
+LAY = @@LAY@@
+# (centre of the move, length, framing after it). .62 = one smooth ramped move; 0 = the framing changes on that cut, under a burn
+CAM = [(0, 0, "F")]
+# ---- your clips: (from, to, "S" top half | "F" full screen, K + "clip.mp4", second in the clip, speed, (source x, source y, source width shown), options)
+REFS = []
+WALL = None                                                              # five rows of five (clip, second), for a REFS entry whose file is "wall"
+MONT = []; MEND = 0; FLASH = (); PUSH3 = ()                               # the fast brand montage: (first frame, clip, second, framing, options)
+# ---- film burns: (first frame of the new shot, clip). LOOP ends and opens the reel
+BURNS = []; LOOP = "burn-44"
+# ---- the headline and its light
+HOOK = None
+LIGHT = None
+# ---- captions: (first word, last word, place) "F" low on the chest, "S" just under the seam of a split. Remove the ones a hot line or the headline replaces
+CAP = [
+@@CAP@@
+]
+FIRST = {}                                                               # {word: second} a phrase that must wait, for example until the headline has gone
+HOT = []                                                                 # big one-liners, four at most: ((first, last lead word), (first, last key word), (serif words,), second it leaves)
+MUSIC = {}

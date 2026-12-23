@@ -1,0 +1,10 @@
+{
+ "name": "starter",
+ "idea": "REPLACE: one sentence naming the world this film lives in, taken from what the speaker is talking about (docs/LOOK.md).",
+ "grounds": {
+  "paper": {"color": "#E9E9E6", "center": "#F2F2EF", "weave": 0.4, "grain": 0.3, "scratches": 6, "vignette": 0.12, "ink": "#141414", "light": true},
+  "night": {"color": "#101114", "grain": 0.45, "scratches": 8, "vignette": 0.3, "ink": "#000000"}
+ },
+ "footage": {"saturation": 0.92, "contrast": 1.04},
+ "reel": {"bg": "#101114", "ink": "#F2F2EF", "sub": "#8a8d94", "accent": "#3B82F6"}
+}

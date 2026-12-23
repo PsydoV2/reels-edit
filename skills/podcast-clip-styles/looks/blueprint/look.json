@@ -1,0 +1,69 @@
+{
+ "name": "blueprint",
+ "idea": "A drafting table: pale grid paper and deep navy, everything set in a monospace like a spec sheet, one marker pink.",
+ "grounds": {
+  "paper": {
+   "color": "#E4ECF6",
+   "center": "#EEF3FA",
+   "grid": [
+    64,
+    0.1,
+    1.2
+   ],
+   "grain": 0.25,
+   "scratches": 5,
+   "vignette": 0.1,
+   "ink": "#0A1A3C",
+   "light": true
+  },
+  "night": {
+   "color": "#0A1A3C",
+   "center": "#10265A",
+   "grid": [
+    64,
+    0.09,
+    1.2
+   ],
+   "grain": 0.4,
+   "scratches": 6,
+   "vignette": 0.34,
+   "ink": "#DCE8F8"
+  }
+ },
+ "footage": {
+  "saturation": 0.55,
+  "contrast": 1.08,
+  "warmth": -0.06,
+  "shade": [
+   "right",
+   0.5,
+   0.6
+  ]
+ },
+ "reel": {
+  "bg": "#0A1A3C",
+  "ink": "#DCE8F8",
+  "sub": "#8a8d94",
+  "accent": "#FF3D6E"
+ },
+ "colors": {
+  "accent": "#FF3D6E",
+  "ink": "#0A1A3C",
+  "pale": "#DCE8F8"
+ },
+ "type": {
+  "lead": {
+   "family": "Inter",
+   "weight": 500
+  },
+  "hero": {
+   "family": "JetBrains Mono",
+   "weight": 800,
+   "note": "lowercase, tight tracking (-.06em); wide, so about 0.64x the size of a serif hero"
+  },
+  "mark": {
+   "note": "a thin ruled marker line: pencil stroke 6 px with no wobble filter"
+  }
+ },
+ "css": ".lead{font-family:'Inter';font-weight:500;letter-spacing:-.01em}\n.hero{font-family:'JetBrains Mono';font-weight:800;letter-spacing:-.06em}\n.pencil{stroke-width:6px;filter:none}"
+}

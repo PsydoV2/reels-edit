@@ -1,0 +1,19 @@
+{
+ "broll": "assets/broll.mp4", "broll_start": 0,
+ "music": "upbeat", "narration": "",
+ "cuts": [2.5, 5.0, 7.5, 10.0], "end": 13.0,
+ "hook_kicker": "Free garden tools",
+ "hook": "3 pages that<br><b>plan your</b><br><span class=bar>garden</span>",
+ "items": [
+  {"kicker": "01 · When", "title": "Planting Calendar", "desc": "Shows what to sow this week", "say": "First a planting calendar",
+   "page": "pages/calendar.html", "shot": "shots/calendar.png", "from": [0, 52, 412], "to": [0, 250, 412]},
+  {"kicker": "02 · What", "title": "Seed Tracker", "desc": "Counts what is left in each packet", "say": "Second a seed tracker",
+   "page": "pages/seeds.html", "shot": "shots/seeds.png", "from": [0, 52, 412], "to": [0, 250, 412]},
+  {"kicker": "03 · How much", "title": "Watering Plan", "desc": "Checks the weather for you", "say": "Third a watering plan",
+   "page": "pages/watering.html", "shot": "shots/watering.png", "from": [0, 52, 412], "to": [0, 250, 412]}
+ ],
+ "accent": "#ff6a1f",
+ "cta": "Save this for<br><b>the first warm day</b>", "cta_say": "Save this",
+ "card": {"x": 100, "y": 760, "w": 880, "h": 560},
+ "layout": {"hook_top": 560, "kick_top": 420, "cta_top": 800}
+}

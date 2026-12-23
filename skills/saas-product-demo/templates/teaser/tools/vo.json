@@ -1,0 +1,12 @@
+{
+  "film": 27.5,
+  "lufs": -16,
+  "takes": {
+    "main": {"audio": "work/vo-main.mp3", "words": "work/transcript-main.json"},
+    "creator": {"audio": "work/creator.mp3", "words": "work/transcript-creator.json"}
+  },
+  "chunks": {},
+  "place": {"C1": 0.1, "H": 5.15, "S1": 9.64, "S2": 10.52, "F1": 15.03, "F2": 17.4, "E1": 21.95, "E2": 24.6},
+  "split": {},
+  "fx": {"C1": "highpass=f=95,lowpass=f=9000,acompressor=threshold=-22dB:ratio=3:attack=6:release=90,"}
+}

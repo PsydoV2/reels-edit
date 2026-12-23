@@ -1,0 +1,12 @@
+{
+ "name": "yellow caps",
+ "idea": "Big yellow captions over a speaker, torn photographs standing behind them, and a clean grey studio where the thing being talked about (a house, a list, a website) is shown as an object.",
+ "grounds": {},
+ "footage": {},
+ "reel": {
+  "bg": "#141416",
+  "ink": "#FFFFFF",
+  "sub": "#9a9aa2",
+  "accent": "#F4E21C"
+ }
+}

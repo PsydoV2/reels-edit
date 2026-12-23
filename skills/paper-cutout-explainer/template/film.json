@@ -1,0 +1,26 @@
+{
+  "title": ["OUR", "TOWN"],
+  "captions": [
+    {"id": "k1",  "lead": "this town loved",  "big": "MOVIES.",   "tail": ""},
+    {"id": "k2",  "lead": "and it made its",  "big": "OWN.",      "tail": ""},
+    {"id": "ka",  "lead": "the editor had",   "big": "SCISSORS.", "tail": ""},
+    {"id": "kb",  "lead": "every scene got",  "big": "CUT OUT",   "tail": "by hand."},
+    {"id": "k3",  "lead": "and every reel",   "big": "SPUN",      "tail": "on its own."},
+    {"id": "k4",  "lead": "one long",         "big": "CLIMB",     "tail": "up."},
+    {"id": "k4b", "lead": "street to",        "big": "SKY.",      "tail": ""},
+    {"id": "k5",  "lead": "they",             "big": "SAID",      "tail": "", "headline": ["NO ONE", "CAME."]},
+    {"id": "k6",  "lead": "so here’s the",    "big": "PROOF.",    "tail": ""},
+    {"id": "k7",  "lead": "they all came",    "big": "BACK",      "tail": "again."}
+  ],
+  "bars": {"empty": "Ask anything", "first": "What played in our town?", "second": "How high does it go?"},
+  "screen": ["Reel two", "every part moves"],
+  "tag": "Look up",
+  "notes": {"note": ["Opening night", "Every seat was full."], "list": [["seats", "212"], ["tickets", "212"], ["popcorn", "0 left"], ["encores", "3"]],
+            "laptop": {"name": "Ticket desk", "counting": "Counting", "counted": "Counted", "result": "Sold out", "small": "all 212 seats"}},
+  "card": ["watch for", "PART TWO", "next week"],
+  "times": {
+    "k1": [0.10, 0.90, null], "k2": [1.72, 2.56, null], "ka": [3.60, 4.36, null], "kb": [5.36, 5.88, 6.40], "k3": [7.50, 8.20, 8.54],
+    "k4": [10.20, 10.84, 11.24], "k4b": [11.82, 12.44, null], "k5": [14.28, 14.50, null], "headline": [14.66, 15.46], "k6": [16.36, 17.08, null],
+    "k7": [18.28, 18.86, 19.60], "end": 20.42
+  }
+}

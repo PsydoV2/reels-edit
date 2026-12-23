@@ -1,0 +1,12 @@
+{
+ "name": "gold script",
+ "idea": "A keepsake: the keywords are written by hand in gold pen, one desk is shown twice as two cards (a cold cluttered night, a warm sunny afternoon), a sailing boat crosses an amber page, and the film ends on a phone held up over a mountain ridge.",
+ "grounds": {},
+ "footage": {},
+ "reel": {
+  "bg": "#1c0e04",
+  "ink": "#F7F1E3",
+  "sub": "#b9966a",
+  "accent": "#F2B12C"
+ }
+}

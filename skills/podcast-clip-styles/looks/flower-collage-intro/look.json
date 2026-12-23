@@ -1,0 +1,147 @@
+{
+ "name": "flower-collage-intro",
+ "idea": "Navy monochrome footage, cream paper collage with flowers in stop motion, and a navy world with an orange horizon glow. Plain Poppins phrases that blur in, one Helvetica Neue italic keyword in a cream-to-orange gradient, giant League Gothic caps behind a black-and-white sticker cutout.",
+ "grounds": {
+  "cream": {
+   "image": "paper.png",
+   "image_mix": 0.85,
+   "color": "#fbe6d2",
+   "center": "#fff6ec",
+   "grain": 0.2,
+   "scratches": 3,
+   "vignette": 0.08,
+   "ink": "#17110d",
+   "light": true,
+   "decor": [
+    [
+     "dahlia.png",
+     -0.12,
+     0.72,
+     0.42,
+     -12
+    ],
+    [
+     "branch_a.png",
+     0.7,
+     -0.06,
+     0.46,
+     18
+    ],
+    [
+     "sprig.png",
+     0.78,
+     0.78,
+     0.3,
+     -6
+    ],
+    [
+     "star_a.png",
+     -0.06,
+     -0.04,
+     0.3,
+     10
+    ],
+    [
+     "branch_c.png",
+     0.72,
+     0.66,
+     0.4,
+     160
+    ],
+    [
+     "star_b.png",
+     -0.08,
+     0.8,
+     0.28,
+     -20
+    ]
+   ]
+  },
+  "navy": {
+   "color": "#080c1a",
+   "center": "#141b38",
+   "glow": [
+    0.5,
+    1.08,
+    0.5,
+    "#ff6a1f",
+    0.6
+   ],
+   "dots": [
+    46,
+    0.05,
+    2
+   ],
+   "grain": 0.3,
+   "vignette": 0.35,
+   "still": true,
+   "decor": [
+    [
+     "dahlia_rim.png",
+     0.72,
+     -0.08,
+     0.4,
+     14
+    ],
+    [
+     "sprig_rim.png",
+     -0.1,
+     0.06,
+     0.32,
+     -18
+    ],
+    [
+     "branch_b_rim.png",
+     0.7,
+     0.04,
+     0.42,
+     200
+    ],
+    [
+     "star_a_rim.png",
+     -0.08,
+     -0.05,
+     0.3,
+     6
+    ]
+   ]
+  }
+ },
+ "footage": {
+  "tint": [
+   "#1b2550",
+   0.62
+  ],
+  "contrast": 1.12,
+  "brightness": -0.03,
+  "saturation": 1
+ },
+ "colors": {
+  "accent": "#ff6a1f",
+  "on_dark": "#ffffff",
+  "on_light": "#17110d",
+  "box_dark": "#ff6a1f",
+  "box_light": "#17110d",
+  "plate": "#141b38",
+  "tile": "#ffffff",
+  "tile_ink": "#17110d"
+ },
+ "type": {
+  "sans": {
+   "family": "Poppins",
+   "weight": 500
+  },
+  "display": {
+   "family": "Helvetica Neue"
+  },
+  "accent": {
+   "family": "Helvetica Neue"
+  }
+ },
+ "reel": {
+  "bg": "#141b38",
+  "ink": "#F6EFE2",
+  "sub": "#8d93ad",
+  "accent": "#ff6a1f"
+ }
+}

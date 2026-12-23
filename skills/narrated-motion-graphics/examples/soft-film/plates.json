@@ -1,0 +1,9 @@
+[
+  {"id": "sky-a",     "src": "assets/plates/sky.mp4",       "start": 0,                   "end": {"w": 7, "o": 0.9},   "media_start": 0,   "rate": 0.75, "length": 10},
+  {"id": "desk-bg",   "src": "assets/plates/desk_blur.mp4", "start": {"w": 13, "o": -0.9}, "end": {"w": 20, "o": 0.9},  "media_start": 0,   "rate": 0.7,  "length": 5},
+  {"id": "silk",      "src": "assets/plates/silk.mp4",      "start": {"w": 20, "o": -0.9}, "end": {"w": 33, "o": 0.8},  "media_start": 0,   "rate": 0.8,  "length": 10},
+  {"id": "sky-card",  "src": "assets/plates/sky.mp4",       "start": {"w": 55, "o": -0.1}, "end": {"w": 58, "o": 0.9},  "media_start": 0,   "rate": 1.0,  "length": 10, "poster": "assets/plates/sky_p.jpg"},
+  {"id": "desk-card", "src": "assets/plates/desk.mp4",      "start": {"w": 55, "o": -0.1}, "end": {"w": 58, "o": 0.9},  "media_start": 0,   "rate": 1.0,  "length": 5,  "poster": "assets/plates/desk_p.jpg"},
+  {"id": "plane",     "src": "assets/plates/plane.mp4",     "start": {"w": 55, "o": -0.1}, "end": {"w": 72, "o": 0.9},  "media_start": 0,   "rate": 0.8,  "length": 10, "poster": "assets/plates/plane_p.jpg"},
+  {"id": "sky-j",     "src": "assets/plates/sky.mp4",       "start": {"w": 79, "o": -0.6}, "end": 999,                  "media_start": 2.5, "rate": 0.6,  "length": 10}
+]

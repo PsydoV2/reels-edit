@@ -1,0 +1,5 @@
+This whole video was written by Claude as code. No After Effects, no editor, no timeline.
+
+HyperFrames (free and open source) opens the page Claude writes and records it into a real video, 30 frames a second. Want it faster, new colors, different music? That's one sentence.
+
+Comment FRAMES and I'll send you the short guide I used to make this.

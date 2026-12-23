@@ -1,0 +1,14 @@
+Corner is an invented app, made up for this example. Its logo, screens, products, prices and numbers are examples.
+
+Music and sound effects
+- Made in code for this repo (reels-shared/tools/make_sounds.py), free to use.
+
+Voice
+- None included. Record your own, or use any text-to-speech you have the rights to use.
+
+Pictures
+- All product screens are drawn in code. No footage, stock or generated pictures.
+
+Icons, fonts and code
+- Line icons from Lucide (ISC licence), in assets/icons. corner.svg was drawn for this example.
+- Inter, Inter Tight and DM Mono (SIL Open Font License, engine/assets/fonts/OFL.txt). GSAP loads from a CDN.

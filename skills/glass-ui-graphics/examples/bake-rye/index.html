@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+@font-face { font-family: "Inter Tight"; font-weight: 100 900; src: url("assets/fonts/InterTight-Variable.ttf") format("truetype"); }
+@font-face { font-family: "Instrument Serif"; font-style: italic; font-weight: 400; src: url("assets/fonts/InstrumentSerif-Italic.ttf") format("truetype"); }
+@font-face { font-family: "Emo"; src: local("Apple Color Emoji"); }
+:root { --ac: #ff6a1f; --lime: #eaff4a; --red: #ff1a1a; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #030812; }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Inter Tight", sans-serif; -webkit-font-smoothing: antialiased; background: #030812; }
+.scene { position: absolute; inset: 0; overflow: hidden; visibility: hidden; background: #030812; }
+#s1 { visibility: visible; }
+.in { position: absolute; inset: 0; }
+.abs { position: absolute; }
+.w { display: inline-block; white-space: pre; }
+svg.dd { position: absolute; overflow: visible; }
+
+/* type: a light grotesk for the sentence, a heavy one for the word that matters, one italic serif accent */
+.row { position: absolute; left: 0; width: 1080px; text-align: center; white-space: nowrap; color: #fff; }
+.lt { font-weight: 300; letter-spacing: -0.045em; line-height: 1; }
+.hv { font-weight: 800; letter-spacing: -0.06em; line-height: .86; }
+.ser { font-family: "Instrument Serif", serif; font-style: italic; font-weight: 400; letter-spacing: -0.01em; color: var(--lime); text-shadow: 0 0 16px rgba(232,255,60,.95), 0 0 46px rgba(220,255,40,.6); }
+
+/* studio: navy seamless, the cutout standing in it */
+.bd { position: absolute; inset: -320px; background: radial-gradient(58% 44% at 50% 47%, #15427f 0%, #0c2c5f 38%, #061839 74%, #040f26 100%); }
+.cutw { position: absolute; -webkit-mask-image: linear-gradient(180deg, #000 80%, transparent 99%); mask-image: linear-gradient(180deg, #000 80%, transparent 99%); }
+.cutw .fl { position: absolute; inset: 0; -webkit-mask-image: linear-gradient(55deg, transparent 12.5%, rgba(0,0,0,.5) 16.5%, #000 24%); mask-image: linear-gradient(55deg, transparent 12.5%, rgba(0,0,0,.5) 16.5%, #000 24%); }
+.cutw video { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
+.seat { position: absolute; border-radius: 50%; background: radial-gradient(closest-side, rgba(1,6,20,.72), rgba(1,6,20,0)); }
+
+/* S1 glass phone and its ornaments */
+.phglow { position: absolute; left: 150px; top: 190px; width: 780px; height: 1100px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,120,40,.34), rgba(255,120,40,0)); }
+.phone { position: absolute; left: 230px; top: 250px; width: 620px; height: 1500px; border-radius: 98px 98px 0 0;
+  background: radial-gradient(62% 20% at 88% 11%, rgba(255,222,196,.9), rgba(255,222,196,0) 100%), linear-gradient(180deg, #ff8a3a 0%, #f56d1e 20%, #dc5510 46%, #b5410b 72%);
+  box-shadow: inset 0 0 0 3px rgba(255,200,150,.55), inset 0 40px 70px rgba(255,226,190,.2);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 33%, rgba(0,0,0,.5) 52%, transparent 73%); mask-image: linear-gradient(180deg, #000 0%, #000 33%, rgba(0,0,0,.5) 52%, transparent 73%); }
+.island { position: absolute; left: 476px; top: 288px; width: 128px; height: 40px; border-radius: 20px; background: #fff; }
+.btn { position: absolute; left: 136px; top: 690px; width: 206px; height: 80px; border-radius: 40px; border: 3px solid #ffd9b8; background: linear-gradient(90deg, #0d2c66 0%, #33407a 34%, #ff7a2c 100%); box-shadow: 0 10px 30px rgba(0,0,0,.3); }
+.btn svg { position: absolute; right: 22px; top: 19px; }
+.otile { position: absolute; left: 800px; top: 372px; width: 150px; height: 150px; border-radius: 42px; border: 3px solid rgba(255,196,150,.9); background: linear-gradient(150deg, #10346e, #071c44); box-shadow: 0 14px 34px rgba(0,0,0,.35); }
+.otile svg { position: absolute; left: 39px; top: 40px; }
+
+/* S2 the tile */
+.tile { position: absolute; left: 220px; top: 600px; width: 640px; height: 640px; border-radius: 150px; border: 8px solid rgba(92,112,176,.5); background: linear-gradient(155deg, #171d31 0%, #0b0f1c 100%); box-shadow: 0 30px 90px rgba(0,0,0,.55), inset 0 0 60px rgba(120,140,220,.08); overflow: hidden; }
+.tile .redf { position: absolute; inset: 0; background: radial-gradient(90% 80% at 30% 25%, #6a0b0b 0%, #3a0505 45%, #170202 100%); opacity: 0; }
+.pip { position: absolute; top: 64px; width: 22px; height: 22px; border-radius: 50%; background: rgba(255,255,255,.2); }
+.cap2 { position: absolute; left: 0; width: 624px; text-align: center; white-space: nowrap; font-weight: 300; font-size: 36px; letter-spacing: -0.04em; line-height: 1.3; color: rgba(255,255,255,.94); }
+
+/* thought bubble */
+.bub { position: absolute; border-radius: 50%; background: #fff; box-shadow: 0 6px 22px rgba(0,0,0,.25); }
+.bub.big { display: flex; align-items: center; justify-content: center; }
+
+/* S4 green world */
+.gbg { position: absolute; inset: -200px; background: radial-gradient(46% 20% at 50% 12%, #1b3a12 0%, rgba(27,58,18,.75) 45%, rgba(27,58,18,0) 100%), radial-gradient(16% 9% at 80% 13%, rgba(214,200,96,.6), rgba(214,200,96,0)), linear-gradient(180deg, #55772f 0%, #6f9140 26%, #92b254 62%, #a9c667 100%); }
+.ring { position: absolute; left: 180px; top: 680px; width: 720px; height: 720px; border-radius: 50%; border: 44px solid rgba(216,234,150,.8); background: rgba(196,220,124,.3); box-shadow: 0 0 60px rgba(230,250,150,.25); }
+.ring2 { position: absolute; left: 238px; top: 738px; width: 604px; height: 604px; border-radius: 50%; border: 1.5px solid rgba(240,250,180,.6); }
+.blk { position: absolute; width: 44px; height: 44px; background: #ecf85e; opacity: 0; }
+.lcard { position: absolute; width: 260px; height: 150px; border-radius: 34px; border: 2.5px solid rgba(250,255,220,.75); background: linear-gradient(160deg, rgba(236,248,176,.9), rgba(198,226,126,.82)); box-shadow: 0 14px 34px rgba(40,70,10,.22), inset 0 0 26px rgba(255,255,255,.3); opacity: 0; }
+.lcard .chip { position: absolute; left: 50%; top: 28px; transform: translateX(-50%); padding: 5px 20px 7px; border-radius: 22px; font-weight: 400; font-size: 27px; letter-spacing: -0.03em; color: #3d3a14; white-space: nowrap; }
+.lcard i { position: absolute; left: 50%; transform: translateX(-50%); height: 11px; border-radius: 6px; background: rgba(74,96,30,.42); }
+.grain { position: absolute; inset: 0; opacity: 0; mix-blend-mode: overlay; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='320' height='320'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.6 -.35'/></filter><rect width='320' height='320' filter='url(%23n)'/></svg>"); }
+.burn { position: absolute; inset: 0; z-index: 95; opacity: .6; mix-blend-mode: screen; pointer-events: none; }
+.burn video { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; display: block; }
+.strip { position: absolute; top: 0; width: 150px; height: 1920px; opacity: 0; }
+.spk { position: absolute; border-radius: 50%; background: #f4ff9a; box-shadow: 0 0 10px 3px rgba(226,255,90,.85); opacity: 0; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs><filter id="hblur" x="-10%" y="0" width="120%" height="100%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="26 0"/></filter></defs></svg>
+<div id="root" data-composition-id="main" data-start="0" data-duration="17.9846" data-width="1080" data-height="1920">
+
+<!-- S1  navy studio, orange glass phone behind the speaker, "Before I bake / rye / on any weekday"; the island turns into a comet -->
+<div id="s1" class="scene" data-layout-allow-overflow data-layout-allow-overlap><div class="in" id="s1z" style="transform-origin:239px 730px"><div class="in" id="s1in" style="transform-origin:50% 46%">
+  <div class="bd"></div>
+  <div class="in" id="s1ph" style="transform-origin:540px 900px">
+    <div class="phglow"></div>
+    <div class="phone"></div>
+    <div class="island" id="s1isl"></div>
+    <svg class="dd" style="left:0;top:0" width="1080" height="1920" viewBox="0 0 1080 1920"><path id="s1sq" d="M500 412 C 516 392, 538 356, 534 376 C 530 400, 520 418, 532 416 C 548 412, 566 364, 562 386 C 558 406, 552 420, 564 416 C 574 412, 580 404, 590 394" pathLength="1" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/></svg>
+    <div class="row lt" id="s1a" style="top:470px;font-size:80px"><span class="w">Before </span><span class="w">I </span><span class="w">bake</span></div>
+    <div class="row hv" id="s1k" style="top:540px;font-size:262px">rye</div>
+    <div class="row lt" id="s1b" style="top:790px;font-size:62px"><span class="w">on </span><span class="w">any </span><span class="w">weekday</span></div>
+  </div>
+  <div class="in" id="s1orn" style="transform-origin:540px 800px">
+    <div class="btn" id="s1btn"><svg width="42" height="42" viewBox="0 0 42 42"><path d="M8 22 L17 31 L34 11" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="otile" id="s1tile"><svg width="72" height="66" viewBox="0 0 72 66"><path d="M6 24 h12 l26 -16 v50 l-26 -16 h-12 z" fill="#fff"/><path d="M14 44 l4 16 h9 l-4 -16" fill="#fff"/><path d="M54 22 q8 11 0 22 M61 14 q14 19 0 38" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/></svg></div>
+  </div>
+  <div class="in" id="s1sub" style="transform-origin:540px 1500px">
+    <div class="seat" style="left:120px;top:1180px;width:840px;height:900px"></div>
+    <div class="cutw" style="left:-104px;top:805px;width:1370px;height:1318px"><div class="fl">
+      <video id="s1v" class="clip" src="assets/v/cut_big.webm" muted playsinline data-start="0" data-duration="2.2027" data-media-start="0" data-track-index="3"></video>
+    </div></div>
+  </div>
+  <svg class="dd" style="left:0;top:0" width="1080" height="1920" viewBox="0 0 1080 1920">
+    <path id="s1cm" d="M604 308 L 440 308 C 300 308, 176 300, 118 410 C 52 536, 30 900, 64 1180 C 96 1420, 290 1590, 560 1566 C 800 1544, 1010 1450, 1260 1350" fill="none" stroke="#fff" stroke-width="40" stroke-linecap="round" style="opacity:0;filter:drop-shadow(0 0 10px rgba(255,255,255,.55))"/>
+  </svg>
+</div></div></div>
+
+<!-- S2  the tile: a check that turns into a cross as the frame turns red -->
+<div id="s2" class="scene" data-layout-allow-overflow data-layout-allow-overlap>
+  <div class="abs" style="inset:0;background:radial-gradient(60% 40% at 74% 72%, #0c1d44 0%, rgba(12,29,68,0) 100%), #03050b"></div>
+  <div class="abs" id="s2red" style="inset:0;background:radial-gradient(90% 60% at 34% 34%, #4c0707 0%, #1c0303 55%, #070101 100%);opacity:0"></div>
+  <div class="in" id="s2x" style="transform-origin:540px 920px"><div class="in" id="s2in" style="transform-origin:540px 920px">
+    <svg class="dd" id="s2zz" style="left:0;top:0;filter:blur(26px)" width="1080" height="1920" viewBox="0 0 1080 1920"><path id="s2zp" d="M-90 380 L 250 760 L 40 930 L 250 1120 L -60 1400" fill="none" stroke="#8088a6" stroke-opacity=".42" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="abs" id="s2st" style="left:-260px;top:902px;width:500px;height:36px;border-radius:18px;background:linear-gradient(90deg, rgba(255,255,255,0), #fff 70%);filter:blur(5px);transform-origin:100% 50%"></div>
+    <div class="tile" id="s2tile">
+      <div class="redf" id="s2tr"></div>
+      <div class="pip" id="s2p1" style="left:251px"></div><div class="pip" id="s2p2" style="left:301px"></div><div class="pip" id="s2p3" style="left:351px"></div>
+      <svg class="dd" id="s2ic" style="left:162px;top:112px" width="300" height="300" viewBox="0 0 300 300">
+        <line id="s2l1" x1="122" y1="222" x2="244" y2="92" stroke="#fff" stroke-width="30" stroke-linecap="round"/>
+        <line id="s2l2" x1="60" y1="160" x2="122" y2="222" stroke="#fff" stroke-width="30" stroke-linecap="round"/>
+      </svg>
+      <div class="cap2" id="s2ca" style="top:462px"><span class="w">I </span><span class="w">check </span><span class="w">these </span><span class="w">three </span><span class="w">things </span><span class="w">first</span></div>
+      <div class="cap2" id="s2cb" style="top:438px"><span class="w">the </span><span class="w">first </span><span class="w">one </span><span class="w">doesn’t </span><span class="w">even</span><br><span class="w">have </span><span class="w">to </span><span class="w">do </span><span class="w">with </span><span class="w">kneading</span></div>
+    </div>
+  </div></div>
+</div>
+
+<!-- S3  studio again, no phone: "the first thing that I'll look at / in a starter is its / speed to rise" + thought bubble -->
+<div id="s3" class="scene" data-layout-allow-overflow data-layout-allow-overlap><div class="in" id="s3z" style="transform-origin:176px 408px"><div class="in" id="s3in" style="transform-origin:50% 50%">
+  <div class="bd"></div>
+  <div class="in" id="s3tx" style="transform-origin:540px 700px">
+    <div class="row lt" id="s3a" style="top:300px;font-size:54px"><span class="w">the </span><span class="w">first </span><span class="w">thing </span><span class="w">that </span><span class="w">I’ll </span><span class="w">look </span><span class="w">at</span></div>
+    <div class="row lt" id="s3b" style="top:364px;font-size:54px"><span class="w">in </span><span class="w">a </span><span class="w">starter </span><span class="w">is </span><span class="w">its</span></div>
+    <div class="row hv" id="s3k1" style="top:444px;font-size:214px">speed</div>
+    <div class="row hv" id="s3k2" style="top:624px;font-size:214px"><span class="w" style="margin-right:.09em">to </span><span class="w">rise</span></div>
+    <div class="bub" id="s3d2" style="left:268px;top:484px;width:15px;height:15px"></div>
+    <div class="bub" id="s3d1" style="left:236px;top:452px;width:27px;height:27px"></div>
+    <div class="bub big" id="s3bb" style="left:118px;top:350px;width:116px;height:116px">
+      <svg width="70" height="76" viewBox="0 0 70 76"><rect x="27" y="2" width="16" height="9" rx="3" fill="#ff6a1f"/><path d="M56 19 l6 -6" stroke="#ff6a1f" stroke-width="6" stroke-linecap="round"/><circle cx="35" cy="44" r="26" fill="none" stroke="#ff6a1f" stroke-width="7"/><path d="M35 44 L35 28 M35 44 L46 50" stroke="#ff6a1f" stroke-width="6" stroke-linecap="round"/></svg>
+    </div>
+  </div>
+  <div class="in" id="s3sub" style="transform-origin:540px 1500px">
+    <div class="seat" style="left:120px;top:1200px;width:840px;height:900px"></div>
+    <div class="cutw" style="left:-104px;top:805px;width:1370px;height:1318px"><div class="fl">
+      <video id="s3v" class="clip" src="assets/v/cut_big.webm" muted playsinline data-start="6.5070" data-duration="3.8371" data-media-start="6.5070" data-track-index="3"></video>
+    </div></div>
+  </div>
+</div></div></div>
+
+<!-- S4  green world: a clock orb in a ring, the sentence above it, small cards flying out, two glitch flashes -->
+<div id="s4" class="scene" data-layout-allow-overflow data-layout-allow-overlap>
+  <div class="strip" id="s4sl" style="left:0;background:linear-gradient(118deg, rgba(0,0,0,0) 30%, #c40d12 30% 38%, rgba(0,0,0,0) 38% 56%, #c40d12 56% 64%, rgba(0,0,0,0) 64%), #070101"></div>
+  <div class="strip" id="s4sr" style="left:930px;background:linear-gradient(90deg, #070101 0%, #5c0606 45%, #2a0303 70%, #070101 100%)"></div>
+  <div class="in" id="s4x" style="transform-origin:540px 960px"><div class="in" id="s4g" style="overflow:hidden">
+    <div class="gbg"></div>
+    <div class="abs" id="s4vl" style="left:0;top:-200px;width:1080px;height:2500px;background:linear-gradient(180deg, #06183a 0%, #06183a 78%, rgba(6,24,58,0) 100%)"></div>
+    <div class="in" id="s4dr" style="transform-origin:540px 1040px">
+      <div class="in" id="s4rg" style="transform-origin:540px 1040px"><div class="ring"></div><div class="ring2"></div></div>
+      <div class="abs" id="s4orb" style="left:280px;top:780px;width:520px;height:520px">
+        <svg width="520" height="520" viewBox="0 0 520 520" style="display:block;overflow:visible">
+          <defs>
+            <radialGradient id="og" cx="36%" cy="27%" r="80%"><stop offset="0" stop-color="#e6f58e"/><stop offset=".28" stop-color="#a2cc48"/><stop offset=".66" stop-color="#417f25"/><stop offset="1" stop-color="#143312"/></radialGradient>
+            <radialGradient id="orim" cx="50%" cy="50%" r="50%"><stop offset=".7" stop-color="#06180a" stop-opacity="0"/><stop offset="1" stop-color="#06180a" stop-opacity=".6"/></radialGradient>
+            <filter id="om1" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".024" numOctaves="4" seed="11"/><feColorMatrix values="0 0 0 0 .05  0 0 0 0 .2  0 0 0 0 .05  0 0 0 2.8 -1.3"/></filter>
+            <filter id="om2" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="3" seed="4"/><feColorMatrix values="0 0 0 0 .88  0 0 0 0 .98  0 0 0 0 .5  0 0 0 2.6 -1.5"/></filter>
+            <clipPath id="oclip"><circle cx="260" cy="260" r="252"/></clipPath>
+          </defs>
+          <ellipse cx="270" cy="500" rx="210" ry="34" fill="#1c3a10" opacity=".35" style="filter:blur(22px)"/>
+          <circle cx="260" cy="260" r="252" fill="url(#og)"/>
+          <g clip-path="url(#oclip)"><rect width="520" height="520" filter="url(#om1)" opacity=".5"/><rect width="520" height="520" filter="url(#om2)" opacity=".3"/><path id="s4wd" d="" fill="rgba(244,255,140,.34)"/></g>
+          <g id="s4tk"></g>
+          <g id="s4hd"><line x1="260" y1="260" x2="260" y2="86" stroke="#fff" stroke-width="12" stroke-linecap="round"/></g>
+          <circle cx="260" cy="260" r="17" fill="#fff"/>
+          <circle cx="260" cy="260" r="252" fill="url(#orim)"/>
+          <ellipse cx="176" cy="126" rx="92" ry="52" fill="#fff" opacity=".26" style="filter:blur(22px)"/>
+        </svg>
+      </div>
+      <div class="abs" id="s4wh" style="left:280px;top:780px;width:520px;height:520px;border-radius:50%;background:#fff;opacity:0"></div>
+      <div class="in" id="s4sp"></div>
+      <div class="in" id="s4cards"></div>
+    </div>
+    <div class="in" id="s4tx" style="transform-origin:540px 420px">
+      <div class="in" id="s4bk"></div>
+      <div class="row lt" id="s4c" style="top:306px;font-size:40px;color:rgba(255,255,255,.86)"><span class="w">battered </span><span class="w">recipe </span><span class="w">notebook </span><span class="w">says </span><span class="w">that</span></div>
+      <div class="row lt" id="s4a" style="top:376px;font-size:60px"><span class="w">starters </span><span class="w">that </span><span class="w">double </span><span class="w">their</span></div>
+      <div class="row lt" id="s4b" style="top:452px;font-size:60px"><span class="w">own </span><span class="w">size </span><span class="w">within </span><span class="w">an </span><span class="w ser" style="font-size:88px;line-height:.7">hour</span></div>
+    </div>
+  </div></div>
+  <div class="grain" id="s4gr"></div>
+</div>
+
+<!-- S5  studio: "7 times / more likely to lift that loaf" + thought bubble -->
+<div id="s5" class="scene" data-layout-allow-overflow data-layout-allow-overlap><div class="in" id="s5in" style="transform-origin:50% 50%">
+  <div class="bd"></div>
+  <div class="in" id="s5tx" style="transform-origin:540px 700px">
+    <div class="row hv" id="s5k" style="top:470px;font-size:244px"><span class="w" id="s5n">7 </span><span class="w">times</span></div>
+    <div class="row lt" id="s5b" style="top:702px;font-size:56px"><span class="w">more </span><span class="w">likely </span><span class="w">to </span><span class="w">lift </span><span class="w">that </span><span class="w">loaf</span></div>
+    <div class="bub" id="s5d2" style="left:206px;top:470px;width:15px;height:15px"></div>
+    <div class="bub" id="s5d1" style="left:178px;top:438px;width:27px;height:27px"></div>
+    <div class="bub big" id="s5bb" style="left:100px;top:322px;width:116px;height:116px"><span style="font-family:'Emo';font-size:66px;line-height:1">🍞</span></div>
+  </div>
+  <div class="in" id="s5sub" style="transform-origin:540px 1500px">
+    <div class="seat" style="left:120px;top:1180px;width:840px;height:900px"></div>
+    <div class="cutw" style="left:-104px;top:805px;width:1370px;height:1318px"><div class="fl">
+      <video id="s5v" class="clip" src="assets/v/cut_big.webm" muted playsinline data-start="15.1489" data-duration="2.8357" data-media-start="15.1489" data-track-index="3"></video>
+    </div></div>
+  </div>
+</div></div>
+
+<!-- sound -->
+<!-- film burns, screen-blended, white peak on the cut -->
+<div class="burn" id="b1"><video id="b1v" class="clip" src="assets/burns/burn-20.mp4" muted playsinline data-start="6.4736" data-duration="0.4338" data-media-start="0.0000" data-track-index="10"></video></div>
+<div class="burn" id="b2"><video id="b2v" class="clip" src="assets/burns/burn-02.mp4" muted playsinline data-start="15.0822" data-duration="0.4338" data-media-start="0.0000" data-track-index="10"></video></div>
+<audio id="vo" class="clip" src="assets/audio/voice.wav" data-start="0" data-duration="17.95" data-track-index="20" data-volume="1"></audio>
+<audio id="mu" class="clip" src="assets/audio/music_f.wav" data-start="0" data-duration="17.98" data-track-index="21" data-volume="0.26"></audio>
+<audio id="fx00" class="clip" src="assets/audio/whoosh_soft.wav" data-start="0.000" data-duration="0.90" data-track-index="22" data-volume="0.22"></audio>
+<audio id="fx01" class="clip" src="assets/audio/swish1.wav" data-start="1.100" data-duration="0.67" data-track-index="23" data-volume="0.24"></audio>
+<audio id="fx02" class="clip" src="assets/audio/whoosh1.wav" data-start="1.556" data-duration="0.90" data-track-index="24" data-volume="0.32"></audio>
+<audio id="fx03" class="clip" src="assets/audio/tick1.wav" data-start="2.763" data-duration="0.17" data-track-index="25" data-volume="0.42"></audio>
+<audio id="fx04" class="clip" src="assets/audio/tick2.wav" data-start="2.930" data-duration="0.19" data-track-index="26" data-volume="0.42"></audio>
+<audio id="fx05" class="clip" src="assets/audio/tick1.wav" data-start="3.180" data-duration="0.17" data-track-index="25" data-volume="0.42"></audio>
+<audio id="fx06" class="clip" src="assets/audio/pop2.wav" data-start="4.040" data-duration="0.19" data-track-index="26" data-volume="0.36"></audio>
+<audio id="fx07" class="clip" src="assets/audio/swish2.wav" data-start="4.500" data-duration="0.19" data-track-index="23" data-volume="0.30"></audio>
+<audio id="fx08" class="clip" src="assets/audio/whoosh_soft.wav" data-start="6.127" data-duration="0.90" data-track-index="22" data-volume="0.30"></audio>
+<audio id="fx09" class="clip" src="assets/audio/swish2.wav" data-start="8.850" data-duration="0.19" data-track-index="23" data-volume="0.26"></audio>
+<audio id="fx10" class="clip" src="assets/audio/pop1.wav" data-start="9.560" data-duration="0.26" data-track-index="25" data-volume="0.42"></audio>
+<audio id="fx11" class="clip" src="assets/audio/whoosh1.wav" data-start="9.697" data-duration="0.90" data-track-index="24" data-volume="0.32"></audio>
+<audio id="fx12" class="clip" src="assets/audio/ding2.wav" data-start="10.110" data-duration="1.20" data-track-index="26" data-volume="0.20"></audio>
+<audio id="fx13" class="clip" src="assets/audio/pop1.wav" data-start="13.500" data-duration="0.26" data-track-index="25" data-volume="0.34"></audio>
+<audio id="fx14" class="clip" src="assets/audio/pop2.wav" data-start="13.620" data-duration="0.19" data-track-index="26" data-volume="0.34"></audio>
+<audio id="fx15" class="clip" src="assets/audio/pop1.wav" data-start="13.780" data-duration="0.26" data-track-index="27" data-volume="0.32"></audio>
+<audio id="fx16" class="clip" src="assets/audio/pop2.wav" data-start="13.860" data-duration="0.19" data-track-index="26" data-volume="0.32"></audio>
+<audio id="fx18" class="clip" src="assets/audio/tick1.wav" data-start="14.080" data-duration="0.17" data-track-index="25" data-volume="0.34"></audio>
+<audio id="fx20" class="clip" src="assets/audio/tick2.wav" data-start="14.260" data-duration="0.19" data-track-index="26" data-volume="0.34"></audio>
+<audio id="fx21" class="clip" src="assets/audio/whoosh_soft.wav" data-start="14.769" data-duration="0.90" data-track-index="22" data-volume="0.30"></audio>
+<audio id="fx22" class="clip" src="assets/audio/pop1.wav" data-start="15.180" data-duration="0.26" data-track-index="25" data-volume="0.42"></audio>
+<audio id="fx23" class="clip" src="assets/audio/swish2.wav" data-start="15.840" data-duration="0.19" data-track-index="23" data-volume="0.22"></audio>
+<audio id="fx24" class="clip" src="assets/audio/pop2.wav" data-start="17.330" data-duration="0.19" data-track-index="26" data-volume="0.40"></audio>
+<audio id="fx25" class="clip" src="assets/audio/ding2.wav" data-start="17.380" data-duration="0.60" data-track-index="27" data-volume="0.18"></audio>
+</div>
+
+<script>
+(function () {
+  const tl = gsap.timeline({ paused: true });
+  const FR = 1001 / 30000, END = 17.9846, $ = (s) => document.querySelector(s), $$ = (s) => Array.from(document.querySelectorAll(s));
+  const F = (n) => n * FR + 0.0005;                    // a time that sits on a frame edge
+  const C1 = F(58), C3 = F(195), C4 = F(302), C5 = F(454);   // 1.9358  6.5070  10.0772  15.1489
+
+  // ---------- helpers: everything is a pure function of timeline time ----------
+  function drive(t, d, fn, ease) { const o = { _p: 0 }; Object.defineProperty(o, "p", { get() { return this._p; }, set(v) { this._p = v; fn(v); } }); fn(0); tl.fromTo(o, { p: 0 }, { p: 1, duration: d, ease: ease || "none" }, t); }
+  function rng(seed) { let a = seed >>> 0; return () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let x = Math.imul(a ^ (a >>> 15), 1 | a); x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x; return ((x ^ (x >>> 14)) >>> 0) / 4294967296; }; }
+  function win(i, a, b) { if (a > 0) tl.set("#s" + i, { visibility: "visible" }, a); if (b != null) tl.set("#s" + i, { visibility: "hidden" }, b); }
+  // the look's word move: each word comes out of a soft blur in 5 frames, on the frame it is spoken
+  function wd(el, t, o) { o = o || {}; tl.fromTo(el, { opacity: 0, y: o.y == null ? 7 : o.y, filter: "blur(" + (o.b || 12) + "px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: o.d || 0.17, ease: "power2.out" }, t); }
+  function wds(sel, times, o) { $$(sel + " .w").forEach((el, i) => { if (times[i] != null) wd(el, times[i], o); }); }
+  // the heavy word: dim and very soft, it takes about 12 frames to sharpen
+  function big(el, t, o) { o = o || {}; tl.fromTo(el, { opacity: 0, scale: 0.95, filter: "blur(" + (o.b || 34) + "px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: o.d || 0.4, ease: "power2.out" }, t); }
+  function draw(sel, t, d) { gsap.set(sel, { opacity: 0 }); tl.set(sel, { opacity: 1 }, t); tl.fromTo(sel, { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: d, ease: "power2.inOut" }, t); }
+  function pop(sel, t, d) { tl.fromTo(sel, { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1, duration: d || 0.3, ease: "back.out(1.35)" }, t); }
+  // no cuts at all: the old scene keeps pushing in and going soft while the new one dissolves in over it for 8 frames
+  const XD = 8 * FR, OUT = 0.42;
+  function sOut(sel, t) { tl.fromTo(sel, { filter: "blur(0px)", scale: 1 }, { filter: "blur(30px)", scale: 1.16, duration: OUT + XD, ease: "power2.in", immediateRender: false }, t - OUT); }
+  function sIn(sel, t) { tl.fromTo(sel, { filter: "blur(30px)" }, { filter: "blur(0px)", duration: 0.85, ease: "power2.out" }, t); }
+  function tail(id, a, b) { tl.to(id, { opacity: 0, duration: b - a, ease: "none" }, a); }   // the burn's red wash fades instead of dropping off
+  function xfade(n, t) { tl.fromTo("#s" + n, { opacity: 0 }, { opacity: 1, duration: XD, ease: "sine.inOut" }, t); }
+
+  win(1, 0, C1 + XD); win(2, C1, C3 + XD); win(3, C3, C4 + XD); win(4, C4, C5 + XD); win(5, C5, null);
+  xfade(2, C1); xfade(3, C3); xfade(4, C4); xfade(5, C5);
+  tail("#b1", 6.7739, 6.9074); tail("#b2", 15.3492, 15.5160);
+
+  // =================== S1  studio + glass phone ===================
+  tl.fromTo("#s1in", { scale: 1.42, filter: "blur(30px)" }, { scale: 1, filter: "blur(0px)", duration: 0.75, ease: "power3.out" }, 0);
+  tl.fromTo("#s1ph", { scale: 1.0 }, { scale: 1.035, duration: C1, ease: "none" }, 0);
+  tl.fromTo("#s1orn", { scale: 0.985 }, { scale: 1.075, duration: C1, ease: "none" }, 0);
+  tl.fromTo("#s1sub", { scale: 1.0 }, { scale: 1.02, duration: C1, ease: "none" }, 0);
+  gsap.set("#s1tile", { rotation: -14 });
+  tl.fromTo("#s1tile", { rotation: -24, y: 30 }, { rotation: -14, y: 0, duration: 0.5, ease: "power3.out" }, 0);
+  tl.fromTo("#s1btn", { x: -60 }, { x: 0, duration: 0.5, ease: "power3.out" }, 0);
+  draw("#s1sq", 0.03, 0.34);
+  wds("#s1a", [0.03, 0.39, 0.51], { b: 14 });
+  big("#s1k", 0.63, { d: 0.3, b: 30 });
+  wds("#s1b", [0.99, 1.17, 1.35]);
+  // the island lets go of the phone, runs round the left side and across in front of the speaker
+  (function () {
+    const el = $("#s1cm"), L = el.getTotalLength(), T0 = F(33), D0 = 88;
+    tl.set("#s1isl", { opacity: 0 }, T0);
+    drive(T0, C1 - T0, (p) => {
+      const e = Math.pow(p, 2.3), head = 108 + (L - 108) * e, D = D0 + 240 * Math.sin(Math.PI * Math.min(1, e * 1.05)) * (0.35 + 0.65 * p);
+      el.style.opacity = p > 0 ? 1 : 0;
+      el.style.strokeWidth = (40 - 10 * p).toFixed(1);
+      el.style.strokeDasharray = D.toFixed(1) + " " + (L * 3).toFixed(1);
+      el.style.strokeDashoffset = (-(head - D)).toFixed(1);
+    });
+  })();
+  // whip-zoom into the check button: it becomes the tile
+  tl.fromTo("#s1z", { scale: 1, x: 0, y: 0, filter: "blur(0px)" }, { scale: 3.0, x: 301, y: 190, filter: "blur(28px)", duration: OUT + XD, ease: "power2.in", immediateRender: false }, C1 - OUT);
+
+  // =================== S2  the tile ===================
+  tl.fromTo("#s2tile", { scale: 0.62, filter: "blur(24px)" }, { scale: 1, filter: "blur(0px)", duration: 0.9, ease: "power3.out" }, C1);
+  tl.fromTo("#s2st", { scaleX: 1, opacity: 1 }, { scaleX: 0, opacity: 0.2, duration: 16 * FR, ease: "power2.inOut" }, C1);
+  tl.fromTo("#s2in", { scale: 1.0 }, { scale: 1.07, duration: C3 - C1, ease: "none" }, C1);
+  tl.fromTo("#s2zz", { x: -70, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45, ease: "power2.out" }, C1);
+  tl.fromTo("#s2zz", { y: 0 }, { y: -46, duration: C3 - C1, ease: "none" }, C1);
+  tl.fromTo("#s2ic", { rotation: -32, transformOrigin: "50% 50%" }, { rotation: 0, duration: 0.7, ease: "power3.out" }, C1);
+  tl.fromTo("#s2ic", { scale: 1 }, { scale: 1.13, duration: 0.07, ease: "power2.out", immediateRender: false }, 2.07);
+  tl.to("#s2ic", { scale: 1, duration: 0.22, ease: "power2.out" }, 2.14);
+  wds("#s2ca", [C1 + 0.03, 2.07, 2.31, 2.763, 2.93, 3.18], { b: 9, y: 4, d: 0.15 });
+  [["#s2p1", 2.763], ["#s2p2", 2.93], ["#s2p3", 3.18]].forEach((q) => {
+    tl.to(q[0], { backgroundColor: "#ffffff", duration: 0.06, ease: "none" }, q[1]);
+    tl.fromTo(q[0], { scale: 1 }, { scale: 1.7, duration: 0.07, ease: "power2.out", immediateRender: false }, q[1]); tl.to(q[0], { scale: 1, duration: 0.2, ease: "power2.out" }, q[1] + 0.07); });
+  tl.to("#s2ca", { opacity: 0, filter: "blur(10px)", duration: 0.16, ease: "power2.in" }, 3.72);
+  wds("#s2cb", [3.99, 4.06, 4.35, 4.53, 5.01, 5.13, 5.31, 5.43, 5.55, 5.73], { b: 9, y: 4, d: 0.15 });
+  // "the first one": pip one stays lit and turns red, the other two go out
+  tl.to("#s2p1", { backgroundColor: "#ff3a3a", scale: 1.55, duration: 0.16, ease: "back.out(3)" }, 4.04);
+  tl.to(["#s2p2", "#s2p3"], { backgroundColor: "rgba(255,255,255,0.2)", duration: 0.2, ease: "none" }, 4.04);
+  // "doesn't": the check opens into a cross and everything turns red, then the mark goes back to white
+  tl.to("#s2l1", { attr: { x1: 84, y1: 216, x2: 216, y2: 84 }, duration: 0.34, ease: "back.out(1.7)" }, 4.53);
+  tl.to("#s2l2", { attr: { x1: 84, y1: 84, x2: 216, y2: 216 }, duration: 0.34, ease: "back.out(1.7)" }, 4.53);
+  tl.to(["#s2l1", "#s2l2"], { stroke: "#ff9a9a", duration: 0.12, ease: "none" }, 4.53);
+  tl.to(["#s2l1", "#s2l2"], { stroke: "#ff1a1a", duration: 0.2, ease: "none" }, 4.65);
+  tl.fromTo("#s2ic", { rotation: 0 }, { rotation: 90, duration: 0.5, ease: "back.out(1.4)", immediateRender: false }, 4.53);
+  tl.to("#s2tr", { opacity: 1, duration: 0.45, ease: "power1.out" }, 4.58);
+  tl.to("#s2tile", { borderColor: "rgba(214,22,28,0.92)", duration: 0.45, ease: "power1.out" }, 4.58);
+  tl.to("#s2red", { opacity: 1, duration: 0.6, ease: "power1.out" }, 4.58);
+  tl.to("#s2zp", { stroke: "#d40f14", strokeOpacity: 0.95, duration: 0.5, ease: "power1.out" }, 4.58);
+  tl.to(["#s2l1", "#s2l2"], { stroke: "#ffffff", duration: 0.3, ease: "power1.inOut" }, 5.6);
+  sOut("#s2x", C3);
+
+  // =================== S3  studio, the big word ===================
+  sIn("#s3in", C3);
+  tl.fromTo("#s3tx", { scale: 1.0 }, { scale: 1.035, duration: C4 - C3, ease: "none" }, C3);
+  tl.fromTo("#s3sub", { scale: 1.0 }, { scale: 1.055, duration: C4 - C3, ease: "none" }, C3);
+  wds("#s3a", [6.83, 6.92, 7.07, 7.19, 7.31, 7.55, 7.61]);
+  wds("#s3b", [7.73, 7.97, 8.09, 8.21, 8.57]);
+  big("#s3k1", 8.87);
+  $$("#s3k2 .w").forEach((el, i) => big(el, [9.17, 9.47][i], { d: 0.36 }));
+  pop("#s3d2", 9.47, 0.16); pop("#s3d1", 9.52, 0.18); pop("#s3bb", 9.57, 0.24);
+  // push into the bubble: the white disc carries over to the next scene and becomes the orb
+  tl.fromTo("#s3z", { scale: 1, x: 0, y: 0, filter: "blur(0px)" }, { scale: 4.6, x: 364, y: 632, filter: "blur(24px)", duration: 0.34 + XD, ease: "power2.in", immediateRender: false }, C4 - 0.34);
+
+  // =================== S4  green world ===================
+  (function () {
+    const O = { x: 540, y: 1040 }, R = rng(23);
+    // clock ticks
+    let tk = ""; for (let i = 0; i < 12; i++) { const a = (i * 30 - 90) * Math.PI / 180, r0 = i % 3 === 0 ? 196 : 208, r1 = 226; tk += '<line x1="' + (260 + r0 * Math.cos(a)).toFixed(1) + '" y1="' + (260 + r0 * Math.sin(a)).toFixed(1) + '" x2="' + (260 + r1 * Math.cos(a)).toFixed(1) + '" y2="' + (260 + r1 * Math.sin(a)).toFixed(1) + '" stroke="#fff" stroke-opacity="' + (i % 3 === 0 ? 0.95 : 0.6) + '" stroke-width="' + (i % 3 === 0 ? 8 : 5) + '" stroke-linecap="round"/>'; }
+    $("#s4tk").innerHTML = tk;
+    // entrance: navy veil lifts, the white disc settles into the orb, the ring closes in, sparks
+    gsap.set("#s4vl", { opacity: 0 });
+    tl.fromTo("#s4wh", { opacity: 1, scale: 0.9 }, { opacity: 0, scale: 1, duration: 0.8, ease: "power2.out" }, C4);
+    tl.fromTo("#s4rg", { scale: 0.7, opacity: 0.2, filter: "blur(10px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.95, ease: "power3.out" }, C4);
+    tl.fromTo("#s4orb", { scale: 0.88, filter: "blur(16px) brightness(1.5)" }, { scale: 1, filter: "blur(0px) brightness(1)", duration: 0.85, ease: "power3.out" }, C4);
+    const sp = $("#s4sp");
+    for (let i = 0; i < 44; i++) { const a = R() * 6.283, r = 60 + R() * 240, s = 4 + R() * 7, el = document.createElement("div"); el.className = "spk";
+      el.style.cssText = "left:" + (O.x + r * Math.cos(a) - s / 2).toFixed(0) + "px;top:" + (O.y + r * Math.sin(a) * 0.95 - s / 2).toFixed(0) + "px;width:" + s.toFixed(1) + "px;height:" + s.toFixed(1) + "px"; sp.appendChild(el);
+      const t = C4 + Math.floor(R() * 5) * FR; tl.set(el, { opacity: 0.5 + R() * 0.5 }, t); tl.to(el, { opacity: 0, scale: 0.3, duration: (3 + Math.floor(R() * 5)) * FR, ease: "power1.in" }, t + FR); }
+    // camera eases back the whole scene, the orb keeps turning its hand through one hour
+    tl.fromTo("#s4dr", { scale: 0.975 }, { scale: 1.02, duration: C5 - C4 + XD, ease: "none" }, C4);
+    tl.fromTo("#s4tx", { y: -34 }, { y: 0, duration: 2.6, ease: "power2.out" }, C4);
+    tl.fromTo("#s4hd", { rotation: 0, svgOrigin: "260 260" }, { rotation: 360, svgOrigin: "260 260", duration: 14.72 - 12.06, ease: "power1.inOut" }, 12.06);
+    const wdg = $("#s4wd");
+    drive(12.06, 14.72 - 12.06, (p) => { const a = Math.min(359.9, 360 * p), r = 232, x = 260 + r * Math.sin(a * Math.PI / 180), y = 260 - r * Math.cos(a * Math.PI / 180);
+      wdg.setAttribute("d", a < 0.2 ? "" : "M260 260 L260 " + (260 - r) + " A" + r + " " + r + " 0 " + (a > 180 ? 1 : 0) + " 1 " + x.toFixed(1) + " " + y.toFixed(1) + " Z"); }, "power1.inOut");
+    // words, each with a few lime pixel blocks flickering beside it
+    const bk = $("#s4bk"); let bi = 0;
+    function blocks(x, y, t, n) { const g = 44, used = {}; let cx = 0, cy = 0;
+      for (let i = 0; i < n; i++) { const el = document.createElement("div"); el.className = "blk"; el.id = "s4q" + (bi++); el.style.left = (x + cx * g) + "px"; el.style.top = (y + cy * g) + "px"; bk.appendChild(el);
+        const on = t + Math.floor(R() * 3) * FR, life = (3 + Math.floor(R() * 4)) * FR, a = [1, 0.75, 0.45][Math.floor(R() * 3)];
+        tl.to(el, { opacity: a, duration: 3 * FR, ease: "sine.out" }, on); tl.to(el, { opacity: 0, duration: 6 * FR, ease: "sine.inOut" }, on + life + 2 * FR);
+        used[cx + "," + cy] = 1; for (let k = 0; k < 8; k++) { const d = [[1, 0], [0, 1], [-1, 0], [0, -1]][Math.floor(R() * 4)]; if (!used[(cx + d[0]) + "," + (cy + d[1])]) { cx += d[0]; cy += d[1]; break; } } } }
+    wds("#s4c", [10.26, 10.68, 11.10, 11.40, 11.70], { b: 9 });
+    blocks(212, 250, 10.22, 4); blocks(760, 226, 10.64, 5); blocks(300, 352, 11.06, 3); blocks(806, 330, 11.40, 4);
+    wds("#s4a", [12.06, 12.72, 12.90, 13.08]);
+    blocks(120, 300, 12.02, 5); blocks(880, 286, 12.66, 4); blocks(170, 436, 12.86, 3); blocks(850, 392, 13.04, 5);
+    wds("#s4b", [13.50, 13.80, 14.16, 14.34, null]);
+    blocks(150, 516, 13.46, 4); blocks(840, 520, 14.12, 4);
+    const hr = $$("#s4b .w")[4];
+    tl.fromTo(hr, { opacity: 0, scale: 1.25, filter: "blur(14px) brightness(2)" }, { opacity: 1, scale: 1, filter: "blur(0px) brightness(1)", duration: 0.32, ease: "power2.out" }, 14.58);
+    // cards fly out of the orb to their places
+    const CH = ["#f6a58a", "#f3e47c", "#d9f28c"], host = $("#s4cards");
+    [[250, 812, 1, 13.50], [836, 866, 1, 13.62], [222, 1062, 0.94, 13.74], [826, 1196, 1, 13.86], [330, 1318, 0.98, 13.98],
+     [650, 1408, 0.62, 14.06], [880, 1400, 0.56, 14.12], [156, 690, 0.56, 14.18], [932, 700, 0.6, 14.24], [470, 1500, 0.56, 14.30],
+     [930, 1030, 0.5, 14.36], [136, 1300, 0.52, 14.42], [760, 1548, 0.5, 14.48], [560, 706, 0.42, 14.54]].forEach((c, i) => {
+      const el = document.createElement("div"); el.className = "lcard"; el.id = "s4k" + i; el.style.left = (c[0] - 130) + "px"; el.style.top = (c[1] - 75) + "px";
+      el.innerHTML = '<div class="chip" style="background:' + CH[i % 3] + '">Own size</div><i style="top:88px;width:' + (120 + (i * 37) % 60) + 'px"></i><i style="top:112px;width:' + (70 + (i * 53) % 50) + 'px;opacity:.6"></i>';
+      host.appendChild(el);
+      tl.fromTo(el, { opacity: 0, x: (O.x - c[0]) * 0.85, y: (O.y - c[1]) * 0.85, scale: c[2] * 0.22, filter: "blur(9px)" }, { opacity: 1, x: 0, y: 0, scale: c[2], filter: "blur(0px)", duration: 0.5, ease: "power3.out" }, c[3]); });
+    sOut("#s4x", C5);
+  })();
+
+  // =================== S5  studio, the number ===================
+  sIn("#s5in", C5);
+  tl.fromTo("#s5tx", { scale: 1.0 }, { scale: 1.035, duration: END - C5, ease: "none" }, C5);
+  tl.fromTo("#s5sub", { scale: 1.0 }, { scale: 1.05, duration: END - C5, ease: "none" }, C5);
+  big("#s5n", 15.18, { d: 0.34 }); big($$("#s5k .w")[1], 15.48, { d: 0.36 });
+  wds("#s5b", [15.84, 16.14, 16.56, 16.74, 16.92, 17.28]);
+  pop("#s5d2", 17.30, 0.14); pop("#s5d1", 17.36, 0.16); pop("#s5bb", 17.43, 0.26);
+
+  tl.set({}, {}, END);
+  window.__timelines = window.__timelines || {};
+  window.__timelines["main"] = tl;
+  tl.seek(0);
+})();
+</script>
+</body>
+</html>

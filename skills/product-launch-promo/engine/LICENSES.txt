@@ -1,0 +1,21 @@
+Licences for this reel. Fill in the voice line and the logos before delivering.
+
+Music
+- bed-steady.wav, made in code for this repo (reels-shared/tools/make_sounds.py), free to use.
+  Or: <your track, its source and licence>
+
+Sound effects
+- Made in code for this repo, free to use. Or: <your sounds, their source and licence>
+
+Voice
+- <your own recording, or the text-to-speech service, model and voice>. Pauses trimmed, never stretched.
+
+Pictures
+- All product screens are recreated in code. <anything supplied, with its source>
+
+Logos
+- <list>: trademarks of their owners, used to name their products (SVGs from Simple Icons, CC0, or the brand).
+- Line icons from Lucide (ISC licence), in assets/icons.
+
+Fonts and code
+- Inter, Inter Tight and DM Mono (SIL Open Font License, assets/fonts/OFL.txt). GSAP through HyperFrames.

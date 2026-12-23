@@ -1,0 +1,79 @@
+@font-face { font-family: "Inter Tight"; font-weight: 100 900; src: url("assets/fonts/InterTight-Variable.ttf") format("truetype"); }
+@font-face { font-family: "Instrument Serif"; font-style: italic; font-weight: 400; src: url("assets/fonts/InstrumentSerif-Italic.ttf") format("truetype"); }
+@font-face { font-family: "Emo"; src: local("Apple Color Emoji"); }
+:root { --ac: #ff6a1f; --lime: #eaff4a; --red: #ff1a1a; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #030812; }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Inter Tight", sans-serif; -webkit-font-smoothing: antialiased; background: #030812; }
+.scene { position: absolute; inset: 0; overflow: hidden; visibility: hidden; background: #030812; }
+#s1 { visibility: visible; }
+.in { position: absolute; inset: 0; }
+.abs { position: absolute; }
+.w { display: inline-block; white-space: pre; }
+svg.dd { position: absolute; overflow: visible; }
+
+/* type: a light grotesk for the sentence, a heavy one for the word that matters, one italic serif accent */
+.row { position: absolute; left: 0; width: 1080px; text-align: center; white-space: nowrap; color: #fff; }
+.lt { font-weight: 300; letter-spacing: -0.045em; line-height: 1; }
+.hv { font-weight: 800; letter-spacing: -0.06em; line-height: .86; }
+.ser { font-family: "Instrument Serif", serif; font-style: italic; font-weight: 400; letter-spacing: -0.01em; color: var(--lime); text-shadow: 0 0 16px rgba(232,255,60,.95), 0 0 46px rgba(220,255,40,.6); }
+
+/* studio: navy seamless, the cutout standing in it */
+.bd { position: absolute; inset: -320px; background: radial-gradient(58% 44% at 50% 47%, #15427f 0%, #0c2c5f 38%, #061839 74%, #040f26 100%); }
+.cutw { position: absolute; left: -104px; top: 805px; width: 1370px; height: 1318px; -webkit-mask-image: linear-gradient(180deg, #000 80%, transparent 99%); mask-image: linear-gradient(180deg, #000 80%, transparent 99%); }
+.cutw .fl { position: absolute; inset: 0; -webkit-mask-image: linear-gradient(55deg, transparent 12.5%, rgba(0,0,0,.5) 16.5%, #000 24%); mask-image: linear-gradient(55deg, transparent 12.5%, rgba(0,0,0,.5) 16.5%, #000 24%); }
+.cutw video { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
+.seat { position: absolute; left: 120px; top: 1180px; width: 840px; height: 900px; border-radius: 50%; background: radial-gradient(closest-side, rgba(1,6,20,.72), rgba(1,6,20,0)); }
+
+/* the glass phone behind the speaker (hook scene) and its ornaments */
+.phglow { position: absolute; left: 150px; top: 190px; width: 780px; height: 1100px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,120,40,.34), rgba(255,120,40,0)); }
+.phone { position: absolute; left: 230px; top: 250px; width: 620px; height: 1500px; border-radius: 98px 98px 0 0;
+  background: radial-gradient(62% 20% at 88% 11%, rgba(255,222,196,.9), rgba(255,222,196,0) 100%), linear-gradient(180deg, #ff8a3a 0%, #f56d1e 20%, #dc5510 46%, #b5410b 72%);
+  box-shadow: inset 0 0 0 3px rgba(255,200,150,.55), inset 0 40px 70px rgba(255,226,190,.2);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 33%, rgba(0,0,0,.5) 52%, transparent 73%); mask-image: linear-gradient(180deg, #000 0%, #000 33%, rgba(0,0,0,.5) 52%, transparent 73%); }
+.island { position: absolute; left: 476px; top: 288px; width: 128px; height: 40px; border-radius: 20px; background: #fff; }
+.btn { position: absolute; left: 136px; top: 690px; width: 206px; height: 80px; border-radius: 40px; border: 3px solid #ffd9b8; background: linear-gradient(90deg, #0d2c66 0%, #33407a 34%, #ff7a2c 100%); box-shadow: 0 10px 30px rgba(0,0,0,.3); }
+.btn svg { position: absolute; right: 22px; top: 19px; }
+.otile { position: absolute; left: 800px; top: 372px; width: 150px; height: 150px; border-radius: 42px; border: 3px solid rgba(255,196,150,.9); background: linear-gradient(150deg, #10346e, #071c44); box-shadow: 0 14px 34px rgba(0,0,0,.35); }
+.otile svg { position: absolute; left: 39px; top: 40px; }
+
+/* the dark glass tile (one object alone on near-black) */
+.dk { position: absolute; inset: 0; background: radial-gradient(60% 40% at 74% 72%, #0c1d44 0%, rgba(12,29,68,0) 100%), #03050b; }
+.dkred { position: absolute; inset: 0; background: radial-gradient(90% 60% at 34% 34%, #4c0707 0%, #1c0303 55%, #070101 100%); opacity: 0; }
+.tile { position: absolute; left: 220px; top: 600px; width: 640px; height: 640px; border-radius: 150px; border: 8px solid rgba(92,112,176,.5); background: linear-gradient(155deg, #171d31 0%, #0b0f1c 100%); box-shadow: 0 30px 90px rgba(0,0,0,.55), inset 0 0 60px rgba(120,140,220,.08); overflow: hidden; }
+.tile .redf { position: absolute; inset: 0; background: radial-gradient(90% 80% at 30% 25%, #6a0b0b 0%, #3a0505 45%, #170202 100%); opacity: 0; }
+.pip { position: absolute; top: 64px; width: 22px; height: 22px; border-radius: 50%; background: rgba(255,255,255,.2); }
+.cap2 { position: absolute; left: 0; width: 624px; text-align: center; white-space: nowrap; font-weight: 300; font-size: 36px; letter-spacing: -0.04em; line-height: 1.3; color: rgba(255,255,255,.94); }
+.streak { position: absolute; left: -260px; top: 902px; width: 500px; height: 36px; border-radius: 18px; background: linear-gradient(90deg, rgba(255,255,255,0), #fff 70%); filter: blur(5px); transform-origin: 100% 50%; }
+
+/* thought bubble: two dots and a white disc with one icon or emoji */
+.bub { position: absolute; border-radius: 50%; background: #fff; box-shadow: 0 6px 22px rgba(0,0,0,.25); }
+.bub.big { display: flex; align-items: center; justify-content: center; }
+.emo { font-family: "Emo"; font-size: 66px; line-height: 1; }
+
+/* a colour world (green here): flood, ring, orb, small cards, pixel blocks, sparks */
+.gbg { position: absolute; inset: -200px; background: radial-gradient(46% 20% at 50% 12%, #1b3a12 0%, rgba(27,58,18,.75) 45%, rgba(27,58,18,0) 100%), radial-gradient(16% 9% at 80% 13%, rgba(214,200,96,.6), rgba(214,200,96,0)), linear-gradient(180deg, #55772f 0%, #6f9140 26%, #92b254 62%, #a9c667 100%); }
+/* three more worlds, for longer films: dark violet (a device at night), violet (the AI doing the work), orange (what the speaker ends up with) */
+.vbg { position: absolute; inset: 0; background: radial-gradient(50% 34% at 50% 54%, #33196e 0%, rgba(51,25,110,0) 100%), radial-gradient(40% 24% at 80% 18%, rgba(255,106,31,.26), rgba(255,106,31,0)), #070512; }
+.vio { position: absolute; inset: -200px; background: radial-gradient(46% 20% at 50% 12%, #1e1147 0%, rgba(30,17,71,.75) 45%, rgba(30,17,71,0) 100%), radial-gradient(16% 9% at 80% 13%, rgba(255,150,220,.5), rgba(255,150,220,0)), linear-gradient(180deg, #3b2a8f 0%, #5a3fc0 26%, #7c5be0 62%, #9b7cf0 100%); }
+.ring.v { border-color: rgba(214,200,255,.8); background: rgba(190,170,255,.3); box-shadow: 0 0 60px rgba(210,190,255,.3); }
+.obg { position: absolute; inset: -200px; background: radial-gradient(46% 20% at 50% 12%, #4a1c06 0%, rgba(74,28,6,.75) 45%, rgba(74,28,6,0) 100%), radial-gradient(16% 9% at 80% 13%, rgba(255,226,150,.55), rgba(255,226,150,0)), linear-gradient(180deg, #a8440c 0%, #d65f17 26%, #f07c2c 62%, #ff9a4a 100%); }
+.ring { position: absolute; left: 180px; top: 680px; width: 720px; height: 720px; border-radius: 50%; border: 44px solid rgba(216,234,150,.8); background: rgba(196,220,124,.3); box-shadow: 0 0 60px rgba(230,250,150,.25); }
+.ring2 { position: absolute; left: 238px; top: 738px; width: 604px; height: 604px; border-radius: 50%; border: 1.5px solid rgba(240,250,180,.6); }
+.blk { position: absolute; width: 44px; height: 44px; background: #ecf85e; opacity: 0; }
+.lcard { position: absolute; width: 260px; height: 150px; border-radius: 34px; border: 2.5px solid rgba(250,255,220,.75); background: linear-gradient(160deg, rgba(236,248,176,.9), rgba(198,226,126,.82)); box-shadow: 0 14px 34px rgba(40,70,10,.22), inset 0 0 26px rgba(255,255,255,.3); opacity: 0; }
+.lcard .chip { position: absolute; left: 50%; top: 28px; transform: translateX(-50%); padding: 5px 20px 7px; border-radius: 22px; font-weight: 400; font-size: 27px; letter-spacing: -0.03em; color: #3d3a14; white-space: nowrap; }
+.lcard i { position: absolute; left: 50%; transform: translateX(-50%); height: 11px; border-radius: 6px; background: rgba(74,96,30,.42); }
+.spk { position: absolute; border-radius: 50%; background: #f4ff9a; box-shadow: 0 0 10px 3px rgba(226,255,90,.85); opacity: 0; }
+
+/* app tiles for the products the speaker names (real logo inside, name under it) and a toggle knob for the hook's pill */
+.knob { position: absolute; right: 8px; top: 8px; width: 58px; height: 58px; border-radius: 50%; background: #fff; box-shadow: 0 4px 12px rgba(0,0,0,.3); }
+.app { position: absolute; top: 556px; width: 150px; height: 150px; border-radius: 40px; background: linear-gradient(160deg, #ffffff 0%, #e4e9f4 100%); box-shadow: 0 14px 34px rgba(0,0,0,.4), inset 0 0 0 2px rgba(255,255,255,.9); }
+.app img { position: absolute; left: 35px; top: 35px; width: 80px; height: 80px; display: block; }
+.app.dkt { background: linear-gradient(155deg, #171d31 0%, #0b0f1c 100%); box-shadow: 0 14px 34px rgba(0,0,0,.45), inset 0 0 0 3px rgba(92,112,176,.6); }
+.app.dkt img { filter: invert(1); }
+.apl { position: absolute; top: 722px; width: 190px; text-align: center; font-weight: 400; font-size: 31px; letter-spacing: -0.03em; color: rgba(255,255,255,.94); white-space: nowrap; }
+
+/* film burns, as a light leak over a dissolve */
+.burn { position: absolute; inset: 0; z-index: 95; opacity: .6; mix-blend-mode: screen; pointer-events: none; }
+.burn video { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; display: block; }

@@ -1,0 +1,39 @@
+/* Brand tokens and the product's UI pieces. REPLACE these with the product's own tokens and styles: copy them from its
+   repo (CSS variables, Tailwind theme) so the film uses the real colours, fonts, radii and glass. The class names below
+   are the ones the template scenes use; keep them or rename in both places. Never name a class .wm or other short
+   generic names a product stylesheet may already use. */
+:root{
+  --ground:#0f0f11; --ink:#f4f4f5; --soft:#a9a9b2; --faint:#6f6f78; --line:rgba(255,255,255,.08); --dark:#17171c;
+  --a1:#9fb5ff; --a2:#f6aacb; --grad:linear-gradient(90deg,var(--a1),var(--a2)); --rec:#ff6f91;
+  /* cue / feature kinds shown in the reveal reel: one colour each */
+  --k1:#9fb5ff; --k2:#c7b2ff; --k3:#f6aacb; --k4:#b8e08f; --k5:#84d6c6; --k6:#a9a9b2;
+  --hero:linear-gradient(120deg,#c9d4ff 0%,#e4d6ff 48%,#ffd9e8 100%);
+  --glass-fill:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.04));
+  --glass-rim:linear-gradient(150deg,rgba(255,255,255,.42),rgba(255,255,255,.08) 32%,rgba(255,255,255,.04) 64%,rgba(246,170,203,.26));
+  --glass-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 1px 2px rgba(0,0,0,.35),0 24px 60px -20px rgba(0,0,0,.85);
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased}
+.glass{position:relative;isolation:isolate;background:var(--glass-fill);box-shadow:var(--glass-shadow)}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:var(--glass-rim);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;z-index:1}
+.ico{display:inline-block;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tgrad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* the hero card (the product's signature output): light card, dark text */
+.hero{border-radius:22px;padding:20px 26px 22px;background:var(--hero);color:var(--dark);box-shadow:0 12px 40px -16px rgba(201,212,255,.55)}
+.hero .hlab{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:500;color:rgba(23,23,28,.6)}
+.hero .htxt{margin-top:6px;font-size:29px;font-weight:500;line-height:1.3;letter-spacing:-.015em}
+/* a regular glass card with a coloured kind label */
+.card{border-radius:18px;padding:17px 21px 18px;color:var(--ink)}
+.chd{display:flex;align-items:center;justify-content:space-between;font-size:17px}
+.chd .lab{display:flex;align-items:center;gap:8px}
+.chd .stp{font-family:var(--mono);font-size:15px;color:var(--faint)}
+.ctt{margin-top:6px;font-size:22px;font-weight:500;line-height:1.3}
+/* the app window */
+.win{position:absolute;border-radius:24px;overflow:hidden}
+.win .hdr{position:absolute;left:0;right:0;top:0;height:70px;display:flex;align-items:center;gap:16px;padding:0 26px;border-bottom:1px solid var(--line);font-size:20px;color:var(--soft)}
+.win .hdr b{color:var(--ink);font-weight:500}
+/* claims (the spoken lines on screen) */
+.claim{font-weight:500;font-size:76px;line-height:1.05;letter-spacing:-.04em;color:var(--ink)}
+.claim .w{display:inline-block;white-space:pre}
+.claim-sub{font-weight:400;font-size:34px;line-height:1.3;letter-spacing:-.015em;color:var(--soft)}

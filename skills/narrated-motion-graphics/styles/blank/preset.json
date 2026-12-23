@@ -1,0 +1,8 @@
+{
+  "tail": 2.5,
+  "theme": { "accent": "#4f8cff", "second": "#ff7a45", "ground": "#14161b", "ink": "#f3f3f1" },
+  "fonts": { "text": "Inter" },
+  "hud": { "left": "", "right": "" },
+  "pace": { "keep": 0.18, "keep_long": 0.38, "min_stop": 0.3, "min_comma": 0.0 },
+  "music_bed": null
+}

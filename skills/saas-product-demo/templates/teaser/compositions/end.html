@@ -1,0 +1,37 @@
+<template>
+  <link rel="stylesheet" href="assets/brand.css" />
+  <style>
+    /* THE END CARD. The mark lands on a spring, the name wipes out from behind it, the tagline (VO E1) and the call to
+       action (VO E2) rise on the voice. The CTA must match what the product's site offers today (check its llms.txt). */
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: Inter, sans-serif; color: var(--ink); }
+    #en-lock { position: absolute; left: 0; right: 0; top: 330px; display: flex; justify-content: center; align-items: center; gap: 34px; }
+    #en-dot { width: 84px; height: 84px; border-radius: 50%; background: var(--grad); flex: none; }
+    #en-name { font-size: 168px; font-weight: 600; letter-spacing: -.055em; line-height: 1; padding-bottom: 14px; }
+    #en-tag { position: absolute; left: 0; right: 0; top: 600px; text-align: center; font-size: 62px; font-weight: 500; letter-spacing: -.035em; }
+    #en-tag .w { display: inline-block; }
+    #en-cta { position: absolute; left: 0; right: 0; top: 718px; text-align: center; }
+  </style>
+  <div id="root" data-composition-id="end" data-width="1920" data-height="1080">
+    <div id="en-lock"><div id="en-dot"></div><div id="en-name">Product</div></div>
+    <div id="en-tag">The tagline, with one <span class="w tgrad">word</span> in the brand gradient.</div>
+    <div id="en-cta" class="claim-sub">The call to action at example.com</div>
+  </div>
+  <script>
+    (function () {
+      const START = 20.9, DUR = 6.6;   // this scene's start on the film and its length (index.html)
+      const tl = gsap.timeline({ paused: true });
+      const build = () => {
+        const DOT = AE.spring({ response: 0.42, damping: 0.62 });
+        tl.fromTo("#en-dot", { scale: 0, x: 210 }, { scale: 1, duration: DOT.duration, ease: DOT.ease }, 0.02);
+        tl.to("#en-dot", { x: 0, duration: 0.6, ease: AE.C.heavy }, 0.4);
+        tl.fromTo("#en-name", { clipPath: "inset(0 100% 0 0)", x: -60, opacity: 1 }, { clipPath: "inset(0 0% 0 0)", x: 0, duration: 0.62, ease: AE.C.whip }, 0.44);
+        VF.say(tl, document.getElementById("en-tag"), "E1", START, { fallbackAt: 1.05 });
+        tl.set("#en-cta", { opacity: 1 }, 0);
+        VF.say(tl, document.getElementById("en-cta"), "E2", START, { fallbackAt: 2.6 });
+        tl.set({}, {}, DUR);
+        window.__timelines["end"] = tl;
+      };
+      document.fonts.ready.then(build);
+    })();
+  </script>
+</template>

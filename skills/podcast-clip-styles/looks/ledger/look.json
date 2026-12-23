@@ -1,0 +1,64 @@
+{
+ "name": "ledger",
+ "idea": "An accountant's ledger: pale green ruled paper with a red margin, a green-black night sheet, serif italics in ink, red pencil marks.",
+ "grounds": {
+  "ledger": {
+   "color": "#E3EAD8",
+   "center": "#ECF1E2",
+   "weave": 0.55,
+   "scratches": 9,
+   "grain": 0.3,
+   "vignette": 0.14,
+   "ink": "#10201A",
+   "light": true
+  },
+  "night": {
+   "color": "#0A1410",
+   "patches": [
+    6,
+    0.14
+   ],
+   "scratches": 10,
+   "grain": 0.5,
+   "vignette": 0.36,
+   "ink": "#0a0a0a"
+  }
+ },
+ "footage": {
+  "saturation": 0.8,
+  "contrast": 1.07,
+  "shade": [
+   "right",
+   0.55,
+   0.62
+  ]
+ },
+ "reel": {
+  "bg": "#0A1410",
+  "ink": "#E6EEDF",
+  "sub": "#7f9086",
+  "accent": "#EA4A2C"
+ },
+ "colors": {
+  "accent": "#EA4A2C",
+  "ink": "#10201A",
+  "pale": "#DCE7D5"
+ },
+ "type": {
+  "lead": {
+   "family": "ITight",
+   "file": "InterTight-Variable.ttf",
+   "weight": 500
+  },
+  "hero": {
+   "family": "Helvetica Neue"
+  },
+  "mark": {
+   "family": "CaveatH",
+   "file": "Caveat-700-latin.woff2"
+  },
+  "figures": {
+   "family": "JetBrains Mono (bundled with the renderer)"
+  }
+ }
+}

@@ -1,0 +1,26 @@
+Would it surprise you that this clip is just text?
+No video editor. No timeline. No keyframes.
+It was built from words.
+You don't draw anything.
+You just write what you need.
+For example:
+Make a friendly explainer with dancing letters, growing diagrams, and gentle camera moves.
+Now here's the clever part.
+The kit doesn't film video.
+It writes the movement as code.
+Each word, each shape, each camera move is simply arithmetic over time.
+After that, everything is drawn,
+frame by frame,
+thirty frames a second,
+into one film.
+So rather than layers, keyframes, curve tweaking, export,
+it's words, code, film.
+Done.
+And since it's text, you can simply ask:
+Make this movement softer.
+Swap the color.
+Slow that bit down.
+And everything updates itself.
+Does this retire every editor?
+Not quite.
+But getting from an idea to a finished animation with one page is pretty neat.

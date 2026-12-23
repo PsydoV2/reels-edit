@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+__KIT_CSS__
+__LAYOUT_CSS__
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="__END__" data-width="1080" data-height="1920">
+
+<!-- the shot: the real frame with the wall extended upward, never cut, only zoomed in and out -->
+<div id="cam" data-layout-allow-overflow data-layout-allow-overlap>
+  <video id="plate" class="clip pl" src="assets/v/plate.mp4" muted playsinline data-start="0" data-duration="__END__" data-media-start="0" data-track-index="2"></video>
+
+  <!-- script words live in the room: written on the wall, the head passes in front of them -->
+  <div class="scr" id="sc1" data-layout-allow-occlusion><span class="w" data-layout-allow-occlusion>__W_SCR__</span></div>
+
+  <!-- the cutout: the white flash at the top, a head-only window over each script word, and the still for the end hold.
+       A window starts on a frame edge (frame x 1001/30000) with data-media-start equal to data-start. -->
+  <div class="cutw" id="cutF" style="opacity:0"><video id="cutFv" class="clip" src="assets/v/cut_col.webm" muted playsinline data-start="0" data-duration="0.7007" data-media-start="0" data-track-index="3"></video></div>
+  <div class="cutw hd" id="cut1"><video id="cut1v" class="clip" src="assets/v/cut_col.webm" muted playsinline data-start="__C1S__" data-duration="__C1D__" data-media-start="__C1S__" data-track-index="3"></video></div>
+  <div class="cutw hd" id="cutE" style="opacity:0"><img id="cutEi" class="clip" src="assets/img/cut_end.png" alt="" data-start="__HOLD__" data-duration="__HOLDD__" data-track-index="3"></div>
+</div>
+
+<!-- everything below sits on the screen, not in the room -->
+<div id="ui" class="abs" style="inset:0" data-layout-allow-overflow data-layout-allow-overlap>
+  <div id="sq"></div>
+
+  <!-- STARTER (replace with the real scenes): one plain lockup, then one tableau -->
+  <div class="lk" id="L1">
+    <div class="lead">__L1_LEAD__</div>
+    <div class="key" style="font-size:190px"><span class="w">__L1_KEY__</span></div>
+    <svg class="dd arcs" id="L1a" width="800" height="300"></svg>
+    <div class="ud" id="L1u" style="left:300px;top:240px;width:74px"></div>
+  </div>
+
+  <div class="lk" id="T1">
+    <div class="lead">__T1_LEAD__</div>
+    <div class="key" style="font-size:200px;top:50px"><span class="w">__T1_KEY__</span></div>
+  </div>
+  <svg class="dd" id="cm1" width="1080" height="1920" viewBox="0 0 1080 1920">
+    <path class="g" d="M620 560 C 640 380, 800 330, 880 480 S 950 800, 870 1010"/>
+    <path class="k" d="M620 560 C 640 380, 800 330, 880 480 S 950 800, 870 1010"/>
+    <path class="tk" id="tk1a" d="M650 400 q -22 26 -14 62" pathLength="1"/>
+    <path class="tk" id="tk1b" d="M880 1030 q 40 -4 60 -40" pathLength="1"/>
+  </svg>
+</div>
+
+<!-- sound: each effect is placed by its peak (docs/style.md has the table) -->
+<audio id="vo" class="clip" src="assets/audio/voice.wav" data-start="0" data-duration="__VOICE__" data-track-index="20" data-volume="1"></audio>
+__MUSIC__
+<audio id="fx00" class="clip" src="assets/audio/swish2.wav" data-start="0.000" data-duration="0.19" data-track-index="22" data-volume="0.26"></audio>
+<audio id="fx01" class="clip" src="assets/audio/shutter.wav" data-start="0.300" data-duration="0.37" data-track-index="23" data-volume="0.20"></audio>
+<audio id="fx02" class="clip" src="assets/audio/whoosh_soft.wav" data-start="__FX_ZOOM__" data-duration="0.90" data-track-index="27" data-volume="0.22"></audio>
+<audio id="fx03" class="clip" src="assets/audio/pop1.wav" data-start="__FX_POP1__" data-duration="0.26" data-track-index="24" data-volume="0.40"></audio>
+<audio id="fx04" class="clip" src="assets/audio/pop2.wav" data-start="__FX_POP2__" data-duration="0.19" data-track-index="25" data-volume="0.40"></audio>
+<audio id="fx05" class="clip" src="assets/audio/pop1.wav" data-start="__FX_POP3__" data-duration="0.26" data-track-index="26" data-volume="0.42"></audio>
+</div>
+
+<script>
+(function () {
+  const tl = gsap.timeline({ paused: true });
+  const END = __END__, HOLD = __HOLD__, HEAD = [540, 1277]; // timing + head centre: written by tools/bake.py
+  const CUTS = __CUTS__; // jump cuts inside the source clip (first frame of each new shot, seconds): written by tools/new_film.py
+__KIT_JS__
+
+  // =================== camera ===================
+  camera([[0, 1.2], [__T1_T0__, 1.0]]);
+  dips(CUTS);
+  opening();
+
+  // =================== L1  __L1_NOTE__ ===================
+  lead("#L1", __L1_TIMES__, __L1_OUT__); keyDots("#L1 .key", [__L1_KT__], [0.06]); drift("#L1", __L1_T0__, __L1_END__);
+  const E1 = { cx: 300, cy: 150, rx: 330, ry: 112 };
+  arc("#L1a", E1, 0.44, 0.07, __L1_KT__ + 0.08, 0.42); arc("#L1a", E1, 0.9, 0.075, __L1_KT__ + 0.14, 0.42);
+  under("#L1u", __L1_KT__ + 0.5);
+  smear("#L1 .key", __L1_SMEAR__); fadeOut(["#L1a", "#L1u"], __L1_SMEAR__);
+
+  // =================== T1  __T1_NOTE__ -> trail drops three tiles -> script word behind the head ===================
+  lead("#T1", __T1_TIMES__, __T1_OUT__); drift("#T1", __T1_T0__, __T1_OUT__ + 0.2);
+  lines("#T1", __T1_KT__ - 0.04, 40, 60, 470, 7, 5); keyStreak("#T1 .key", [__T1_KT__]);
+  comet("#cm1", __T1_KT__ - 0.04, 0.36);
+  tiles("n", [[700, 420, 120], [800, 560, 160], [840, 800, 210]], __T1_KT__ + 0.05, { gap: 0.09, tilt: 13 });
+  draw("#tk1a", __T1_KT__ + 0.08, 0.16); draw("#tk1b", __T1_KT__ + 0.34, 0.16);
+  sparks(__T1_KT__ + 0.3, 890, 1000, 3, 6);
+  gsap.set("#sc1", { left: 150, top: HEAD[1] - 273, rotation: -7 });
+  script($("#sc1 .w"), __SCR_T__, 0.3);
+  smear("#T1 .key", __T1_OUT__); cardsOut(["#n1", "#n2", "#n3"], __T1_OUT__ - 0.03); fadeOut(["#tk1a", "#tk1b"], __T1_OUT__); scriptOut("#sc1", __T1_OUT__);
+
+  hold();
+  tl.set({}, {}, END);
+  window.__timelines = window.__timelines || {};
+  window.__timelines["main"] = tl;
+  tl.seek(0);
+})();
+</script>
+</body>
+</html>

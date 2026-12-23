@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+/* BAKE: where the cutout sits over each plate and where the face is. Written by tools/bake.py, do not edit by hand. */
+:root { --cw-l: 136.4px; --cw-t: 1055.8px; --cw-w: 898.1px; --cw-h: 864px; --cc-l: -347.5px; --cc-t: 638.75px; --cc-w: 1975px; --cc-h: 1900px; --w-fx: 540px; --w-fy: 1315px; --c-fx: 540px; --c-fy: 1209px; }
+/* /BAKE */
+__KIT_CSS__
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="__END__" data-width="1080" data-height="1920">
+
+<!-- STARTER: three scenes that already render, one of each kind. Replace every word with words the speaker says (words.txt),
+     retime every line to those words, then add scenes. Rows marked A are the first lockup, B the one after the click. -->
+
+<!-- ============ S1  wide (beat A): glass phone, plus marks, loader squares, lockup, click, swap ============ -->
+<div id="s1" class="scene wideshot" data-layout-allow-overflow data-layout-allow-overlap><div class="in" id="s1in" style="transform-origin:540px 1240px">
+  <video id="s1v" class="clip plate" src="assets/v/wide.mp4" muted playsinline data-start="0" data-duration="__C1__" data-media-start="0" data-track-index="2"></video>
+  <div class="vig wide"></div>
+  <div class="beam"><i></i></div>
+  <div class="phone" id="s1ph" style="left:190px;top:600px;width:700px;height:1020px;border-radius:124px">
+    <div class="pill" id="s1pill" style="left:273px;top:44px"></div>
+  </div>
+  <svg class="fx" viewBox="0 0 1080 1920"><path id="s1ring" fill="none" stroke="#ff6a1f" stroke-width="12" stroke-linejoin="round" opacity="0"/></svg>
+  <div id="s1sq"><div class="sq" style="left:365px;top:1062px"></div><div class="sq" style="left:437px;top:1062px"></div><div class="sq" style="left:509px;top:1062px"></div><div class="sq" style="left:581px;top:1062px"></div><div class="sq" style="left:653px;top:1062px"></div></div>
+  <!-- lockup A -->
+  <div class="row" data-layout-allow-occlusion style="top:852px;margin-left:-70px"><span class="thin" id="s1a" style="font-size:68px">Thin line</span></div>
+  <div class="row" data-layout-allow-occlusion style="top:878px"><span id="s1l2in" style="display:inline-block"><span class="script" id="s1s" style="font-size:132px">script</span><span class="thin" id="s1b" style="font-size:64px;margin-left:10px"><span class="w">two </span><span class="w">more</span></span></span></div>
+  <div class="row" data-layout-allow-occlusion style="top:1028px"><span class="sh"><span class="big" id="s1k" style="font-size:172px">keyword<i>.</i></span></span></div>
+  <!-- lockup B -->
+  <div class="row" data-layout-allow-occlusion style="top:852px;margin-left:-40px"><span class="thin" id="s1a2" style="font-size:68px"><span class="w">The </span><span class="w">next </span><span class="w">line</span></span></div>
+  <div class="row" data-layout-allow-occlusion style="top:878px"><span class="script" id="s1s2" style="font-size:132px">new script</span></div>
+  <div class="row" data-layout-allow-occlusion style="top:998px"><span class="sh"><span class="big" id="s1k2" style="font-size:226px">swap<i>.</i></span></span></div>
+  <div class="plus" id="s1x1" style="left:918px;top:960px"><b style="left:-62px;top:-13px;width:124px;height:26px"></b><b style="left:-13px;top:-62px;width:26px;height:124px"></b></div>
+  <div class="plus" id="s1x2" style="left:150px;top:786px"><b style="left:-30px;top:-6.5px;width:60px;height:13px"></b><b style="left:-6.5px;top:-30px;width:13px;height:60px"></b></div>
+  <div class="plus" id="s1x3" style="left:190px;top:1262px"><b style="left:-16px;top:-4px;width:32px;height:8px"></b><b style="left:-4px;top:-16px;width:8px;height:32px"></b></div>
+  <!-- the real cutout of the speaker, over the type: the big word sits behind the head -->
+  <div class="cutw wide"><video id="s1c" class="clip" src="assets/v/cut_col.webm" muted playsinline data-start="0" data-duration="__C1__" data-media-start="0" data-track-index="3"></video></div>
+  <svg class="fx" viewBox="0 0 1080 1920"><g fill="none" stroke="#fff" stroke-linecap="round">
+    <path class="cm s1cmA" d="M1040 620 C 860 760, 560 830, 300 790 S 96 700, 178 640" pathLength="1" stroke-width="3" opacity=".55"/>
+    <path class="cm s1cmA" d="M1040 620 C 860 760, 560 830, 300 790 S 96 700, 178 640" pathLength="1" stroke-width="8" opacity=".85"/>
+    <path class="cm s1cmA" d="M1040 620 C 860 760, 560 830, 300 790 S 96 700, 178 640" pathLength="1" stroke-width="14"/>
+    <path class="cm s1cmB" d="M-40 1130 C 200 1110, 520 1110, 800 1145" pathLength="1" stroke-width="3" opacity=".55"/>
+    <path class="cm s1cmB" d="M-40 1130 C 200 1110, 520 1110, 800 1145" pathLength="1" stroke-width="8" opacity=".85"/>
+    <path class="cm s1cmB" d="M-40 1130 C 200 1110, 520 1110, 800 1145" pathLength="1" stroke-width="13"/>
+  </g></svg>
+  <svg class="cur" id="s1cur" style="left:0;top:0" viewBox="0 0 48 48"><path d="M7 5 L41 21 L25 26 L20 43 Z" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round"/></svg>
+  <svg class="badge" id="s1bd" style="left:0;top:0" viewBox="-20 -20 40 40"><g fill="#fff"><circle r="13"/><circle cx="12.6" r="5"/><circle cx="-12.6" r="5"/><circle cy="12.6" r="5"/><circle cy="-12.6" r="5"/><circle cx="8.9" cy="8.9" r="5"/><circle cx="-8.9" cy="8.9" r="5"/><circle cx="8.9" cy="-8.9" r="5"/><circle cx="-8.9" cy="-8.9" r="5"/></g><path d="M-6.2 .4 L-1.8 4.8 L6.6 -4.2" fill="none" stroke="#2a2a2a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div class="vig foot"></div>
+</div></div>
+
+<!-- ============ S2  black card (beat B): thin line, loader squares, one huge word ============ -->
+<div id="s2" class="scene card" data-layout-allow-overflow data-layout-allow-overlap><div class="in" id="s2in" style="transform-origin:540px 760px">
+  <div class="dots" id="s2dots"></div><div class="cglow" id="s2glow"></div>
+  <div class="in" id="s2g" style="transform-origin:540px 760px">
+    <svg class="fx" viewBox="0 0 1080 1920"><g id="s2arcs" fill="none" stroke="#fff" stroke-width="15" stroke-linecap="round">
+      <path d="M 800.0 380.9 A 460 460 0 0 1 955.9 563.6"/><path d="M 280.0 1139.1 A 460 460 0 0 1 124.1 956.4"/></g></svg>
+    <div id="s2sq"><div class="sq" style="left:365px;top:738px"></div><div class="sq" style="left:437px;top:738px"></div><div class="sq" style="left:509px;top:738px"></div><div class="sq" style="left:581px;top:738px"></div><div class="sq" style="left:653px;top:738px"></div></div>
+    <div class="row" data-layout-allow-occlusion style="top:626px;text-align:left;left:158px"><span class="thin" id="s2a" style="font-size:60px"><span class="w">the </span><span class="w">thin </span><span class="w">line </span><span class="w">on </span><span class="w">the </span><span class="w">card</span></span></div>
+    <div class="row" data-layout-allow-occlusion style="top:684px"><span class="gl"><span class="big card" id="s2k" style="font-size:166px">keyword</span></span></div>
+  </div>
+  <div class="cvig"></div>
+</div></div>
+
+<!-- ============ S3  close (beat C): thin line, loader squares, two big words drop in behind the head, loops ============ -->
+<div id="s3" class="scene close" data-layout-allow-overflow data-layout-allow-overlap><div class="in" id="s3in" style="transform-origin:540px 1000px">
+  <video id="s3v" class="clip plate" src="assets/v/close.mp4" muted playsinline data-start="__C2__" data-duration="__S3DUR__" data-media-start="__C2__" data-track-index="2"></video>
+  <div class="vig close"></div>
+  <div class="beam"><i></i></div>
+  <div id="s3sq"><div class="sq" style="left:365px;top:520px"></div><div class="sq" style="left:437px;top:520px"></div><div class="sq" style="left:509px;top:520px"></div><div class="sq" style="left:581px;top:520px"></div><div class="sq" style="left:653px;top:520px"></div></div>
+  <div class="row" data-layout-allow-occlusion style="top:352px"><span class="thin" id="s3a" style="font-size:62px"><span class="w">the </span><span class="w">thin </span><span class="w">line </span><span class="w">before </span><span class="w">the </span><span class="w">word</span></span></div>
+  <div class="row" data-layout-allow-occlusion style="top:404px"><span class="sh"><span class="big ac" id="s3k1" style="font-size:236px;transform-origin:50% 92%">drops</span></span></div>
+  <div class="row" data-layout-allow-occlusion style="top:604px"><span class="thin" id="s3to" style="font-size:112px;position:relative;top:-27px;margin-right:22px">in</span><span class="sh"><span class="big ac" id="s3k2" style="font-size:236px;transform-origin:50% 92%">here<i>.</i></span></span></div>
+  <!-- only the top of the head, over the second big word -->
+  <div class="cutw band" style="--bt:660px;--bh:330px"><video id="s3c" class="clip" src="assets/v/cut_col.webm" muted playsinline data-start="__C2__" data-duration="__S3DUR__" data-media-start="__C2__" data-track-index="3"></video></div>
+  <svg class="fx" viewBox="0 0 1080 1920"><g fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"><path id="s3r1"/><path id="s3r2"/><path id="s3r3"/></g></svg>
+  <div class="vig foot"></div>
+</div></div>
+
+<!-- film burns (tools/burn.py): only on the bigger turns, here the cut from the card back to the speaker -->
+__BURN__
+
+<!-- ============ sound: the voice, the music bed, light SFX on the moves ============ -->
+<audio id="vo" class="clip" src="assets/audio/voice.wav" data-start="0" data-duration="__VOICE__" data-track-index="20" data-volume="1"></audio>
+__MUSIC__
+__SFX__
+</div>
+
+<script>
+(function () {
+  const tl = gsap.timeline({ paused: true });
+__KIT_JS__
+
+  // ---------- cuts: frame numbers of the first frame of each new scene (put them on the clip's own jump cuts: tools/jumps.py) ----------
+  const C1 = fr(__C1F__), C2 = fr(__C2F__), END = __END__;
+  win(1, 0, C1); win(2, C1, C2); win(3, C2, null);
+
+  // =================== S1  wide: lockup A, the click, lockup B ===================
+  sIn(1, 0);
+  tl.fromTo("#s1ph", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "none" }, 0.03);
+  const SWAP = 1.97;                                   // the click: put it where the sentence turns
+  plus("#s1x1", 0.0, [520, -260, -200], SWAP, [-370, -240]);
+  plus("#s1x2", 0.03, [-460, -160, 240], SWAP, [390, -66]);
+  plus("#s1x3", 0.06, [-420, 60, -160], SWAP, [350, -542]);
+  squares("#s1sq", [0.17, 0.24, 0.31, 0.38, 0.45], 1.27);
+  comet(".s1cmA", 0.06, 0.74);
+  revealRL("#s1a", 0.26, 0.24);
+  writeOn("#s1s", 0.5, 0.46);
+  lands("#s1b", [0.99, 1.17], { c0: AC });
+  comet(".s1cmB", 1.2, 0.34, "power1.in");
+  slideIn("#s1k", 1.32);
+  pointer("#s1cur", "#s1bd", 1.38, SWAP - 0.02, [578, 652], [604, 776]);
+  collapse("#s1ph", "#s1pill", SWAP + 0.01, [440, 620, 200]);
+  pushIn(1, SWAP + 0.01, C1 - 0.3);
+  ghostOut("#s1a", SWAP - 0.04);
+  lands("#s1a2", [1.96, 2.07, 2.31]);
+  whipOut("#s1l2in", 2.36, 0.32);
+  writeOn("#s1s2", 2.73, 0.42, true);
+  shrinkOut("#s1k", 3.03);
+  pop("#s1k2", 3.165);
+  ringBurst("#s1ring", 3.17, 540, 1070, 430);
+  whipOut("#s1a2", C1 - 0.5, 0.3); whipOut("#s1s2", C1 - 0.42, 0.32);     // the big word is left alone, then defocus, then the cut
+  sOut(1, C1, 1.2);
+
+  // =================== S2  black card ===================
+  cIn(2, C1);
+  cardBody(2, C1, C2, -1);
+  lands("#s2a", [C1 + 0.01, C1 + 0.46, C1 + 0.59, C1 + 0.77, C1 + 0.89, C1 + 1.01], { d: 0.18 });
+  squares("#s2sq", [C1 + 0.12, C1 + 0.32, C1 + 0.52, C1 + 0.72, C1 + 0.92], C1 + 1.06);
+  slideIn("#s2k", C1 + 1.16, { x: -560, d: 0.22 });
+  glowUp("#s2glow", C1 + 1.16);
+  sOut(2, C2);
+
+  // =================== S3  close: thin line, then two big words drop in ===================
+  sIn(3, C2, 1.34);
+  shotPush(3, C2, END, 1.05, 540, 1114);
+  lands("#s3a", [C2 + 0.36, C2 + 0.45, C2 + 0.6, C2 + 0.72, C2 + 0.84, C2 + 1.08]);
+  squares("#s3sq", [C2 + 1.26, C2 + 1.5, C2 + 1.62, C2 + 1.74, C2 + 2.1], C2 + 2.23);
+  pop("#s3k1", C2 + 2.38, { s: 1.5, y: 30, d: 0.3 });
+  hide("#s3to"); land("#s3to", C2 + 2.7, { c0: AC });
+  pop("#s3k2", C2 + 2.98, { s: 1.5, y: 30, d: 0.3 });
+  loopsIn([["#s3r1", 34, 170, 330, 0.0], ["#s3r2", 24, 246, 304, 0.05], ["#s3r3", 12, 306, 292, 0.1]], C2 + 2.39);
+
+  // film burn on the cut back to the speaker: red rises through the defocus, the bright peak sits on the cut
+  __BURNJS__
+
+  // hold the last frame to the end
+  tl.to({}, { duration: 0.001 }, END - 0.001);
+  window.__timelines = window.__timelines || {};
+  window.__timelines["main"] = tl;
+})();
+</script>
+</body>
+</html>

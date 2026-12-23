@@ -1,0 +1,60 @@
+{
+ "name": "editorial",
+ "idea": "A magazine feature: blush paper and deep plum, a high-contrast upright serif with a clean geometric sans, one mint.",
+ "grounds": {
+  "paper": {
+   "color": "#F0E2D8",
+   "center": "#F7ECE4",
+   "weave": 0.45,
+   "grain": 0.28,
+   "scratches": 5,
+   "vignette": 0.12,
+   "ink": "#24102B",
+   "light": true
+  },
+  "night": {
+   "color": "#2A1132",
+   "center": "#381843",
+   "grain": 0.45,
+   "scratches": 6,
+   "vignette": 0.36,
+   "ink": "#12061a"
+  }
+ },
+ "footage": {
+  "saturation": 0.9,
+  "contrast": 1.06,
+  "warmth": 0.05,
+  "shade": [
+   "right",
+   0.5,
+   0.62
+  ]
+ },
+ "reel": {
+  "bg": "#2A1132",
+  "ink": "#F3E6DF",
+  "sub": "#8a8d94",
+  "accent": "#17B890"
+ },
+ "colors": {
+  "accent": "#17B890",
+  "ink": "#24102B",
+  "pale": "#F3E6DF"
+ },
+ "type": {
+  "lead": {
+   "family": "Poppins",
+   "weight": 500
+  },
+  "hero": {
+   "family": "Playfair Display",
+   "weight": 800,
+   "note": "upright, tight tracking (-.035em), about 0.74x the size of a light serif italic; the italic is kept for one or two words"
+  },
+  "mark": {
+   "note": "a thin mint pencil line: stroke 7 px, wobble on"
+  }
+ },
+ "css": ".lead{font-family:'Poppins';font-weight:500;letter-spacing:-.015em}\n.hero{font-family:'Playfair Display';font-weight:800;letter-spacing:-.035em}\n.pencil{stroke-width:7px}"
+}

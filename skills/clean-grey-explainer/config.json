@@ -1,0 +1,30 @@
+{
+  "handle": "",
+  "bio": "",
+  "size": [1080, 1920],
+  "words_per_second": 3.35,
+  "script_words": [150, 190],
+  "tail": 2.2,
+  "render_fps": 60,
+  "voice": {
+    "elevenlabs": {
+      "voice_id": "",
+      "model_id": "eleven_multilingual_v2",
+      "stability": 0.6,
+      "similarity_boost": 0.75
+    },
+    "say_as": {
+      "FAQ": "F.A.Q.",
+      "CRM": "C.R.M.",
+      "SEO": "S.E.O.",
+      "UI": "U.I."
+    }
+  },
+  "music": {
+    "default": "engine/assets/music/bed-steady.wav",
+    "bed": 0.22,
+    "under_loud_db": 5.5
+  },
+  "deliver_dir": "",
+  "hyperframes": "hyperframes@0.10.41"
+}

@@ -1,0 +1,33 @@
+{
+  "name": "__NAME__",
+  "style": "__STYLE__",
+  "size": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "tail": 3.5,
+  "theme": {
+    "accent": "#ff6a1f",
+    "second": "#5d8bff"
+  },
+  "fonts": {
+    "text": "Montserrat"
+  },
+  "handle": "",
+  "hud": {
+    "left": "",
+    "right": ""
+  },
+  "pace": {
+    "keep": 0.17,
+    "keep_long": 0.36,
+    "min_stop": 0.0,
+    "min_comma": 0.0
+  },
+  "voice_lufs": -15,
+  "music_source": "work/music-edit.wav",
+  "music_bed": null,
+  "sfx_library": "",
+  "hyperframes": "hyperframes@0.10.41"
+}

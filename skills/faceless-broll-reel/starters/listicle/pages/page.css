@@ -1,0 +1,11 @@
+/* stand-in pages, drawn at phone width (412 px) so the text is big inside the card. Swap them for real captures. */
+@font-face { font-family: Inter; src: url('../assets/fonts/Inter-Variable.ttf'); font-weight: 100 900; }
+* { box-sizing: border-box; margin: 0; }
+body { width: 412px; min-height: 1400px; background: #0d1117; color: #e6edf3; font: 400 16px/1.5 Inter, sans-serif; }
+nav { height: 52px; display: flex; align-items: center; gap: 10px; padding: 0 18px; border-bottom: 1px solid #2a313c; font-weight: 700; }
+nav i { width: 22px; height: 22px; border-radius: 7px; background: var(--c); }
+main { padding: 22px 18px; } h1 { font-size: 30px; line-height: 1.12; letter-spacing: -.03em; } p { margin-top: 10px; color: #9aa4b1; }
+.btn { display: inline-block; margin-top: 16px; padding: 9px 16px; border-radius: 9px; background: var(--c); color: #0d1117; font-weight: 700; }
+.row { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; padding: 13px 14px; border: 1px solid #2a313c; border-radius: 12px; background: #151b23; }
+.row b { font-weight: 650; } .row span { color: var(--c); font-weight: 650; } h2 { margin-top: 26px; font-size: 19px; }
+.bar { height: 8px; margin-top: 8px; border-radius: 4px; background: #2a313c; overflow: hidden; } .bar i { display: block; height: 100%; background: var(--c); }

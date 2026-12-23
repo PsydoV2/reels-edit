@@ -1,0 +1,28 @@
+{
+ "slug": "amber-caps",
+ "fps": 25,
+ "size": [
+  1920,
+  1080
+ ],
+ "end": 18.96,
+ "cuts": [],
+ "media": {
+  "face": [
+   [
+    0,
+    0.56,
+    0.34,
+    0.27
+   ]
+  ],
+  "files": [
+   {
+    "kind": "cutout",
+    "file": "assets/v/cut.webm",
+    "from": 3.2,
+    "to": 9.76
+   }
+  ]
+ }
+}

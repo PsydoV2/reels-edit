@@ -1,0 +1,22 @@
+Licences for this reel. Fill in the voice line and anything you added before delivering.
+
+Music
+- bed-steady.wav, made in code for this repo (reels-shared/tools/make_sounds.py), free to use.
+  Or: <your track, its source and licence>
+
+Sound effects
+- Made in code for this repo, free to use. Or: <your sounds, their source and licence>
+
+Voice
+- <your own recording, or the text-to-speech service, model and voice>. Pauses trimmed, never stretched.
+
+Pictures and clips
+- The clips and stills inside windows are frames of this film's own draft render (assets/plates, assets/stills).
+- <anything supplied or generated, with its source>
+
+Logos
+- <list>: trademarks of their owners, used to name their products (SVGs from Simple Icons, CC0, or the brand).
+- Line icons from Lucide (ISC licence), if any were used (assets/icons).
+
+Fonts and code
+- Inter and JetBrains Mono (SIL Open Font License). GSAP through HyperFrames. motion-toolkit (engine/assets/licenses).

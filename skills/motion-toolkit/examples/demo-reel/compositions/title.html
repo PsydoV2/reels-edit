@@ -1,0 +1,129 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #f3f3f1; }
+    #a-wrap { position: absolute; inset: 0; background: #f3f3f1; overflow: hidden; }
+    #a-stage { position: absolute; inset: 0; }
+    #a-far { position: absolute; inset: -30%; background-image: radial-gradient(circle, #cbcbc5 1.7px, transparent 2px); background-size: 44px 44px; background-position: center; }
+    #a-mid, #a-near { position: absolute; inset: 0; }
+    .a-ttl { position: absolute; left: 118px; top: 540px; font: 700 172px/0.94 Inter, sans-serif; letter-spacing: -0.05em; color: #111; }
+    .a-line { display: block; white-space: nowrap; }
+    #a-l1, #a-l2 { visibility: hidden; opacity: 0; display: inline-block; }
+    #a-dot { display: inline-block; color: #1f44ff; visibility: hidden; opacity: 0; }
+    .a-sub { position: absolute; left: 126px; font: 400 42px/1.3 Inter, sans-serif; color: #5b5b56; letter-spacing: -0.01em; visibility: hidden; opacity: 0; white-space: nowrap; }
+    #a-s1 { top: 935px; }
+    #a-s2 { top: 990px; }
+    #a-ruler { position: absolute; left: 0; top: 1060px; width: 1080px; height: 220px; overflow: visible; }
+    #a-ruler path { fill: none; stroke: #111; stroke-linecap: round; }
+    #a-base { stroke-width: 2.5; }
+    #a-ticks { stroke-width: 2; stroke: #9a9a94 !important; }
+    #a-labels { position: absolute; left: 0; top: 1160px; width: 1080px; height: 40px; visibility: hidden; opacity: 0; }
+    #a-labels span { position: absolute; top: 0; font: 400 28px "JetBrains Mono", monospace; color: #6f6f6a; transform: translateX(-50%); }
+    .a-kf { position: absolute; top: 1113px; width: 26px; height: 26px; margin-left: -13px; }
+    .a-kf i { position: absolute; inset: 4px; border: 3px solid #1f44ff; background: #f3f3f1; transform: rotate(45deg); }
+    #a-ph { position: absolute; left: 124px; top: 1072px; width: 0; height: 0; visibility: hidden; opacity: 0; }
+    #a-ph b { position: absolute; left: -1.5px; top: 0; width: 3px; height: 92px; background: #1f44ff; }
+    #a-ph s { position: absolute; left: -11px; top: -12px; width: 22px; height: 16px; background: #1f44ff; border-radius: 3px; }
+  </style>
+
+  <div id="root" data-composition-id="title" data-width="1080" data-height="1920">
+    <div id="a-wrap">
+      <div id="a-stage">
+        <div id="a-far" data-z="900" data-layout-ignore></div>
+        <div id="a-mid" data-z="0">
+          <div class="a-ttl">
+            <span class="a-line"><span id="a-l1">Motion</span></span>
+            <span class="a-line"><span id="a-l2">that lands</span><span id="a-dot">.</span></span>
+          </div>
+          <div id="a-s1" class="a-sub">Springs, depth cameras, mattes</div>
+          <div id="a-s2" class="a-sub">and trim paths for every edit.</div>
+        </div>
+        <div id="a-near" data-z="-380">
+          <svg id="a-ruler" viewBox="0 0 1080 220" width="1080" height="220">
+            <path id="a-ticks" d="" />
+            <path id="a-base" d="M124 66 L956 66" />
+          </svg>
+          <div id="a-labels" data-layout-allow-safe-zone></div>
+          <div id="a-k1" class="a-kf"><i></i></div>
+          <div id="a-k2" class="a-kf"><i></i></div>
+          <div id="a-k3" class="a-kf"><i></i></div>
+          <div id="a-ph"><b></b><s></s></div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        const RULER_X = 124, RULER_W = 832, PH_START = 0.2, PH_SPAN = 2.4; // the ruler shows 72 frames
+        const KEYS = [0.3, 1.3, 2.05];                                     // the title's own keyframe times
+        const xAt = (t) => ((t - PH_START) / PH_SPAN) * RULER_W;
+
+        function build() {
+          const { camera, keys, textRange, cut, trim, settle, react, tx, finish } = AE;
+          const tl = gsap.timeline({ paused: true });
+
+          // Ruler geometry (static, built once): a tick every 2 frames, a tall one every 12.
+          let d = '';
+          for (let f = 0; f <= 72; f += 2) {
+            const x = RULER_X + (f / 72) * RULER_W, tall = f % 12 === 0;
+            d += 'M' + x.toFixed(1) + ' ' + (tall ? 40 : 52) + ' L' + x.toFixed(1) + ' 66 ';
+          }
+          document.getElementById('a-ticks').setAttribute('d', d);
+          const labels = document.getElementById('a-labels');
+          for (let f = 0; f <= 72; f += 12) {
+            const s = document.createElement('span');
+            s.textContent = f + 'f';
+            s.style.left = RULER_X + (f / 72) * RULER_W + 'px';
+            labels.appendChild(s);
+          }
+          ['a-k1', 'a-k2', 'a-k3'].forEach((id, i) => { document.getElementById(id).style.left = RULER_X + xAt(KEYS[i]) + 'px'; });
+
+          // 2.5D camera: the shot cuts in already moving, dollies in and un-rolls on long settles,
+          // then breathes. Three depths: dot grid far behind, title on the focal plane, ruler in front.
+          camera(tl, '#a-stage', {
+            z: [[0, -380], [2.6, 0, 'kit.land']],
+            x: [[0, 130], [2.6, 0, 'kit.land']],
+            roll: [[0, -2.2], [2.8, 0, 'kit.heavy']],
+            handheld: { x: 3, y: 2.5, roll: 0.08, freq: 0.45, seed: 5 },
+            until: 5.35,
+          });
+
+          // Title: an AE range selector sweeps each line's characters up out of their own masks.
+          textRange(tl, '#a-l1', KEYS[0], 1.0, { by: 'chars', from: { yPercent: 118, rotation: 10 }, origin: '0% 100%', width: 0.6, shape: 'kit.land' });
+          textRange(tl, '#a-l2', KEYS[0] + 0.18, 1.0, { by: 'chars', from: { yPercent: 118, rotation: 10 }, origin: '0% 100%', width: 0.6, shape: 'kit.land' });
+
+          // The full stop is dropped and keeps its speed into an inertial bounce (the one accent).
+          cut(tl, '#a-dot', KEYS[1]);
+          keys(tl, '#a-dot', { y: [[KEYS[1], -340], [KEYS[2], 0, settle('easings.inQuad', KEYS[2] - KEYS[1], { freq: 3.4, decay: 9 })]] }, { smear: { max: 16 } });
+
+          // Supporting copy just cuts on, the second line answering the first.
+          cut(tl, '#a-s1', 1.55);
+          cut(tl, '#a-s2', 1.55 + react(2));
+
+          // Ruler: trim paths draw the baseline then the ticks; labels cut on; keyframes pop on a
+          // spring; the playhead runs at constant speed and fills each keyframe as it crosses it.
+          trim(tl, '#a-base', 0.05, 0.7, { end: [0, 1], ease: 'kit.land' });
+          trim(tl, '#a-ticks', 0.15, 0.8, { end: [0, 1], ease: 'kit.land' });
+          cut(tl, '#a-labels', 0.4);
+          ['#a-k1', '#a-k2', '#a-k3'].forEach((s, i) => {
+            keys(tl, s, { scale: [[0.42 + react(i), 0], ['+0.5', 1, 'spring(0.42,0.62)']] });
+            tl.set(s + ' i', { backgroundColor: '#1f44ff' }, KEYS[i]);
+          });
+          cut(tl, '#a-ph', PH_START);
+          keys(tl, '#a-ph', { x: [[PH_START, 0], [PH_START + PH_SPAN, RULER_W, 'linear']] });
+
+          // Out: whip left. The cut lands on the fastest frame of the move (the seam at 5.0 s);
+          // the explainer scene catches the same speed on the other side, and this scene keeps
+          // travelling underneath until it has covered the frame (the host runs to 5.35 s).
+          tx.whip(tl, { out: '#a-wrap', at: 5, dir: 'left', duration: 0.52 });
+
+          finish(tl, 'title', 5.35);
+        }
+
+        const fonts = document.fonts ? Promise.all([
+          document.fonts.load('700 172px Inter'), document.fonts.load('400 42px Inter'), document.fonts.load('400 28px "JetBrains Mono"'),
+        ]) : Promise.resolve();
+        fonts.then(build, build);
+      })();
+    </script>
+  </div>
+</template>

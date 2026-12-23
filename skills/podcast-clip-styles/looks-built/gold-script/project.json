@@ -1,0 +1,29 @@
+{
+ "slug": "gold-script",
+ "fps": 25,
+ "size": [
+  1080,
+  1920
+ ],
+ "end": 23.64,
+ "cuts": [],
+ "media": {
+  "face": [
+   [
+    0,
+    0.5,
+    0.36,
+    0.2
+   ]
+  ],
+  "files": [
+   {
+    "kind": "cutout",
+    "file": "assets/v/cut.webm",
+    "from": 0,
+    "to": 18.92
+   }
+  ],
+  "track": true
+ }
+}

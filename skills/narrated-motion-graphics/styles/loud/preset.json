@@ -1,0 +1,7 @@
+{
+  "tail": 3.5,
+  "theme": { "accent": "#ff6a1f", "second": "#5d8bff" },
+  "hud": { "left": "MOTION GRAPHICS", "right": "{handle} · {w} × {h} · {fps} FPS" },
+  "pace": { "keep": 0.17, "keep_long": 0.36, "min_stop": 0.0, "min_comma": 0.0 },
+  "music_bed": null
+}

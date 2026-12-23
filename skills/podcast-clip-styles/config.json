@@ -1,0 +1,5 @@
+{
+ "hyperframes": "hyperframes@0.10.41",
+ "whisper_model": "small.en",
+ "target_lufs": -14
+}

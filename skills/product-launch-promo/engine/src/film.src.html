@@ -1,0 +1,503 @@
+<template>
+  <style>
+    /* PRODUCT PROMO ENGINE. The narration builds as a headline at the top, one word a sentence punches up huge, and
+       one product card under it shows the claim happening. Two grounds (warm light, graphite) flip with a sweep of
+       rounded tiles. docs/style.md has the look, docs/kit.md every function. Scene files are pasted in at SCENES. */
+    @font-face { font-family: "Inter"; src: url("assets/fonts/Inter-Variable.ttf") format("truetype"); font-weight: 100 900; font-style: normal; }
+    @font-face { font-family: "Inter Tight"; src: url("assets/fonts/InterTight-Variable.ttf") format("truetype"); font-weight: 100 900; font-style: normal; }
+    @font-face { font-family: "DM Mono"; src: url("assets/fonts/DMMono-Medium.ttf") format("truetype"); font-weight: 500; font-style: normal; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #f8f4f2; }
+    #f-all { position: absolute; inset: 0; overflow: hidden; font-family: "Inter", sans-serif; }
+    #f-all div, #f-all span { box-sizing: border-box; }
+    .abs { position: absolute; }
+
+    /* ===== GROUNDS: light underneath, graphite on top shown through a clip ===== */
+    #bgL { position: absolute; inset: 0; background: linear-gradient(180deg, #f8f4f2 0%, #fcf8f6 100%); }
+    #bgD { position: absolute; inset: 0; background:
+      radial-gradient(75% 38% at 50% 104%, rgba(242, 107, 29, 0.26) 0%, rgba(62, 30, 12, 0.18) 45%, rgba(62, 30, 12, 0) 72%),
+      linear-gradient(180deg, #2c2c2e 0%, #1d1d20 55%, #161618 100%); clip-path: polygon(0 0, 0 0, 0 0); }
+    .drift { position: absolute; inset: 0; overflow: hidden; }
+    .dt { position: absolute; border-radius: 26%; }
+    .sc { position: absolute; inset: 0; display: none; }
+    /* each scene is a stage in depth: the camera turns it (cam), pieces on it can stand forward or back */
+    .stg, .g3 { transform-style: preserve-3d; }
+    .stg { position: absolute; inset: 0; }
+    .bit { position: absolute; border-radius: 28%; display: none; }
+    .bigic { position: absolute; left: 0; top: 0; display: none; align-items: center; justify-content: center; }
+
+    /* ===== THE MARK: the real logo and name of the tool the reel is about ===== */
+    .mark { position: absolute; left: 0; top: 0; width: {{W}}px; height: 0; }
+    .mark > div { position: absolute; left: 50%; top: 170px; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 14px; white-space: nowrap; font-weight: 600; font-size: 34px; letter-spacing: -0.02em; }
+    .mark img { width: 44px; height: 44px; object-fit: contain; display: block; }
+
+    /* ===== HEADLINE ===== */
+    #f-nar { position: absolute; inset: 0; }
+    .ph { position: absolute; inset: 0; display: none; }
+    .nw { position: absolute; left: 0; top: 0; transform-origin: 0 0; white-space: pre; font-weight: 700; line-height: 1; letter-spacing: -0.028em; opacity: 0; will-change: transform, filter; }
+    .nw.H, .nw.k { font-family: "Inter Tight", "Inter", sans-serif; font-weight: 800; letter-spacing: -0.035em; }
+    .nw.bar { font-weight: 800; padding: 0.04em 0.2em 0.11em; border-radius: 0.2em; }
+    .big { position: absolute; left: 0; top: 0; transform-origin: 0 0; white-space: pre; font-family: "Inter Tight", "Inter", sans-serif; font-weight: 800; line-height: 1; letter-spacing: -0.045em; color: #f26b1d; opacity: 0; display: none; }
+    .mono { font-family: "DM Mono", monospace; letter-spacing: 0; }
+
+    /* ===== TRANSITION TILES (one pool, used by the ground sweep and the card dissolve) ===== */
+    #f-tiles { position: absolute; inset: 0; display: none; pointer-events: none; }
+    .tt { position: absolute; border-radius: 26%; }
+    svg.ic { position: absolute; overflow: visible; }
+  </style>
+
+  <div id="root" data-composition-id="film" data-width="{{W}}" data-height="{{H}}">
+    <div id="f-all">
+      <div id="bgL"></div>
+      <div id="driftL" class="drift"></div>
+      <div id="bgD"></div>
+      <div id="driftD" class="drift"></div>
+      <div id="f-plates" class="abs" style="inset: 0">
+<!--PLATES-->
+      </div>
+      <div id="f-scenes" class="abs" style="inset: 0"></div>
+      <div id="markL" class="mark"></div>
+      <div id="markD" class="mark"></div>
+      <div id="f-nar"></div>
+      <div id="f-tiles"></div>
+      <div id="f-fx" class="abs" style="inset: 0; pointer-events: none"></div>
+      <svg id="f-defs" width="0" height="0" style="position: absolute; left: 0; top: 0"><defs></defs></svg>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      /*__DATA__*/
+      const $ = (s) => document.querySelector(s);
+      const NS = "http://www.w3.org/2000/svg", VW = SIZE[0], VH = SIZE[1];
+
+      function build() {
+        const rootTl = gsap.timeline({ paused: true });
+        const tl = gsap.timeline();
+        rootTl.add(tl, 0);
+        const W = WORDS.map((q) => q[1]), WE = WORDS.map((q) => q[2]), TX = WORDS.map((q) => q[0]);
+        const ticks = [];                    /* per-frame work: ticks.push((T) => ...). GSAP's onUpdate does not fire when the renderer seeks. */
+        const mk = (parent, cls = "abs", css = "", html = "") => { const e = document.createElement("div"); e.className = cls; e.style.cssText = css; e.innerHTML = html; parent.appendChild(e); return e; };
+        const svg = (parent, x, y, w, h, inner) => { const s = document.createElementNS(NS, "svg"); s.setAttribute("class", "ic"); s.setAttribute("width", w); s.setAttribute("height", h); s.setAttribute("viewBox", `0 0 ${w} ${h}`); s.style.left = x + "px"; s.style.top = y + "px"; s.innerHTML = inner; parent.appendChild(s); return s; };
+        const hash = (n) => { let q = Math.imul((n | 0) ^ 0x9e3779b9, 0x85ebca6b); q ^= q >>> 13; q = Math.imul(q, 0xc2b2ae35); q ^= q >>> 16; return (q >>> 0) / 4294967296; };
+        const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+        const P0 = (t) => Math.max(0, t);
+        const lerp = (a, b, u) => a + (b - a) * u;
+        /* the house ease, cubic-bezier(.2,.7,.3,1), as a function of 0-1 */
+        const EASE = (() => { const x1 = 0.2, y1 = 0.7, x2 = 0.3, y2 = 1; const bz = (a, b, s) => 3 * a * s * (1 - s) * (1 - s) + 3 * b * s * s * (1 - s) + s * s * s;
+          return (u) => { if (u <= 0) return 0; if (u >= 1) return 1; let lo = 0, hi = 1, s = u; for (let k = 0; k < 22; k++) { s = (lo + hi) / 2; if (bz(x1, x2, s) < u) lo = s; else hi = s; } return bz(y1, y2, s); }; })();
+        const hex = (h) => { h = h.replace("#", ""); return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)]; };
+        const mix = (a, b, u) => { const A = hex(a), B = hex(b); return `rgb(${Math.round(lerp(A[0], B[0], u))},${Math.round(lerp(A[1], B[1], u))},${Math.round(lerp(A[2], B[2], u))})`; };
+
+        /* ---------- the two grounds (warm light studio, graphite studio) ---------- */
+        const ORANGE = "#f26b1d";
+        const LIGHT = { g: "light", ink: "#14161a", sub: "#807b74", faint: "#b9b3ad", arriving: "#d3d6db", card: "#ffffff", edge: "rgba(20,22,26,0.06)", line: "#eeeae6", track: "#efebe7", fill: "#14161a",
+          top: "#f8f4f2", bot: "#fcf8f6", bar: "#14161a", barInk: "#ffffff", drift: "rgba(20,22,26,0.035)",
+          shadow: "0 2px 6px rgba(20,22,26,.05), 0 26px 64px rgba(92,70,50,.16)", shadowS: "0 1px 3px rgba(20,22,26,.07), 0 10px 24px rgba(92,70,50,.12)" };
+        const DARK = { g: "dark", ink: "#f5f6f8", sub: "#9d9da4", faint: "#5d5f66", arriving: "#3b3f4b", card: "#1c1d20", edge: "rgba(255,255,255,0.08)", line: "#2a2b30", track: "#2a2b30", fill: "#f5f6f8",
+          top: "#2c2c2e", bot: "#161618", bar: "#ffffff", barInk: "#0e0f12", drift: "rgba(255,255,255,0.045)",
+          shadow: "0 2px 6px rgba(0,0,0,.35), 0 30px 70px rgba(0,0,0,.5)", shadowS: "0 1px 3px rgba(0,0,0,.4), 0 12px 26px rgba(0,0,0,.4)" };
+        const THEMES = { light: LIGHT, dark: DARK };
+        const G0 = (THEME && THEME.start) || "light";
+        const groundAt = (th, y) => mix(th.top, th.bot, clamp(y / VH));
+
+        /* ---------- event log: sounds and scenes the tools read back (tools/events.py) ---------- */
+        const EV = { sfx: [], plates: [], stills: 0, stillScenes: [], scenes: [], said: [] };
+        /* sfx(t, kind, gain): place a sound by hand. kind: pop up whoosh swish ding shutter marker scribble tick impact riser type */
+        const sfx = (t, kind, gain = 0) => EV.sfx.push([+Math.max(0, t).toFixed(3), kind, gain, 1]);
+        const autoSfx = (t, kind, gain = 0, extra) => { const at = +Math.max(0, t).toFixed(3);      /* two pieces asking for the same sound at once get one */
+          if (EV.sfx.some((q) => q[1] === kind && Math.abs(q[0] - at) < 0.04)) return; EV.sfx.push([at, kind, gain, 0].concat(extra || [])); };
+
+        /* ---------- transition tiles: one 120 px grid over the frame ---------- */
+        const S = 120, NC = Math.ceil(VW / S), NR = Math.ceil(VH / S), TILES = [], TL = $("#f-tiles");
+        for (let r = 0; r < NR; r++) for (let c = 0; c < NC; c++) { const e = mk(TL, "tt", `left:${c * S + 4}px;top:${r * S + 4}px;width:${S - 8}px;height:${S - 8}px;display:none`); TILES.push({ e, c, r, cy: r * S + S / 2, h: hash(r * 97 + c * 13 + 7), h2: hash(r * 31 + c * 71 + 3), vis: false }); }
+        const JIT = [...Array(NC)].map((_, c) => Math.floor(hash(c * 7 + 11) * 3));    /* a jagged front: each column runs 0-2 tiles ahead or behind */
+
+        /* ---------- scenes ---------- */
+        const SCN = []; let CUR = null;
+        const WD = 0.55, SW = 0.2;            /* ground sweep length; each half of the card dissolve */
+        /* scene(id, t0, t1, o): a full-frame layer shown from t0 (to t1, or until the next scene takes over).
+           o.g: "light" | "dark" (default: the ground of the scene before). A change of ground sweeps in on rounded
+           tiles, starting at t0; on the same ground the old card breaks into tiles and the new one builds from them,
+           centred on t0. o.tr: "wipe" | "swap" | "none" overrides that. o.dir: "down" | "up" for the sweep. */
+        /* Each scene is a stage seen through a lens (PERSP): the camera stands its card up as the scene arrives,
+           drifts and pushes in slowly while it holds, and lays it back as the next scene takes over. o.enter: your
+           own starting pose ({ rx, ry, rz, x, y, z, s }), o.still: true for no camera at all. */
+        const PERSP = 1700;
+        function scene(id, t0, t1, o = {}) {
+          const prev = SCN[SCN.length - 1], g = o.g || (prev ? prev.g : G0), zone = o.zone || [560, 1640], oy = (zone[0] + zone[1]) / 2;
+          const host = mk($("#f-scenes"), "sc", `perspective:${PERSP}px;perspective-origin:${VW / 2}px ${oy}px`);
+          const e = mk(host, "stg", `transform-origin:${VW / 2}px ${oy}px`);
+          CUR = { id, el: host, st: e, t0: P0(t0), t1: t1 != null ? t1 : null, g, th: THEMES[g], tr: o.tr || (prev ? (prev.g !== g ? "wipe" : "swap") : "none"), dir: o.dir || "down", zone, cams: [], enter: o.enter, still: !!o.still, n: SCN.length };
+          e.th = CUR.th; SCN.push(CUR); return e;
+        }
+        /* cam(t, pose, d): move the camera of the current scene from t, over d seconds (0.8), to pose: offsets from
+           the resting card, held until the next cam(). x, y in px (x: +370 brings the left of a wide card to the
+           middle), z in px toward you (a push in), rx (tips the top away), ry (turns the right side away), rz (roll)
+           in degrees, s a scale. Camera moves read best on a word, and with time to settle before the next. */
+        function cam(t, pose, d = 0.8) { CUR.cams.push({ t: P0(t), d, pose }); }
+        const TH = () => (CUR ? CUR.th : THEMES[G0]);
+
+        /* ===== MOVES (rise out of a blur, no bounce) ===== */
+        /* every move takes o.sfx: false (silent), or a kind in place of its default sound, and o.gain in dB */
+        function pop(el, t, o = {}) { if (o.sfx !== false) autoSfx(t, o.sfx || "pop", o.gain != null ? o.gain : -4); gsap.set(el, { opacity: 0, scale: o.from != null ? o.from : 0.9, filter: "blur(8px)" }); tl.to(el, { opacity: 1, scale: 1, filter: "blur(0px)", duration: o.d || 0.36, ease: "power3.out" }, P0(t)); return el; }
+        function rise(el, t, o = {}) { if (o.sfx !== false) autoSfx(t, o.sfx || "up", o.gain != null ? o.gain : -6); gsap.set(el, { opacity: 0, y: o.y != null ? o.y : 36, filter: "blur(8px)" }); tl.to(el, { opacity: 1, y: 0, filter: "blur(0px)", duration: o.d || 0.42, ease: "power3.out" }, P0(t)); return el; }
+        function fade(el, t, o = {}) { tl.to(el, { opacity: o.to != null ? o.to : 0, filter: o.blur ? `blur(${o.blur}px)` : "none", duration: o.d || 0.24, ease: "power2.inOut" }, P0(t)); }
+        const drift = (el, t0, t1, from = 1, to = 1.025) => tl.fromTo(el, { scale: from }, { scale: to, duration: Math.max(0.1, t1 - t0), ease: "none", immediateRender: false }, P0(t0));
+        function stroke(p, t, d = 0.6, ease = "power2.inOut") { const L = (p.getTotalLength ? p.getTotalLength() : 600) + 1; gsap.set(p, { opacity: 0, attr: { "stroke-dasharray": L, "stroke-dashoffset": L } }); tl.set(p, { opacity: 1 }, P0(t)); tl.to(p, { attr: { "stroke-dashoffset": 0 }, duration: d, ease }, P0(t)); return p; }
+        function typeInto(el, text, t0, dur, o = {}) { if (o.sfx !== false) autoSfx(t0, "type", o.gain != null ? o.gain : -6, [dur, text.length]); const out2 = [], wr = document.createElement("span"); el.appendChild(wr);   /* one inline wrapper, so a flex parent keeps the spaces */
+          [...text].forEach((ch, i, a) => { const s = document.createElement("span"); s.textContent = ch; s.style.whiteSpace = ch === " " ? "normal" : "pre"; s.style.display = "none"; wr.appendChild(s); out2.push(s); tl.set(s, { display: "inline" }, P0(t0 + (dur * i) / a.length)); }); return out2; }
+
+        /* ===== MOTION: pieces that travel, connect and break up (seek-safe: each frame is a pure function of time) ===== */
+        /* SPR: a soft spring for 0-1 (about 4 % past the target, settled by the end). Works as a GSAP ease too. */
+        const SPR = (u) => (u <= 0 ? 0 : u >= 1 ? 1 : 1 - Math.exp(-7 * u) * Math.cos(7 * u));
+        const DEFS = $("#f-defs").firstElementChild; let FXN = 0;
+        const setS = (el, k, v) => { const c = el._c || (el._c = {}); if (c[k] !== v) { el.style[k] = v; c[k] = v; } };
+        /* a directional blur: blurFx(el)(sx, sy) sets it, (0, 0) takes it off. It owns el's filter. */
+        function blurFx(el) {
+          const id = "fx" + FXN++, f = document.createElementNS(NS, "filter");
+          f.setAttribute("id", id); f.setAttribute("x", "-50%"); f.setAttribute("y", "-50%"); f.setAttribute("width", "200%"); f.setAttribute("height", "200%"); f.setAttribute("color-interpolation-filters", "sRGB");
+          const b = document.createElementNS(NS, "feGaussianBlur"); b.setAttribute("stdDeviation", "0 0"); f.appendChild(b); DEFS.appendChild(f);
+          return (sx, sy) => { const x = Math.round(Math.min(16, sx) * 4) / 4, y = Math.round(Math.min(16, sy) * 4) / 4;
+            if (x < 0.5 && y < 0.5) { setS(el, "filter", ""); return; } const v = x + " " + y; if (b._v !== v) { b.setAttribute("stdDeviation", v); b._v = v; } setS(el, "filter", `url(#${id})`); };
+        }
+        const boxOf = (el) => { const L = parseFloat(el.style.left), T = parseFloat(el.style.top), w = parseFloat(el.style.width), h = parseFloat(el.style.height);
+          return isNaN(L + T + w + h) ? null : { x: L, y: T, w, h, cx: L + w / 2, cy: T + h / 2 }; };
+
+        /* fly(el, t, o): el travels in on a bent path, turning as it comes, lands on the soft spring at its own place
+           (its left/top) and gets a motion blur from its real speed. fly owns el's transform, opacity and filter, so
+           don't pop() or rise() the same element. Put a piece that docks into a card on the stage (grp), not inside
+           the card, or the card's edge cuts it. o: { dx: 0, dy: 360 (start, px from home), rot: -12, ry: 0,
+           z: 220 (toward you), s: 0.72, d: 0.62, sfx: "swish" | false, gain, land: "pop" | false, bits: false
+           (a puff of tiles where it lands) } */
+        function fly(el, t, o = {}) {
+          const d = o.d || 0.62, dx = o.dx != null ? o.dx : 0, dy = o.dy != null ? o.dy : 360, rot = o.rot != null ? o.rot : -12, ry = o.ry || 0, rx = o.rx || 0;
+          const z = o.z != null ? o.z : 220, s0 = o.s != null ? o.s : 0.72, base = el.style.transform || "translateZ(2px)", blur = blurFx(el);
+          if (o.sfx !== false) autoSfx(t, o.sfx || "swish", o.gain != null ? o.gain : -12);
+          if (o.land) autoSfx(t + d * 0.42, o.land, -8);
+          if (o.bits) { const b = boxOf(el); if (b && el.parentNode) bits(el.parentNode, b.cx, b.cy, t + d * 0.38, Object.assign({ n: 10, speed: 380 }, o.bits === true ? {} : o.bits)); }
+          const at = (T) => { const u = clamp((T - t) / d), k = SPR(u), e = EASE(u); return [dx * (1 - e), dy * (1 - k), z * (1 - e), rot * (1 - k), ry * (1 - k), rx * (1 - k), lerp(s0, 1, k)]; };
+          ticks.push((T) => {
+            if (T < t) { setS(el, "opacity", "0"); return; }
+            const p = at(T), q = at(T - 1 / 60), u = (T - t) / d;
+            setS(el, "opacity", u >= 1 ? "1" : clamp(u * 6).toFixed(3));
+            setS(el, "transform", u >= 1 ? base : `translate3d(${p[0].toFixed(1)}px,${p[1].toFixed(1)}px,${p[2].toFixed(1)}px) rotateX(${p[5].toFixed(2)}deg) rotateY(${p[4].toFixed(2)}deg) rotate(${p[3].toFixed(2)}deg) scale(${p[6].toFixed(4)}) ${base}`);
+            if (u >= 1) blur(0, 0); else blur(Math.min(10, Math.abs(p[0] - q[0]) * 60 / 450), Math.min(10, Math.abs(p[1] - q[1]) * 60 / 450));
+          });
+          return el;
+        }
+        /* bits(p, x, y, t, o): a puff of small rounded tiles thrown out from (x, y) in p that drift, turn and fade
+           (the tile as a particle). o: { n: 12, speed: 420, spread: 360, angle: -90 (degrees), d: 0.8,
+           size: [8, 16], cols: [orange, ink], seed } */
+        function bits(p, x, y, t, o = {}) {
+          const th = TH(), n = o.n || 12, d = o.d || 0.8, sp = o.speed || 420, spread = ((o.spread != null ? o.spread : 360) * Math.PI) / 180, a0 = ((o.angle != null ? o.angle : -90) * Math.PI) / 180;
+          const cols = o.cols || [ORANGE, th.ink, ORANGE], sz = o.size || [8, 16], seed = o.seed != null ? o.seed : Math.floor(x * 3 + y * 7 + t * 97), list = [];
+          for (let i = 0; i < n; i++) { const h1 = hash(seed + i * 17), h2 = hash(seed + i * 31 + 5), h3 = hash(seed + i * 53 + 9), a = a0 + (h1 - 0.5) * spread, v = sp * (0.4 + 0.8 * h2), s = lerp(sz[0], sz[1], h3);
+            list.push({ e: mk(p, "bit", `left:${x - s / 2}px;top:${y - s / 2}px;width:${s}px;height:${s}px;background:${cols[i % cols.length]}`), vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: (h1 - 0.5) * 520, dl: h3 * 0.07 }); }
+          ticks.push((T) => { for (const q of list) { const tt = T - t - q.dl; if (tt < 0 || tt > d) { setS(q.e, "display", "none"); continue; }
+            const f = (1 - Math.exp(-4.2 * tt)) / 4.2, u = tt / d; setS(q.e, "display", "block");
+            setS(q.e, "transform", `translate3d(${(q.vx * f).toFixed(1)}px,${(q.vy * f - 40 * tt).toFixed(1)}px,6px) rotate(${(q.r * u).toFixed(0)}deg) scale(${(1 - 0.6 * u).toFixed(3)})`);
+            setS(q.e, "opacity", (u < 0.55 ? 1 : 1 - (u - 0.55) / 0.45).toFixed(3)); } });
+          return list;
+        }
+        /* link(p, pts, t, o): a connector through [[x, y], ...] in p's space (corners rounded) that draws from t,
+           a dot landing at its end, then a small orange runner travelling along it. o: { d: 0.45, col, w: 4,
+           r: 26 (corner), dot: true, start: true (a dot where it starts), runner: true, period: 1.3, sfx: false } */
+        function link(p, pts, t, o = {}) {
+          const th = TH(), col = o.col || (th.g === "dark" ? "#4a4c53" : "#d8d1ca"), w = o.w || 4, d = o.d || 0.45, R = o.r != null ? o.r : 26;
+          let dp = `M${pts[0][0]} ${pts[0][1]}`, L = 0; const segs = [];
+          for (let i = 1; i < pts.length; i++) { const [ax, ay] = pts[i - 1], [bx2, by2] = pts[i], l = Math.hypot(bx2 - ax, by2 - ay); segs.push([ax, ay, bx2, by2, l, L]); L += l;
+            if (i < pts.length - 1) { const [cx2, cy2] = pts[i + 1], l2 = Math.hypot(cx2 - bx2, cy2 - by2), r = Math.min(R, l / 2, l2 / 2);
+              dp += ` L${bx2 - ((bx2 - ax) / l) * r} ${by2 - ((by2 - ay) / l) * r} Q${bx2} ${by2} ${bx2 + ((cx2 - bx2) / l2) * r} ${by2 + ((cy2 - by2) / l2) * r}`; }
+            else dp += ` L${bx2} ${by2}`; }
+          const sv = svg(p, 0, 0, 10, 10, `<path d="${dp}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`);
+          stroke(sv.firstChild, t, d, "power2.inOut");
+          const [ex, ey] = pts[pts.length - 1];
+          if (o.start !== false) pop(bx(p, pts[0][0], pts[0][1], 16, 16, `border-radius:50%;background:${col}`), t, { sfx: false, d: 0.2 });
+          if (o.dot !== false) pop(bx(p, ex, ey, 18, 18, `border-radius:50%;background:${th.ink};box-shadow:0 0 0 5px ${th.card}`), t + d, { sfx: o.sfx || false, gain: -10, d: 0.24 });
+          if (o.runner !== false) { const per = o.period || 1.3, rn = bx(p, pts[0][0], pts[0][1], 14, 14, `border-radius:50%;background:${ORANGE};display:none`);
+            ticks.push((T) => { const tt = T - t - d; if (tt < 0) { setS(rn, "display", "none"); return; } const f = (tt / per) % 1, at = f * L; let sg = segs[segs.length - 1];
+              for (const q of segs) if (at <= q[5] + q[4]) { sg = q; break; } const v = clamp((at - sg[5]) / sg[4]);
+              setS(rn, "display", "block"); setS(rn, "transform", `translate(${(lerp(sg[0], sg[2], v) - pts[0][0]).toFixed(1)}px,${(lerp(sg[1], sg[3], v) - pts[0][1]).toFixed(1)}px)`);
+              setS(rn, "opacity", Math.sin(Math.PI * f).toFixed(3)); }); }
+          return sv;
+        }
+        /* ring(p, x, y, w, h, t, o): an outline that draws itself around a box in p (the emphasis on a
+           thing you name). o: { col (orange), w: 4, r: 22, pad: 8, d: 0.34, sfx: "tick" | false } */
+        function ring(p, x, y, w, h, t, o = {}) {
+          const pad = o.pad != null ? o.pad : 8, r = o.r || 22, X = x - pad, Y = y - pad, Wd = w + 2 * pad, Hd = h + 2 * pad;
+          const dp = `M${X + r} ${Y} H${X + Wd - r} Q${X + Wd} ${Y} ${X + Wd} ${Y + r} V${Y + Hd - r} Q${X + Wd} ${Y + Hd} ${X + Wd - r} ${Y + Hd} H${X + r} Q${X} ${Y + Hd} ${X} ${Y + Hd - r} V${Y + r} Q${X} ${Y} ${X + r} ${Y} Z`;
+          const sv = svg(p, 0, 0, 10, 10, `<path d="${dp}" fill="none" stroke="${o.col || ORANGE}" stroke-width="${o.w || 4}" stroke-linecap="round"/>`);
+          stroke(sv.firstChild, t, o.d || 0.34, "power2.out"); if (o.sfx !== false) autoSfx(t, o.sfx || "tick", -9);
+          return sv;
+        }
+        /* scan(p, w, h, t, o): a soft streak of light that sweeps across p (a card or a row, w x h, which should
+           cut what overflows) from t. o: { d: 0.7, dir: "x" | "y" (a scanner line moving down), col } */
+        function scan(p, w, h, t, o = {}) {
+          const th = TH(), d = o.d || 0.7, dk = th.g === "dark";
+          if (o.dir === "y") { const ln = mk(p, "abs", `left:0;top:0;width:${w}px;height:90px;pointer-events:none;background:linear-gradient(180deg,rgba(242,107,29,0) 0%,rgba(242,107,29,${dk ? 0.16 : 0.1}) 85%,${o.col || ORANGE} 85%,${o.col || ORANGE} 100%);opacity:0`);
+            tl.set(ln, { opacity: 1 }, P0(t)); tl.fromTo(ln, { y: -90 }, { y: h, duration: d, ease: "power1.inOut", immediateRender: false }, P0(t)); tl.set(ln, { opacity: 0 }, P0(t + d)); return ln; }
+          const b = mk(p, "abs", `left:0;top:${-h * 0.2}px;width:260px;height:${h * 1.4}px;pointer-events:none;opacity:0;background:linear-gradient(90deg,rgba(255,255,255,0),${o.col || (dk ? "rgba(255,255,255,.09)" : "rgba(242,107,29,.11)")},rgba(255,255,255,0))`);
+          tl.set(b, { opacity: 1 }, P0(t)); tl.fromTo(b, { x: -300, skewX: -16 }, { x: w + 40, skewX: -16, duration: d, ease: "power1.inOut", immediateRender: false }, P0(t)); tl.set(b, { opacity: 0 }, P0(t + d));
+          if (o.sfx !== false) autoSfx(t, "swish", -14);
+          return b;
+        }
+        /* pixelIn(el, t, o): el resolves out of big square pixels to sharp (an SVG mosaic on el). Use it on
+           something with detail (text, a logo, a chart); a flat box shows no pixels. o: { from: 36 (px), d: 0.5 } */
+        function pixelIn(el, t, o = {}) {
+          const id = "fx" + FXN++, d = o.d || 0.5, B0 = o.from || 36, f = document.createElementNS(NS, "filter");
+          f.setAttribute("id", id); f.setAttribute("x", "0"); f.setAttribute("y", "0"); f.setAttribute("width", "1"); f.setAttribute("height", "1");
+          f.innerHTML = `<feFlood x="0" y="0" width="1" height="1" flood-color="#000"/><feComposite width="10" height="10"/><feTile result="a"/><feComposite in="SourceGraphic" in2="a" operator="in"/><feMorphology operator="dilate" radius="5"/>`;
+          DEFS.appendChild(f); const [fl, cp, , , mo] = f.children;
+          ticks.push((T) => { if (T < t) { setS(el, "opacity", "0"); return; } const u = clamp((T - t) / d);
+            if (u >= 1) { setS(el, "filter", ""); setS(el, "opacity", "1"); return; }
+            const b = Math.max(3, Math.round(B0 * Math.pow(1 - u, 1.5))), h = Math.floor(b / 2);
+            if (cp._b !== b) { fl.setAttribute("x", h); fl.setAttribute("y", h); cp.setAttribute("width", b); cp.setAttribute("height", b); mo.setAttribute("radius", Math.max(1, Math.floor((b - 1) / 2))); cp._b = b; }
+            setS(el, "filter", `url(#${id})`); setS(el, "opacity", clamp(u * 8).toFixed(3)); });
+          return el;
+        }
+        /* roll(el, to, t, d, o): el's number spins up to `to` like a mechanical counter (the ones blur past, each
+           digit ticks over as the ones below pass 9). o: { from: 0, prefix, suffix, sep: "," | "", sfx: false } */
+        function roll(el, to, t, d = 1.2, o = {}) {
+          const from = o.from || 0, sep = o.sep != null ? o.sep : ",", n = Math.max(String(Math.floor(to)).length, String(Math.floor(from)).length), cells = [];
+          el.textContent = ""; el.style.fontVariantNumeric = "tabular-nums";
+          const add = (tx) => { const s = document.createElement("span"); s.textContent = tx; el.appendChild(s); return s; };
+          if (o.prefix) add(o.prefix);
+          for (let k = n - 1; k >= 0; k--) { const c = document.createElement("span"); c.style.cssText = "display:inline-block;overflow:hidden;height:1.08em;line-height:1.08em;vertical-align:top";
+            const st = document.createElement("span"); st.style.cssText = "display:block"; for (let i = 0; i < 11; i++) { const g = document.createElement("span"); g.style.display = "block"; g.textContent = String(i % 10); st.appendChild(g); }
+            c.appendChild(st); el.appendChild(c); const sp = sep && k > 0 && k % 3 === 0 ? add(sep) : null; cells.push({ k, st, c, sp }); }
+          if (o.suffix) add(o.suffix);
+          const pos = (v, k) => { const pk = Math.pow(10, k), dgt = Math.floor(v / pk) % 10, below = v - Math.floor(v / pk) * pk; return dgt + (k === 0 ? v - Math.floor(v) : clamp(below - (pk - 1))); };
+          const shown = (k, v) => k === 0 || v >= Math.pow(10, k) - 1 || !!o.pad;   /* a digit shows as soon as it starts to turn, like a real odometer */
+          ticks.push((T) => { const u = clamp((T - t) / d), v = lerp(from, to, 1 - Math.pow(1 - u, 3.2));
+            for (const q of cells) { const on = shown(q.k, v) ? "inline-block" : "none"; setS(q.st, "transform", `translateY(${(-(100 * pos(v, q.k)) / 11).toFixed(3)}%)`); setS(q.c, "display", on); if (q.sp) setS(q.sp, "display", on === "none" ? "none" : "inline"); } });
+          if (o.sfx !== false) autoSfx(t, "type", -14, [d, 10]);
+          return el;
+        }
+
+        /* ===== HEADLINE: say(lines, o) =====
+           lines: [[item, ...], ...], one array per line. item: word index | [index, classes] | [index, classes, "text"].
+           classes: k (the keyword: orange), H (the hero word: punches up huge, then settles orange in its slot),
+           bar (the word in the tilted bar), s (0.82x).
+           o: { top (y of the first line, default 268), fs (default 80), hold (seconds the hero stays big), out,
+           icon (html: a logo or icon that springs in on a tile beside the hero word, e.g. img(LG("corner.svg"), 120)) }.
+           Words rise out of a blur, arriving grey and settling to ink; the line re-centres as it grows. */
+        const PH = [], NAR = $("#f-nar");
+        const mcx = document.createElement("canvas").getContext("2d");
+        const fam = (c) => (/\b(H|k)\b/.test(c) ? `800 FS "Inter Tight"` : /\bbar\b/.test(c) ? `800 FS "Inter"` : `700 FS "Inter"`);
+        const trk = (c) => (/\b(H|k)\b/.test(c) ? -0.035 : -0.028);
+        const mult = (c) => (/\bs\b/.test(c) ? 0.82 : 1);
+        const measure = (txt, c, fs) => { mcx.font = fam(c).replace("FS", fs + "px"); return mcx.measureText(txt).width + trk(c) * fs * txt.length + (/\bbar\b/.test(c) ? 0.4 * fs : 0); };
+        const measureBig = (txt, fs) => { mcx.font = `800 ${fs}px "Inter Tight"`; return mcx.measureText(txt).width - 0.045 * fs * txt.length; };
+        function say(lines, o = {}) {
+          const ph = { lines: [], o, el: mk(NAR, "ph"), top: o.top || 268, heroes: [] };
+          let fs = o.fs || 80;
+          const rows = lines.map((L) => L.map((it) => { const idx = Array.isArray(it) ? it[0] : it, c = Array.isArray(it) ? it[1] || "" : "";
+            const txt = Array.isArray(it) && it[2] != null ? it[2] : TX[idx]; return { idx, c, txt }; }));
+          rows.forEach((r) => r.forEach((q) => EV.said.push(q.idx)));
+          const maxW = o.maxW || 940;
+          const lineW = (r, f) => r.reduce((a, q, k) => a + measure(q.txt, q.c, f * mult(q.c)) + (k ? 0.26 * f : 0), 0);
+          const widest = Math.max(...rows.map((r) => lineW(r, fs)));
+          if (widest > maxW) fs = Math.floor((fs * maxW) / widest);
+          ph.fs = fs; ph.lh = Math.round(fs * 1.13);
+          rows.forEach((r) => { const line = { words: [] };
+            r.forEach((q) => { const f = fs * mult(q.c), s = document.createElement("span"); s.className = "nw " + q.c; s.textContent = q.txt; s.style.fontSize = f + "px"; ph.el.appendChild(s);
+              const w = { s, idx: q.idx, f, c: q.c, w: measure(q.txt, q.c, f), t: W[q.idx] - 0.06, k: /\b(k|H)\b/.test(q.c), bar: /\bbar\b/.test(q.c) };
+              if (/\bH\b/.test(q.c)) { const bigTxt = q.txt.replace(/[.,!?;:]+$/, ""); let HF = o.hfs || 210; const IS = o.icon ? 0.84 : 0, room = o.icon ? 980 : 960;
+                const bw = measureBig(bigTxt, HF) + HF * (IS ? IS + 0.14 : 0); if (bw > room) HF = Math.floor((HF * room) / bw);
+                w.hero = { big: mk(ph.el, "big", `font-size:${HF}px`, ""), HF, bw: measureBig(bigTxt, HF), tIn: W[q.idx] - 0.06, tHome: o.home != null ? o.home : Math.max(WE[q.idx] + 0.28, W[q.idx] + (o.hold || 0.62)) };
+                if (o.icon) { w.hero.IS = HF * IS; w.hero.ic = mk(ph.el, "bigic", `width:${w.hero.IS}px;height:${w.hero.IS}px;border-radius:${w.hero.IS * 0.26}px`, o.icon); }
+                w.hero.big.textContent = bigTxt; ph.heroes.push(w); }
+              line.words.push(w); });
+            ph.lines.push(line); });
+          ph.first = ph.lines[0].words[0].idx; ph.last = ph.lines[ph.lines.length - 1].words.slice(-1)[0].idx;
+          ph.out = o.out != null ? o.out : null;
+          PH.push(ph); return ph;
+        }
+        function layoutPhrase(ph, T) {
+          const t0 = W[ph.first] - 0.1, d = 0.18;
+          if (T < t0 || T > ph.out + d + 0.04) { if (ph.vis) { ph.el.style.display = "none"; ph.vis = false; } return; }
+          if (!ph.vis) { ph.el.style.display = "block"; ph.vis = true; }
+          const th = ph.th;
+          /* the hero on screen now: dim = how far the rest of the phrase has faded back */
+          let hero = null, dim = 0;
+          for (const w of ph.heroes) { const h = w.hero; if (T >= h.tIn && T < h.tHome + 0.34) { hero = w; dim = T < h.tHome ? EASE(clamp((T - h.tIn) / 0.2)) : 1 - EASE(clamp((T - h.tHome) / 0.34)); } }
+          let y = ph.top;
+          ph.lines.forEach((L) => {
+            const on = L.words.map((w) => T >= w.t), e = L.words.map((w) => EASE(clamp((T - w.t) / 0.36)));
+            if (!on[0]) { L.words.forEach((w) => (w.s.style.opacity = 0)); return; }
+            let lw = 0; L.words.forEach((w, k) => { if (on[k]) lw += w.w * e[k] + (k ? 0.26 * ph.fs * e[k] : 0); });
+            let x = VW / 2 - lw / 2;
+            L.words.forEach((w, k) => {
+              if (!on[k]) { w.s.style.opacity = 0; return; }
+              const u = clamp((T - w.t) / 0.36), top = y + (1 - e[k]) * 16, settle = EASE(clamp((T - w.t) / 0.5));
+              w.x = x; w.y = y;
+              const isHeroNow = hero === w && T < w.hero.tHome + 0.34;
+              const settled = w.k ? ORANGE : th.ink, dimmed = th.arriving;
+              let col = mix(th.arriving, settled, settle);
+              if (!isHeroNow && dim > 0) col = mix(w.k ? ORANGE : th.ink, dimmed, dim * settle);
+              if (w.bar) { w.s.style.background = mix(th.arriving, th.bar, settle); w.s.style.color = th.barInk; w.s.style.transform = `translate(${x.toFixed(1)}px,${top.toFixed(1)}px) rotate(-2deg)`; }
+              else { w.s.style.color = col; w.s.style.transform = `translate(${x.toFixed(1)}px,${top.toFixed(1)}px)`; }
+              w.s.style.opacity = isHeroNow ? 0 : clamp(u * 2.2).toFixed(3);
+              const bl = (1 - e[k]) * 8; w.s.style.filter = bl > 0.05 ? `blur(${bl.toFixed(1)}px)` : "";
+              x += w.w * e[k] + (k + 1 < L.words.length && on[k + 1] ? 0.26 * ph.fs * e[k + 1] : 0);
+            });
+            y += ph.lh;
+          });
+          /* the big word: rises out of a blur over the dimmed phrase, holds, then shrinks home into its slot */
+          for (const w of ph.heroes) {
+            const h = w.hero, b = h.big;
+            if (T < h.tIn || T >= h.tHome + 0.34 || w.x == null) { if (b.style.display !== "none") b.style.display = "none"; if (h.ic) setS(h.ic, "display", "none"); continue; }
+            b.style.display = "block";
+            const iw = h.ic ? h.IS + 0.14 * h.HF : 0, bx = VW / 2 - (h.bw + iw) / 2 + iw, by = ph.top - 0.1 * h.HF + (ph.o.heroDy || 0);
+            if (h.ic) { const dk = th.g === "dark";      /* the icon beside the hero word: the tile, springing in and shrinking away as the word goes home */
+              if (!h.icSet) { h.ic.style.background = dk ? "linear-gradient(180deg,#2e2e33,#17171a)" : "linear-gradient(180deg,#ffffff,#f3efeb)"; h.ic.style.boxShadow = `inset 0 2px 0 ${dk ? "rgba(255,255,255,.14)" : "#fff"}, 0 ${h.IS * 0.12}px ${h.IS * 0.3}px ${dk ? "rgba(0,0,0,.45)" : "rgba(92,70,50,.2)"}`; h.icSet = 1; }
+              const v = SPR(clamp((T - h.tIn) / 0.5)), g2 = EASE(clamp((T - h.tHome) / 0.26)), sc = (0.3 + 0.7 * v) * (1 - 0.7 * g2);
+              setS(h.ic, "display", "flex"); setS(h.ic, "opacity", (clamp(v * 3) * (1 - g2)).toFixed(3));
+              setS(h.ic, "transform", `translate(${(VW / 2 - (h.bw + iw) / 2).toFixed(1)}px,${(by + 0.43 * h.HF - h.IS / 2).toFixed(1)}px) rotate(${(-14 * (1 - v)).toFixed(2)}deg) scale(${sc.toFixed(4)})`); }
+            if (T < h.tHome) { const v = EASE(clamp((T - h.tIn) / 0.3)), sc = 0.92 + 0.08 * v;
+              b.style.transform = `translate(${(bx + (h.bw * (1 - sc)) / 2).toFixed(1)}px,${(by + (1 - v) * 26).toFixed(1)}px) scale(${sc.toFixed(4)})`;
+              b.style.opacity = clamp(v * 1.8).toFixed(3); b.style.filter = v < 0.98 ? `blur(${((1 - v) * 12).toFixed(1)}px)` : ""; }
+            else { const v = EASE(clamp((T - h.tHome) / 0.34)), sc = lerp(1, w.f / h.HF, v);
+              b.style.transform = `translate(${lerp(bx, w.x, v).toFixed(1)}px,${lerp(by, w.y, v).toFixed(1)}px) scale(${sc.toFixed(4)})`; b.style.opacity = 1; b.style.filter = ""; }
+          }
+          const k = clamp((T - ph.out) / d);
+          ph.el.style.opacity = (1 - k).toFixed(3); ph.el.style.filter = k > 0 ? `blur(${(k * 10).toFixed(1)}px)` : ""; ph.el.style.transform = k > 0 ? `translateY(${(-k * 26).toFixed(1)}px)` : "";
+        }
+
+        /* ---------- the mark: mark("corner.svg", "Corner") puts the tool's real logo and name at the top ---------- */
+        function mark(logo, name, o = {}) {
+          const html = (th) => `<div style="color:${th.ink}">${logo ? `<img src="${logo.includes("/") ? logo : "assets/logos/" + logo}" alt="" style="${o.invert && th.g === "dark" ? "filter:invert(1)" : ""}">` : ""}<span>${name || ""}</span></div>`;
+          $("#markL").innerHTML = html(LIGHT); $("#markD").innerHTML = html(DARK);
+          if (o.t != null) { gsap.set(["#markL", "#markD"], { opacity: 0 }); tl.to(["#markL", "#markD"], { opacity: 1, duration: 0.3, ease: "none" }, P0(o.t)); }
+        }
+
+        /* ---------- footage: plate("id") → the wrapper around a supplied clip (src/plates.json) ---------- */
+        const plate = (id) => $("#w-" + id);
+        const put = (el, x, y, w, h, r = 0) => gsap.set(el, { left: x, top: y, width: w, height: h, borderRadius: r });
+
+        /* drifting faint tiles on both grounds (a quiet field of rounded tiles) */
+        for (const [id, th] of [["#driftL", LIGHT], ["#driftD", DARK]]) for (let i = 0; i < 11; i++) {
+          const s = 34 + hash(i * 5 + 1) * 70, x = hash(i * 11 + 2) * (VW - s), y = hash(i * 17 + 3) * VH;
+          const e = mk($(id), "dt", `left:${x}px;top:${y}px;width:${s}px;height:${s}px;background:${th.drift}`);
+          tl.fromTo(e, { y: 0 }, { y: -(120 + hash(i * 23 + 4) * 220), duration: DUR, ease: "none", immediateRender: false }, 0);
+        }
+
+        /*__SCENES__*/
+
+        /* ===== after the scene files: transitions, ground changes, when each scene shows ===== */
+        const WIPES = [], SWAPS = [];
+        /* a sweep covers the headline first, so it waits for the last word of the phrase before it to finish
+           (the voice has its pauses trimmed, so that word often ends after the scene's t0) */
+        const sweepAt = (t) => { let pv = null; for (const ph of PH) if (W[ph.first] < t && (!pv || W[ph.first] > W[pv.first])) pv = ph;
+          const e = pv ? WE[pv.last] - 0.03 : -1; return e > t && e < t + 0.3 ? e : t; };
+        SCN.forEach((s, i) => { const prev = SCN[i - 1];
+          if (!prev) return;
+          if (s.tr === "wipe") { const t0 = sweepAt(s.t0); WIPES.push({ t0, from: prev.g, to: s.g, dir: s.dir }); if (prev.t1 == null) prev.t1 = t0 + WD; autoSfx(t0, "whoosh", -4);
+            s.tIn = t0; s.inKind = "wipe"; prev.tOut = t0; prev.outD = WD; prev.outKind = "wipe"; prev.outDir = s.dir; }
+          else if (s.tr === "swap") { SWAPS.push({ t0: s.t0, th: s.th, zone: s.zone, n: i }); if (prev.t1 == null) prev.t1 = s.t0; autoSfx(s.t0 - SW, "swish", -10);
+            s.tIn = s.t0 - 0.04; s.inKind = "swap"; prev.tOut = s.t0 - SW - 0.04; prev.outD = SW + 0.04; prev.outKind = "swap"; }
+          else { if (prev.t1 == null) prev.t1 = s.t0; s.tIn = s.t0; s.inKind = "cut"; } });
+        SCN.forEach((s) => { if (s.t1 == null) s.t1 = DUR; tl.set(s.el, { display: "block" }, s.t0); tl.set(s.el, { display: "none" }, s.t1); EV.scenes.push([s.id, s.t0, s.t1]); });
+        if (SCN[0] && SCN[0].t0 > 0) tl.set(SCN[0].el, { display: "none" }, 0);
+        /* the ground a moment belongs to: a sweep hands it over at its start */
+        const gAt = (t) => { let g = SCN[0] ? SCN[0].g : G0; for (const w of WIPES) if (t >= w.t0) g = w.to; return g; };
+        /* a phrase takes the ground of the scene showing when its first word is said */
+        const gScene = (t) => { let g = SCN[0] ? SCN[0].g : G0; for (const s of SCN) if (t >= s.t0) g = s.g; return g; };
+        PH.forEach((ph, i) => { ph.th = THEMES[gScene(W[ph.first])]; if (ph.out != null) return; const nx = PH[i + 1]; ph.out = nx ? Math.max(WE[ph.last] + 0.02, W[nx.first] - 0.27) : DUR + 1; });
+
+        /* ---------- the camera on each scene's stage: stand up on the way in, drift and push while it holds, lie back on the way out ---------- */
+        SCN.forEach((s, i) => { const sg = i % 2 ? -1 : 1, up = s.dir === "up", up2 = s.outDir === "up";
+          if (s.tIn == null) { s.tIn = s.t0; s.inKind = "first"; }
+          s.inFrom = s.enter || (s.inKind === "wipe" ? { rx: up ? -26 : 26, ry: -12 * sg, z: -440, y: up ? -170 : 170 } : s.inKind === "swap" ? { rx: 12, ry: 15 * sg, z: -280 } : s.inKind === "cut" ? { z: -200 } : { rx: 24, ry: -14 * sg, z: -560, y: 150 });
+          s.inD = s.inKind === "swap" ? 0.8 : 1.0;
+          if (s.outKind === "wipe") s.outTo = { rx: up2 ? -24 : 24, ry: 10 * sg, z: -380, y: up2 ? -160 : 160 };
+          else if (s.outKind === "swap") s.outTo = { rx: 7, z: -160, s: 0.97 };
+          s.cams.sort((a, b) => a.t - b.t); });
+        function camAt(s, T) {
+          const P = { x: 0, y: 0, z: 0, rx: 0, ry: 0, rz: 0, s: 1 }, sg = s.n % 2 ? -1 : 1, prog = clamp((T - s.t0) / Math.max(0.5, s.t1 - s.t0));
+          P.ry += sg * lerp(-2.6, 2.6, prog); P.rx += lerp(1.6, -1.6, prog); P.s *= 1 + 0.035 * prog;             /* the slow drift and push */
+          const k = 1 - SPR(clamp((T - s.tIn) / s.inD));
+          for (const q in s.inFrom) { if (q === "s") P.s *= lerp(1, s.inFrom.s, k); else P[q] += s.inFrom[q] * k; }
+          const seg = {}, val = (g, t) => lerp(g.a, g.b, EASE(clamp((t - g.t) / g.d)));
+          for (const c of s.cams) { if (T < c.t) break; for (const q in c.pose) seg[q] = { a: seg[q] ? val(seg[q], c.t) : q === "s" ? 1 : 0, b: c.pose[q], t: c.t, d: c.d }; }
+          for (const q in seg) { const v = val(seg[q], T); if (q === "s") P.s *= v; else P[q] += v; }
+          if (s.outTo && T > s.tOut) { const v = clamp((T - s.tOut) / s.outD), e = v * v; for (const q in s.outTo) { if (q === "s") P.s *= lerp(1, s.outTo.s, e); else P[q] += s.outTo[q] * e; } }
+          return `translate3d(${P.x.toFixed(1)}px,${P.y.toFixed(1)}px,${P.z.toFixed(1)}px) rotateX(${P.rx.toFixed(3)}deg) rotateY(${P.ry.toFixed(3)}deg) rotateZ(${P.rz.toFixed(3)}deg) scale(${P.s.toFixed(4)})`;
+        }
+
+        /* the dark region during a sweep: a staircase front of whole tiles, jagged by column */
+        const ALL = "none", NONE = "polygon(0 0, 0 0, 0 0)";
+        function region(T) {
+          const w = WIPES.find((q) => T >= q.t0 && T < q.t0 + WD);
+          if (!w) { const d = gAt(T) === "dark"; return { dark: d ? ALL : NONE, light: d ? NONE : ALL, w: null }; }
+          const F = EASE(clamp((T - w.t0) / WD)) * (NR + 3) - 0.5, n = [...Array(NC)].map((_, c) => clamp(Math.floor(F - JIT[c]), 0, NR));
+          const up = w.dir === "up", Y = (k) => (up ? VH - k * S : k * S);
+          /* the region the new ground has taken: from the top (down) or the bottom (up) */
+          const pts = [[0, up ? VH : 0], [VW, up ? VH : 0]];
+          for (let c = NC - 1; c >= 0; c--) { pts.push([Math.min(VW, (c + 1) * S), Y(n[c])]); pts.push([c * S, Y(n[c])]); }
+          const rest = [[0, up ? 0 : VH], [VW, up ? 0 : VH]];
+          for (let c = NC - 1; c >= 0; c--) { rest.push([Math.min(VW, (c + 1) * S), Y(n[c])]); rest.push([c * S, Y(n[c])]); }
+          const poly = (p) => "polygon(" + p.map((q) => `${q[0].toFixed(0)}px ${q[1].toFixed(0)}px`).join(",") + ")";
+          const taken = poly(pts), left = poly(rest);
+          return { dark: w.to === "dark" ? taken : left, light: w.to === "dark" ? left : taken, w, F, n };
+        }
+        /* the sweep's front: a thin orange line along its staircase edge, and loose pixels sprayed just ahead of it */
+        const FX = $("#f-fx"), fringe = svg(FX, 0, 0, VW, VH, `<path d="" fill="none" stroke="${ORANGE}" stroke-width="6" stroke-linejoin="miter"/>`), fp = fringe.firstChild;
+        const SPRAY = [...Array(26)].map((_, k) => ({ e: mk(FX, "bit", ""), c: Math.floor(hash(k * 19 + 2) * NC), a: 0.15 + hash(k * 23 + 5) * 1.5, x: hash(k * 29 + 7), s: 9 + hash(k * 37 + 1) * 13, k }));
+        function frontAt(T, R) {
+          if (!R.w) { setS(fringe, "display", "none"); for (const q of SPRAY) setS(q.e, "display", "none"); return; }
+          const up = R.w.dir === "up", Y = (k) => (up ? VH - k * S : k * S), u = clamp((T - R.w.t0) / WD), th = THEMES[R.w.to];
+          let d = `M0 ${Y(R.n[0])}`; for (let c = 0; c < NC; c++) d += ` H${Math.min(VW, (c + 1) * S)}` + (c + 1 < NC ? ` V${Y(R.n[c + 1])}` : "");
+          setS(fringe, "display", "block"); if (fp._d !== d) { fp.setAttribute("d", d); fp._d = d; }
+          setS(fringe, "opacity", (clamp(u * 8) * clamp((1 - u) * 6)).toFixed(3));
+          for (const q of SPRAY) { const on = (Math.floor((T - R.w.t0) * 14 + q.k * 2.3) % 3) !== 0 && u > 0.04 && u < 0.94;
+            if (!on) { setS(q.e, "display", "none"); continue; }
+            const row = R.F - JIT[q.c] + q.a + 0.25 * Math.sin(T * 9 + q.k);
+            setS(q.e, "display", "block"); setS(q.e, "background", q.k % 3 ? th.ink : ORANGE); setS(q.e, "width", q.s.toFixed(1) + "px"); setS(q.e, "height", q.s.toFixed(1) + "px");
+            setS(q.e, "transform", `translate(${(q.c * S + q.x * (S - q.s)).toFixed(1)}px,${(Y(row) - q.s / 2).toFixed(1)}px)`); }
+        }
+        const setClip = (el, v) => { if (el._clip !== v) { el.style.clipPath = v; el._clip = v; } };
+        function tilesAt(T, R) {
+          let any = false;
+          if (R.w) {                      /* the sweep: tiles of the new ground pop up just ahead of the front, a few scattered further out */
+            const th = THEMES[R.w.to], up = R.w.dir === "up";
+            for (const q of TILES) { const row = up ? NR - 1 - q.r : q.r, ahead = row + JIT[q.c] - R.F;
+              let s = 0; if (ahead > -0.4 && ahead < 1) s = 1 - clamp(ahead); else if (ahead >= 1 && ahead < 3 && q.h < 0.22) s = 0.5 * (1 - (ahead - 1) / 2);
+              if (s > 0.02) { any = true; q.e.style.display = "block"; q.vis = true; q.e.style.background = groundAt(th, q.cy); q.e.style.transform = `scale(${s.toFixed(3)})`; q.e.style.opacity = 1; }
+              else if (q.vis) { q.e.style.display = "none"; q.vis = false; } }
+          } else {
+            const sw = SWAPS.find((q) => T >= q.t0 - SW && T < q.t0 + SW + 0.12);
+            if (sw) { for (const q of TILES) { const inZone = q.cy > sw.zone[0] && q.cy < sw.zone[1] && q.c * S < VW;
+                let s = 0, dx = 0, dy = 0; const hh = hash(q.r * 131 + q.c * 17 + sw.n * 7);
+                if (inZone) { if (T < sw.t0) s = EASE(clamp((T - (sw.t0 - SW) - hh * SW * 0.55) / (SW * 0.45)));
+                  else { const u = clamp((T - sw.t0 - hh * SW * 0.55) / (SW * 0.45)); s = 1 - EASE(u); if (q.h2 < 0.18) { const a = q.h * 6.283; dx = Math.cos(a) * 70 * u; dy = Math.sin(a) * 70 * u; s = Math.max(s, 0.45 * (1 - u)); } } }
+                if (s > 0.02) { any = true; q.e.style.display = "block"; q.vis = true; q.e.style.background = groundAt(sw.th, q.cy); q.e.style.transform = `translate(${dx.toFixed(1)}px,${dy.toFixed(1)}px) scale(${Math.min(1.08, s * 1.08).toFixed(3)})`; }
+                else if (q.vis) { q.e.style.display = "none"; q.vis = false; } } }
+            else for (const q of TILES) if (q.vis) { q.e.style.display = "none"; q.vis = false; }
+          }
+          TL.style.display = any ? "block" : "none";
+        }
+        const bgD = $("#bgD"), dL = $("#driftL"), dD = $("#driftD"), mL = $("#markL"), mD = $("#markD");
+        ticks.push((T) => {
+          const R = region(T);
+          setClip(bgD, R.dark); setClip(dD, R.dark); setClip(mD, R.dark); setClip(dL, R.light); setClip(mL, R.light);
+          for (const s of SCN) if (T >= s.t0 - 0.01 && T < s.t1 + 0.01) setClip(s.el, R[s.g]);
+          for (const ph of PH) { layoutPhrase(ph, T); if (ph.vis) setClip(ph.el, R[ph.th.g]); }
+          tilesAt(T, R); frontAt(T, R);
+          for (const s of SCN) if (!s.still && T >= s.t0 - 0.01 && T < s.t1 + 0.01) setS(s.st, "transform", camAt(s, T));
+        });
+
+        const clock = { _t: 0 };
+        Object.defineProperty(clock, "t", { get() { return this._t; }, set(v) { this._t = v; for (const f of ticks) f(v); } });
+        rootTl.to(clock, { t: DUR, duration: DUR, ease: "none" }, 0);
+        for (const f of ticks) f(0);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["film"] = rootTl;
+        console.warn("PRODUCT_PROMO_EVENTS:" + JSON.stringify(EV));   /* read by tools/events.py; harmless in a render */
+      }
+
+      const ready = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+      Promise.all([ready, document.fonts.load('700 60px "Inter"'), document.fonts.load('800 60px "Inter"'), document.fonts.load('500 60px "Inter"'), document.fonts.load('600 60px "Inter"'), document.fonts.load('800 60px "Inter Tight"'), document.fonts.load('500 30px "DM Mono"')]).then(build, build);
+    })();
+  </script>
+</template>

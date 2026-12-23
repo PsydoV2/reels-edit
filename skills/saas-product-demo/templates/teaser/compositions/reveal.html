@@ -1,0 +1,132 @@
+<template>
+  <link rel="stylesheet" href="assets/brand.css" />
+  <style>
+    /* THE REVEAL. A slot reel of the product's real cards: the hero card lands on the music's lift
+       and holds a beat, then each step comes ~28% sooner than the last until the cards are streaks, the brand world (the
+       hero card at 13x) sweeps up through them and the name sweeps in on "Meet <Name>" (VO S1), its line on the voice (S2).
+       Fill CARDS with the product's real outputs, labels and example copy. Glass cards: light ink. Hero: dark on light. */
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: Inter, sans-serif; }
+    #rv-veil { position: absolute; inset: 0; background: rgba(10,10,12,.5); }
+    #rv-reelmask { position: absolute; inset: 0;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 3%, #000 30%, #000 70%, transparent 97%);
+      mask-image: linear-gradient(to bottom, transparent 3%, #000 30%, #000 70%, transparent 97%); }
+    #rv-reel { position: absolute; left: 609px; top: 488px; width: 702px; height: 104px; transform-origin: 50% 50%; }
+    #rv-col { position: absolute; left: 0; top: 0; width: 702px; color: var(--ink); }
+    .rc { position: absolute; left: 0; width: 702px; height: 104px; margin: 0; box-sizing: border-box; overflow: hidden; }
+    .rc.hero { padding: 18px 26px; }
+    .rc.card { padding: 18px 22px; border-radius: 20px; }
+    .rc .ctt { font-size: 26px; margin-top: 8px; white-space: nowrap; }
+    .rc .htxt { white-space: nowrap; }
+    /* the hero card at its place in the first feature scene (1014, 214): it becomes the world, then folds back there */
+    #rv-card { position: absolute; left: 1014px; top: 214px; width: 702px; transform-origin: 0 0; background-size: 170% 100%; }
+    #rv-title { position: absolute; left: 0; right: 0; top: 330px; text-align: center; font-size: 250px; font-weight: 600;
+      letter-spacing: -.055em; line-height: 1; color: var(--dark); }
+    #rv-sub { position: absolute; left: 0; right: 0; top: 640px; text-align: center; font-size: 64px; font-weight: 500;
+      letter-spacing: -.035em; color: rgba(23,23,28,.72); }
+    #rv-sub .w { display: inline-block; }
+  </style>
+  <div id="root" data-composition-id="reveal" data-width="1920" data-height="1080">
+    <div id="rv-veil"></div>
+    <div id="rv-reelmask" data-motion-blur="off" data-layout-allow-overlap data-layout-allow-overflow>
+      <div id="rv-reel"><div id="rv-col"></div></div>
+    </div>
+    <div id="rv-card" class="hero" data-layout-allow-overlap data-motion-blur="off">
+      <div class="hlab"><i data-ic="mic" data-s="16"></i><span id="rv-hlab"></span></div>
+      <div class="htxt" id="rv-say"></div>
+    </div>
+    <div id="rv-title" data-layout-allow-overlap></div>
+    <div id="rv-sub"></div>
+  </div>
+  <script>
+    (function () {
+      // ---- settings
+      const NAME = "Product";                               // the name that sweeps in
+      const LINE = "What it is, in one plain line";         // spoken by VO S2, rises word by word
+      const HERO = { lab: "Hero output", ic: "mic", t: "The thing it hands you, in its own words." };
+      const CARDS = [                                       // the product's other outputs (icons: assets/icons.js)
+        { lab: "Kind one", ic: "message-circle-question", c: "--k1", t: "A real example of this kind of output.", s: "00:41" },
+        { lab: "Kind two", ic: "lightbulb", c: "--k2", t: "Another real example, short enough for one line.", s: "00:12" },
+        { lab: "Kind three", ic: "book-open", c: "--k3", t: "Use the product's own example copy.", s: "00:58" },
+        { lab: "Kind four", ic: "chart-column", c: "--k4", t: "Numbers only if they are true and sourced.", s: "00:47" },
+        { lab: "Kind five", ic: "film", c: "--k5", t: "Every card is something it really does.", s: "01:03" },
+        { lab: "Kind six", ic: "corner-down-left", c: "--k6", t: "Nothing invented.", s: "01:12" },
+      ];
+      const REVEAL = 7.025;                                 // this scene's start on the film (the music's lift)
+      const N = 72, P = 122, SCALE = 1.9, B = 60 / 128;     // reel cards, pitch, card scale, one beat of the track
+
+      const tl = gsap.timeline({ paused: true });
+      const build = () => {
+        document.getElementById("rv-hlab").textContent = HERO.lab;
+        document.getElementById("rv-say").textContent = HERO.t;
+        document.getElementById("rv-title").textContent = NAME;
+        document.getElementById("rv-sub").textContent = LINE;
+        const col = document.getElementById("rv-col"), cards = [];
+        for (let i = 0; i < N; i++) {
+          const heroAgain = i === 0 || i % (CARDS.length + 1) === 0, k = CARDS[(i - 1 - Math.floor(i / (CARDS.length + 1))) % CARDS.length];
+          const d = document.createElement("div");
+          d.className = heroAgain ? "rc hero" : "rc card glass";
+          d.innerHTML = heroAgain
+            ? '<div class="hlab"><i data-ic="' + HERO.ic + '" data-s="16"></i>' + HERO.lab + '</div><div class="htxt">' + HERO.t + "</div>"
+            : '<div class="chd"><span class="lab" style="color:var(' + k.c + ')"><i data-ic="' + k.ic + '"></i>' + k.lab + '</span><span class="stp">' + k.s + '</span></div><div class="ctt">' + k.t + "</div>";
+          d.style.top = i * P + "px"; col.appendChild(d); cards.push(d);
+        }
+        VF.icons(document.getElementById("root"));
+        const card = document.getElementById("rv-card");
+        gsap.set(["#rv-say", "#rv-card .hlab"], { opacity: 0 });
+        gsap.set(cards, { transformPerspective: 760, transformOrigin: "50% 50%" });
+        gsap.set("#rv-reel", { scale: SCALE });
+        AE.keys(tl, "#rv-reel", { y: [[0, 760], [0.46, 0, "spring(0.42,0.8)"]] }, { smear: { max: 40 } });
+
+        // spin-up: hero holds to beat 2, then 5 steps each ~28% sooner, then a run whose speed grows exponentially
+        const STEP0 = 2 * B, R_STEP = 0.72, STEPS = 5, TAU = 0.25, VMAX = 70, sched = [];
+        for (let k = 0, s0 = STEP0, dt = B; k < STEPS; k++) { sched.push({ s: s0, d: Math.min(0.28, 0.66 * dt), dt }); s0 += dt; dt *= R_STEP; }
+        const tRun = sched[STEPS - 1].s + sched[STEPS - 1].dt, v0 = 1 / (sched[STEPS - 1].dt * R_STEP);
+        const clunk = AE.ease("spring(0.26,0.62)"), snap = AE.C.whip;
+        const posAt = t => {
+          if (t < tRun) { let p = 0; sched.forEach((st, k) => { if (t >= st.s) p = k + (k < 2 ? clunk : snap)(Math.min(1, (t - st.s) / st.d)); }); return p; }
+          const u = t - tRun, tc = TAU * Math.log(VMAX / v0);
+          return STEPS + (u < tc ? v0 * TAU * (Math.exp(u / TAU) - 1) : v0 * TAU * (VMAX / v0 - 1) + VMAX * (u - tc));
+        };
+        const LUT_DT = 1 / 600, LUT = [];
+        for (let i = 0; i <= Math.ceil(3.2 / LUT_DT); i++) LUT.push(posAt(i * LUT_DT));
+        const pos = t => { const f = Math.max(0, t) / LUT_DT, i = Math.min(LUT.length - 2, Math.floor(f)); return LUT[i] + (LUT[i + 1] - LUT[i]) * (f - i); };
+        pos.velocity = t => (pos(t + 1 / 240) - pos(t - 1 / 240)) * 120;
+        // step times (scene seconds; film = REVEAL + s) for the reel's sounds. At 128 BPM: 0.94, 1.41, 1.74, 1.99, 2.16, run 2.29
+        window.__rvSched = { sched, tRun };
+        AE.drive(tl, 0, 3.1, t => {
+          const p = pos(t); gsap.set(col, { y: -p * P });
+          for (let i = 0; i < N; i++) {
+            const d = i - p, a = Math.abs(d);
+            if (a > 3.4) { if (cards[i]._on !== false) { cards[i].style.opacity = "0"; cards[i]._on = false; } continue; }
+            cards[i]._on = true;
+            gsap.set(cards[i], { rotationX: -d * 15, scale: 1 - 0.05 * a, opacity: Math.max(0, 1 - 0.34 * a) });
+          }
+        });
+        AE.smear(tl, "#rv-col", 0, 3.1, t => [0, Math.min(95, (Math.abs(pos.velocity(t)) * P * SCALE / AE.fps()) * 0.25 / SCALE)]);
+
+        // the world sweeps up through the streaks; the reel goes off once it is covered; the world's blur ends as it settles
+        const H = 105, W = 702, L = 1014, T = 214;
+        const at = (s, cx, cy) => ({ scale: s, x: cx - s * W / 2 - L, y: cy - s * H / 2 - T });
+        const W13 = at(13, 960, 540);
+        gsap.set(card, { scale: W13.scale, x: W13.x, y: W13.y + 1420, boxShadow: "0 0 0 0 rgba(0,0,0,0)" });
+        const sweep = AE.keys(tl, card, { y: [[2.5, W13.y + 1420], [2.8125, W13.y, "kit.decel"]] });
+        AE.smear(tl, card, 2.5, 2.8125, t => { const s = (Math.abs(sweep.velocity("y", t)) / AE.fps()) * 0.25; return s < 18 ? [0, 0] : [0, Math.min(70, s) / W13.scale]; });
+        AE.cut(tl, "#rv-reelmask", 2.69, false);
+        tl.fromTo("#rv-veil", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: AE.C.heavy }, 0);
+        tl.set("#rv-veil", { opacity: 0 }, 2.86);
+        tl.fromTo(card, { backgroundPosition: "0% 50%" }, { backgroundPosition: "100% 50%", duration: 6.85, ease: AE.C.drift }, 0);
+        tl.to(card, { backgroundSize: "100% 100%", backgroundPosition: "0% 50%", duration: 0.5, ease: AE.C.heavy }, 6.9);
+        // the name on beat 6 ("Meet <Name>"), its line on the voice; out through their masks; the world folds back
+        tl.set("#rv-title, #rv-sub", { opacity: 1 }, 0);
+        VF.letters(tl, document.getElementById("rv-title"), 2.8125, { dur: 0.9 });
+        VF.say(tl, document.getElementById("rv-sub"), "S2", REVEAL, { fallbackAt: 3.5 });
+        AE.textOut(tl, document.getElementById("rv-title"), 6.72, { duration: 0.28, spread: 0.3 });
+        VF.wordsOut(tl, document.getElementById("rv-sub"), 6.74);
+        tl.to(card, { scale: 1, x: 0, y: 0, boxShadow: "0 12px 40px -16px rgba(201,212,255,.55)", duration: 0.6, ease: AE.C.heavy }, 6.88);
+        tl.to("#rv-say, #rv-card .hlab", { opacity: 1, duration: 0.16, ease: "none" }, 7.26);
+        window.__timelines["reveal"] = tl;
+      };
+      document.fonts.ready.then(build);
+    })();
+  </script>
+</template>

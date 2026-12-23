@@ -1,0 +1,97 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    .c-card { position: absolute; inset: 0; overflow: hidden; }
+    #c0 { position: absolute; inset: 0; background: #0d0d0d; visibility: hidden; opacity: 0; }
+    #c1 { background: #1f44ff; color: #fff; z-index: 1; }
+    #c2 { background: #111; color: #fff; z-index: 2; }
+    #c3 { background: #f3f3f1; color: #111; z-index: 3; }
+    #c4 { background: #e3e3de; color: #111; z-index: 4; }
+    #c5 { background: #fff; color: #111; z-index: 5; }
+    .c-word { position: absolute; left: 116px; top: 720px; font: 700 230px/1 Inter, sans-serif; letter-spacing: -0.055em; white-space: nowrap; }
+    .c-desc { position: absolute; left: 126px; top: 990px; font: 400 44px/1.3 Inter, sans-serif; letter-spacing: -0.01em; white-space: nowrap; }
+    #c1 .c-desc, #c2 .c-desc { color: rgba(255, 255, 255, 0.78); }
+    #c3 .c-desc, #c4 .c-desc { color: #5b5b56; }
+    #c1-w, #c3-w { visibility: hidden; opacity: 0; }
+    #c1-d { visibility: hidden; opacity: 0; }
+    #c5-t { position: absolute; left: 116px; top: 720px; font: 700 168px/1 Inter, sans-serif; letter-spacing: -0.05em; color: #111; white-space: nowrap; visibility: hidden; opacity: 0; }
+    #c5-u { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+    #c5-u path { fill: none; stroke: #1f44ff; stroke-width: 12; stroke-linecap: round; }
+    #c5-m { position: absolute; left: 126px; top: 1010px; font: 400 34px/1.4 "JetBrains Mono", monospace; color: #1f44ff; visibility: hidden; opacity: 0; }
+    #c5-d { position: absolute; left: 126px; top: 1070px; font: 400 36px/1.35 Inter, sans-serif; color: #5b5b56; visibility: hidden; opacity: 0; }
+  </style>
+
+  <div id="root" data-composition-id="set" data-width="1080" data-height="1920">
+    <div id="c0" data-layout-ignore></div>
+    <div id="c1" class="c-card" data-layout-allow-overflow data-layout-allow-overlap>
+      <div id="c1-w" class="c-word" data-layout-allow-overlap>Iris</div>
+      <div id="c1-d" class="c-desc" data-layout-allow-overlap>Opens out of the dot.</div>
+    </div>
+    <div id="c2" class="c-card" data-layout-allow-overflow data-layout-allow-overlap>
+      <div id="c2-w" class="c-word" data-layout-allow-overlap>Whip</div>
+      <div class="c-desc" data-layout-allow-overlap>Cut at peak speed.</div>
+    </div>
+    <div id="c3" class="c-card" data-layout-allow-overflow data-layout-allow-overlap>
+      <div id="c3-w" class="c-word" data-layout-allow-overlap>Matte</div>
+      <div class="c-desc" data-layout-allow-overlap>A feathered edge, any angle.</div>
+    </div>
+    <div id="c4" class="c-card" data-layout-allow-overflow data-layout-allow-overlap>
+      <div id="c4-w" class="c-word" data-layout-allow-overlap>Stack</div>
+      <div class="c-desc" data-layout-allow-overlap>Layers at two depths.</div>
+    </div>
+    <div id="c5" class="c-card" data-layout-allow-overflow data-layout-allow-overlap>
+      <div id="c5-t">motion-toolkit</div>
+      <svg id="c5-u" viewBox="0 0 1080 1920" width="1080" height="1920"><path id="c5-line" d="M126 922 C 350 910, 620 930, 840 914" /></svg>
+      <div id="c5-m">/motion-toolkit</div>
+      <div id="c5-d">Springs, cameras, mattes, trim paths.</div>
+    </div>
+
+    <script>
+      (function () {
+        // The explainer's eased dot ends at (946, 1220), 22 px radius: the iris opens out of it.
+        const DOT = { x: 946, y: 1222, r: 22 };
+
+        function build() {
+          const { tx, textRange, cut, drag, keys, matte, trim, react, finish } = AE;
+          const tl = gsap.timeline({ paused: true });
+          const sweep = { by: 'chars', from: { yPercent: 115, rotation: 8 }, origin: '0% 100%', width: 0.6, shape: 'kit.land' };
+
+          // 1. Iris: the dot that just landed becomes the next world.
+          tx.iris(tl, { in: '#c1', at: 0, x: DOT.x, y: DOT.y, r0: DOT.r - 2, duration: 0.7, ease: 'kit.heavy', push: false });
+          textRange(tl, '#c1-w', 0.22, 0.75, sweep);
+          cut(tl, '#c0', 0.75); // a dark stage behind the cards once the iris has filled the frame
+          cut(tl, '#c1-d', 0.5);
+
+          // 2. Whip: hard cut at the seam, speed matched both sides, smear from real velocity.
+          //    The word is parented to the card but drags behind it and settles last.
+          tx.whip(tl, { out: '#c1', in: '#c2', at: 1.65, dir: 'left', duration: 0.52 });
+          drag(tl, '#c2-w', 'x', 170, 1.65, 0.3, { extraFrames: 12 });
+
+          // 3. Matte wipe: a feathered edge at 115 degrees; the new card drifts in, the old one pushes away.
+          tx.wipe(tl, { out: '#c2', in: '#c3', at: 3.25, angle: 115, feather: 8, duration: 0.7 });
+          textRange(tl, '#c3-w', 3.35, 0.75, sweep);
+
+          // 4. Slide stack: the new card rides over, the old one recedes, shrinks and darkens.
+          tx.stack(tl, { out: '#c3', in: '#c4', at: 4.85, dir: 'up', duration: 0.85, smear: true });
+          drag(tl, '#c4-w', 'y', 190, 4.55, 0.85, { extraFrames: 12 });
+
+          // 5. End card: a rounded box expands from the centre (AE mask expansion) while the last
+          //    card falls back; the name sweeps on, a trim-path stroke runs under it, copy cuts on.
+          matte.box(tl, '#c5', 6.45, 0.75, { from: 'center', radius: 28, ease: 'kit.whip' });
+          keys(tl, '#c4', { scale: [[6.45, 1], [7.2, 0.95, 'kit.heavy']] });
+          textRange(tl, '#c5-t', 6.8, 0.8, sweep);
+          trim(tl, '#c5-line', 7.25, 0.6, { end: [0, 1], ease: 'kit.land' });
+          cut(tl, '#c5-m', 7.5);
+          cut(tl, '#c5-d', 7.5 + react(2));
+
+          finish(tl, 'set', 9.8);
+        }
+
+        const fonts = document.fonts ? Promise.all([
+          document.fonts.load('700 230px Inter'), document.fonts.load('400 42px Inter'), document.fonts.load('400 34px "JetBrains Mono"'),
+        ]) : Promise.resolve();
+        fonts.then(build, build);
+      })();
+    </script>
+  </div>
+</template>

@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script src="assets/ae-motion.js"></script>
+    <style>
+      @font-face { font-family: 'Inter Tight'; src: url('assets/fonts/InterTight-Variable.ttf'); font-weight: 100 900; }
+      @font-face { font-family: 'Inter'; src: url('assets/fonts/Inter-Variable.ttf'); font-weight: 100 900; }
+      @font-face { font-family: 'DM Mono'; src: url('assets/fonts/DMMono-Medium.ttf'); font-weight: 500; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0D0F13; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #0D0F13; }
+      #bg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      #shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,9,12,.55) 0%, rgba(8,9,12,.1) 30%, rgba(8,9,12,.15) 62%, rgba(8,9,12,.6) 100%); }
+      #stage { position: absolute; inset: 0; transform-origin: 50% 44%; }
+
+      /* header + follow line */
+      #head { position: absolute; left: 0; right: 0; top: 284px; text-align: center; color: #fff; font: 500 74px/1.02 'Inter Tight', sans-serif;
+        letter-spacing: -0.045em; text-shadow: 0 2px 18px rgba(0,0,0,.55); }
+      #head b { font-weight: 800; }
+      .bar { position: relative; display: inline-block; font-weight: 800; color: #0E0F12; padding: 0 .16em .07em; margin: 0 .04em; transform: rotate(-2deg); text-shadow: none; }
+      .bar::before { content: ""; position: absolute; inset: .06em 0 0; background: #fff; border-radius: .18em; box-shadow: 0 14px 30px rgba(0,0,0,.28); }
+      .bar span { position: relative; }
+      #cta { position: absolute; left: 50%; top: 458px; transform: translateX(-50%); display: flex; align-items: center; gap: 14px; white-space: nowrap;
+        padding: 18px 30px 20px; border-radius: 26px; color: #fff; font: 700 38px/1 'Inter', sans-serif; letter-spacing: -0.028em;
+        background: linear-gradient(180deg, rgba(255,255,255,.12), rgba(14,15,18,.34) 45%, rgba(14,15,18,.44));
+        -webkit-backdrop-filter: blur(22px) saturate(1.25); backdrop-filter: blur(22px) saturate(1.25);
+        box-shadow: inset 0 1.5px 0 rgba(255,255,255,.34), inset 0 0 0 1.5px rgba(255,255,255,.13), 0 18px 40px rgba(0,0,0,.25); }
+      #cta svg { width: 34px; height: 34px; flex: none; }
+      #cta .kw { position: relative; display: inline-block; color: #0E0F12; font-weight: 800; padding: 3px 10px 5px; transform: rotate(-2deg); }
+      #cta .kw::before { content: ""; position: absolute; inset: 0; background: #ff6a1f; border-radius: 8px; }
+      #cta .kw span { position: relative; }
+
+      /* monitor */
+      #mon { position: absolute; left: 40px; top: 590px; width: 1000px; height: 580px; border-radius: 20px; background: #0B0C0E; padding: 12px;
+        box-shadow: 0 50px 90px -20px rgba(0,0,0,.7), 0 0 0 1.5px rgba(255,255,255,.08); }
+      #scr { position: relative; width: 976px; height: 556px; border-radius: 10px; overflow: hidden; background: linear-gradient(180deg, #F1EEE9, #E6E1DA); }
+      .panel { position: absolute; top: 18px; width: 260px; height: 462px; border-radius: 16px; overflow: hidden; background: #111;
+        box-shadow: 0 22px 44px -10px rgba(40,30,20,.38), 0 4px 10px rgba(40,30,20,.14); }
+      .panel video { position: absolute; left: 0; top: 0; width: 260px; height: 462px; object-fit: cover; }
+      #pa { left: 58px; } #pb { left: 358px; } #pc { left: 658px; }
+      .lab { position: absolute; top: 491px; width: 260px; text-align: center; font: 600 19px 'Inter', sans-serif; letter-spacing: -0.01em; color: #454950; }
+      #la { left: 58px; } #lb { left: 358px; } #lc { left: 658px; }
+
+      /* laptop */
+      #lid { position: absolute; left: 226px; top: 1128px; width: 628px; height: 380px; border-radius: 20px 20px 6px 6px; background: #101114; padding: 14px 14px 18px;
+        box-shadow: 0 -2px 0 rgba(255,255,255,.06) inset, 0 30px 60px rgba(0,0,0,.55), 0 0 0 1.5px rgba(255,255,255,.07); transform-origin: 50% 100%; }
+      #term { position: relative; width: 600px; height: 348px; border-radius: 8px; overflow: hidden; background: #0B0C10; }
+      #tbar { height: 28px; display: flex; align-items: center; gap: 7px; padding: 0 12px; background: #17181D; border-bottom: 1px solid #23252B; }
+      #tbar i { width: 11px; height: 11px; border-radius: 50%; background: #3A3C43; }
+      #tbar i:nth-child(1) { background: #FF5F57; } #tbar i:nth-child(2) { background: #FEBC2E; } #tbar i:nth-child(3) { background: #28C840; }
+      #tbar span { margin-left: auto; margin-right: auto; transform: translateX(-24px); font: 500 12px 'Inter', sans-serif; color: #8A8F99; }
+      #tview { position: absolute; left: 0; right: 0; top: 28px; bottom: 0; overflow: hidden; -webkit-mask: linear-gradient(180deg, transparent 0, #000 9px); mask: linear-gradient(180deg, transparent 0, #000 9px); }
+      #tbody { position: absolute; left: 14px; right: 12px; top: 10px; font: 500 13.5px/20px 'DM Mono', monospace; color: #D9DCE2; white-space: normal; }
+      #tbody .l { display: block; height: 20px; white-space: pre; }
+      .dim { color: #8A8F99; } .or { color: #F0A070; } .ok { color: #7FD08B; }
+      .del { background: rgba(229, 72, 77, .22); color: #F2A9AB; margin: 0 -14px; padding: 0 14px; }
+      .add { background: rgba(48, 164, 108, .22); color: #9BE3B5; margin: 0 -14px; padding: 0 14px; }
+      .hide { visibility: hidden; opacity: 0; }
+      #tbody .ae-caret::after { content: ""; display: inline-block; width: 8px; height: 15px; margin-left: 1px; vertical-align: -2px; background: #D9DCE2; }
+      #deck { position: absolute; left: 190px; top: 1508px; width: 700px; height: 470px; transform-origin: 50% 0; transform: perspective(700px) rotateX(38deg);
+        border-radius: 10px 10px 30px 30px; background: linear-gradient(180deg, #2A2C31, #1B1C20 60%, #151619); box-shadow: inset 0 2px 0 rgba(255,255,255,.08); }
+      #keys { position: absolute; left: 34px; right: 34px; top: 30px; display: grid; grid-template-columns: repeat(14, 1fr); gap: 7px; }
+      #keys i { height: 34px; border-radius: 6px; background: linear-gradient(180deg, #121316, #0C0D10); box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 1px 0 rgba(0,0,0,.6); }
+      #keys i.w2 { grid-column: span 2; } #keys i.w6 { grid-column: span 6; }
+      #pad { position: absolute; left: 50%; top: 278px; width: 300px; height: 150px; margin-left: -150px; border-radius: 12px; background: linear-gradient(180deg, #24262B, #1E2024);
+        box-shadow: inset 0 0 0 1px rgba(255,255,255,.05); }
+      #hinge { position: absolute; left: 200px; top: 1500px; width: 680px; height: 12px; border-radius: 6px; background: linear-gradient(180deg, #2E3036, #16171A); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="14" data-width="1080" data-height="1920" data-fps="30">
+      <video id="bg" class="clip" src="assets/media/bg.mp4" data-start="0" data-duration="14" data-track-index="0" muted playsinline></video>
+      <div id="shade"></div>
+      <div id="stage">
+        <div id="head">Made in code:<br><b>3 <span class="bar"><span>motion</span></span> designs</b></div>
+        <div id="cta">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+          <span>Follow for</span><span class="kw"><span>more</span></span><span>like this</span>
+        </div>
+        <div id="mon">
+          <div id="scr">
+            <div id="pa" class="panel"><video id="va" class="clip" src="assets/media/panel_kinetic.mp4" data-start="0" data-duration="14" data-track-index="1" muted playsinline></video></div>
+            <div id="pb" class="panel"><video id="vb" class="clip" src="assets/media/panel_app.mp4" data-start="0" data-duration="14" data-track-index="2" muted playsinline></video></div>
+            <div id="pc" class="panel"><video id="vc" class="clip" src="assets/media/panel_tiles.mp4" data-start="0" data-duration="14" data-track-index="3" muted playsinline></video></div>
+            <div id="la" class="lab">Kinetic type</div>
+            <div id="lb" class="lab">App promo</div>
+            <div id="lc" class="lab">3D tool tiles</div>
+          </div>
+        </div>
+        <div id="hinge"></div>
+        <div id="deck"><div id="keys"></div><div id="pad"></div></div>
+        <div id="lid">
+          <div id="term">
+            <div id="tbar"><i></i><i></i><i></i><span>terminal</span></div>
+            <div id="tview"><div id="tbody">
+<span class="l"><span class="or">&gt;</span> make 3 loops for the bakery reel: big type,</span>
+<span class="l">  an app scene and 3D glass tiles. Our fonts.</span>
+<span class="l"> </span>
+<span class="l hide" id="t1"><span class="or">⏺</span> I'll build each one as its own scene.</span>
+<span class="l hide" id="t2"><span class="ok">⏺</span> Write(kinetic/index.html)</span>
+<span class="l hide dim" id="t3">  ⎿ Wrote 136 lines</span>
+<span class="l hide" id="t4"><span class="ok">⏺</span> Write(app/index.html)</span>
+<span class="l hide dim" id="t5">  ⎿ Wrote 174 lines</span>
+<span class="l hide" id="t6"><span class="ok">⏺</span> Update(app/index.html)</span>
+<span class="l hide del" id="t7">-   { t: 1.5, fw: 800, rx: 7, ry: -9, stop: true },</span>
+<span class="l hide add" id="t8">+   { t: 1.5, fw: 625, rx: 7, ry: -9, stop: true },</span>
+<span class="l hide" id="t9"><span class="ok">⏺</span> Write(tiles/index.html)</span>
+<span class="l hide dim" id="t10">  ⎿ Wrote 147 lines</span>
+<span class="l hide" id="t11"><span class="ok">⏺</span> Bash(npx hyperframes render --quality delivery)</span>
+<span class="l hide dim" id="t12">  ⎿ kinetic.mp4  app.mp4  tiles.mp4</span>
+<span class="l hide" id="t13"><span class="or">⏺</span> Done. Three 8 second loops, ready to play.</span>
+<span class="l hide" id="t14"><span class="or">&gt;</span> <span id="cur"> </span></span>
+            </div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+      (function () {
+        function build() {
+          const LEN = 14;/*LEN*/ // seconds, set by tools/make.py
+          const { keys, typeOn, cut, finish } = AE;
+          const tl = gsap.timeline({ paused: true });
+
+          // keyboard caps (static)
+          const k = document.getElementById('keys');
+          const rows = [14, 14, 14, 14];
+          rows.forEach(n => { for (let i = 0; i < n; i++) k.appendChild(document.createElement('i')); });
+          ['w2', '', '', 'w6', '', '', 'w2'].forEach(c => { const e = document.createElement('i'); if (c) e.className = c; k.appendChild(e); });
+          for (let i = 0; i < 3; i++) k.appendChild(document.createElement('i'));
+
+          // the scene settles in from a touch closer (the only camera move)
+          keys(tl, '#stage', { scale: [[0, 1.045], [1.6, 1, 'kit.heavy']], y: [[0, 14], [1.6, 0, 'kit.heavy']] });
+
+          // The terminal works while the loops play: lines arrive at a working pace, the diff lands, the renders finish.
+          const at = { t1: 0.7, t2: 1.9, t3: 2.3, t4: 3.4, t5: 3.8, t6: 5.0, t7: 5.35, t8: 5.55, t9: 6.8, t10: 7.2, t11: 8.3, t12: 9.6, t13: 10.4, t14: 11.0 };
+          Object.entries(at).forEach(([id, t]) => {
+            if (id === 't1' || id === 't13') typeOn(tl, '#' + id, t, { cps: 70, seed: 3 });
+            cut(tl, '#' + id, t);
+          });
+          // scroll the transcript up as it fills (20 px a line, the view shows 15 lines)
+          keys(tl, '#tbody', { y: [[10.35, 0], [10.6, -30, 'kit.whip'], [10.95, -30], [11.2, -50, 'kit.whip']] });
+          typeOn(tl, '#cur', 11.0, { cps: 30, caret: true, caretUntil: LEN });
+
+          finish(tl, 'main', LEN);
+          window.__timelines = window.__timelines || {};
+          window.__timelines['main'] = tl;
+        }
+        const fonts = document.fonts ? Promise.all([
+          document.fonts.load("500 80px 'Inter Tight'"), document.fonts.load("800 80px 'Inter Tight'"), document.fonts.load("700 38px 'Inter'"),
+          document.fonts.load("500 13.5px 'DM Mono'"), document.fonts.load("600 19px 'Inter'"),
+        ]) : Promise.resolve();
+        fonts.then(build, build);
+      })();
+    </script>
+  </body>
+</html>

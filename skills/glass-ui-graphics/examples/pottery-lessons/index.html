@@ -1,0 +1,926 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+/* ===== glass-ui-graphics kit (engine/kit.css): type, studio, glass objects, colour world, burns. Scene-specific CSS goes below it. ===== */
+@font-face { font-family: "Inter Tight"; font-weight: 100 900; src: url("assets/fonts/InterTight-Variable.ttf") format("truetype"); }
+@font-face { font-family: "Instrument Serif"; font-style: italic; font-weight: 400; src: url("assets/fonts/InstrumentSerif-Italic.ttf") format("truetype"); }
+@font-face { font-family: "Emo"; src: local("Apple Color Emoji"); }
+:root { --ac: #ff6a1f; --lime: #eaff4a; --red: #ff1a1a; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #030812; }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Inter Tight", sans-serif; -webkit-font-smoothing: antialiased; background: #030812; }
+.scene { position: absolute; inset: 0; overflow: hidden; visibility: hidden; background: #030812; }
+#s1 { visibility: visible; }
+.in { position: absolute; inset: 0; }
+.abs { position: absolute; }
+.w { display: inline-block; white-space: pre; }
+svg.dd { position: absolute; overflow: visible; }
+
+/* type: a light grotesk for the sentence, a heavy one for the word that matters, one italic serif accent */
+.row { position: absolute; left: 0; width: 1080px; text-align: center; white-space: nowrap; color: #fff; }
+.lt { font-weight: 300; letter-spacing: -0.045em; line-height: 1; }
+.hv { font-weight: 800; letter-spacing: -0.06em; line-height: .86; }
+.ser { font-family: "Instrument Serif", serif; font-style: italic; font-weight: 400; letter-spacing: -0.01em; color: var(--lime); text-shadow: 0 0 16px rgba(232,255,60,.95), 0 0 46px rgba(220,255,40,.6); }
+
+/* studio: navy seamless, the cutout standing in it */
+.bd { position: absolute; inset: -320px; background: radial-gradient(58% 44% at 50% 47%, #15427f 0%, #0c2c5f 38%, #061839 74%, #040f26 100%); }
+.cutw { position: absolute; left: -104px; top: 805px; width: 1370px; height: 1318px; -webkit-mask-image: linear-gradient(180deg, #000 80%, transparent 99%); mask-image: linear-gradient(180deg, #000 80%, transparent 99%); }
+.cutw .fl { position: absolute; inset: 0; -webkit-mask-image: linear-gradient(55deg, transparent 12.5%, rgba(0,0,0,.5) 16.5%, #000 24%); mask-image: linear-gradient(55deg, transparent 12.5%, rgba(0,0,0,.5) 16.5%, #000 24%); }
+.cutw video { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
+.seat { position: absolute; left: 120px; top: 1180px; width: 840px; height: 900px; border-radius: 50%; background: radial-gradient(closest-side, rgba(1,6,20,.72), rgba(1,6,20,0)); }
+
+/* the glass phone behind the speaker (hook scene) and its ornaments */
+.phglow { position: absolute; left: 150px; top: 190px; width: 780px; height: 1100px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,120,40,.34), rgba(255,120,40,0)); }
+.phone { position: absolute; left: 230px; top: 250px; width: 620px; height: 1500px; border-radius: 98px 98px 0 0;
+  background: radial-gradient(62% 20% at 88% 11%, rgba(255,222,196,.9), rgba(255,222,196,0) 100%), linear-gradient(180deg, #ff8a3a 0%, #f56d1e 20%, #dc5510 46%, #b5410b 72%);
+  box-shadow: inset 0 0 0 3px rgba(255,200,150,.55), inset 0 40px 70px rgba(255,226,190,.2);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 33%, rgba(0,0,0,.5) 52%, transparent 73%); mask-image: linear-gradient(180deg, #000 0%, #000 33%, rgba(0,0,0,.5) 52%, transparent 73%); }
+.island { position: absolute; left: 476px; top: 288px; width: 128px; height: 40px; border-radius: 20px; background: #fff; }
+.btn { position: absolute; left: 136px; top: 690px; width: 206px; height: 80px; border-radius: 40px; border: 3px solid #ffd9b8; background: linear-gradient(90deg, #0d2c66 0%, #33407a 34%, #ff7a2c 100%); box-shadow: 0 10px 30px rgba(0,0,0,.3); }
+.btn svg { position: absolute; right: 22px; top: 19px; }
+.otile { position: absolute; left: 800px; top: 372px; width: 150px; height: 150px; border-radius: 42px; border: 3px solid rgba(255,196,150,.9); background: linear-gradient(150deg, #10346e, #071c44); box-shadow: 0 14px 34px rgba(0,0,0,.35); }
+.otile svg { position: absolute; left: 39px; top: 40px; }
+
+/* the dark glass tile (one object alone on near-black) */
+.dk { position: absolute; inset: 0; background: radial-gradient(60% 40% at 74% 72%, #0c1d44 0%, rgba(12,29,68,0) 100%), #03050b; }
+.dkred { position: absolute; inset: 0; background: radial-gradient(90% 60% at 34% 34%, #4c0707 0%, #1c0303 55%, #070101 100%); opacity: 0; }
+.tile { position: absolute; left: 220px; top: 600px; width: 640px; height: 640px; border-radius: 150px; border: 8px solid rgba(92,112,176,.5); background: linear-gradient(155deg, #171d31 0%, #0b0f1c 100%); box-shadow: 0 30px 90px rgba(0,0,0,.55), inset 0 0 60px rgba(120,140,220,.08); overflow: hidden; }
+.tile .redf { position: absolute; inset: 0; background: radial-gradient(90% 80% at 30% 25%, #6a0b0b 0%, #3a0505 45%, #170202 100%); opacity: 0; }
+.pip { position: absolute; top: 64px; width: 22px; height: 22px; border-radius: 50%; background: rgba(255,255,255,.2); }
+.cap2 { position: absolute; left: 0; width: 624px; text-align: center; white-space: nowrap; font-weight: 300; font-size: 36px; letter-spacing: -0.04em; line-height: 1.3; color: rgba(255,255,255,.94); }
+.streak { position: absolute; left: -260px; top: 902px; width: 500px; height: 36px; border-radius: 18px; background: linear-gradient(90deg, rgba(255,255,255,0), #fff 70%); filter: blur(5px); transform-origin: 100% 50%; }
+
+/* thought bubble: two dots and a white disc with one icon or emoji */
+.bub { position: absolute; border-radius: 50%; background: #fff; box-shadow: 0 6px 22px rgba(0,0,0,.25); }
+.bub.big { display: flex; align-items: center; justify-content: center; }
+.emo { font-family: "Emo"; font-size: 66px; line-height: 1; }
+
+/* a colour world (green here): flood, ring, orb, lead cards, pixel blocks, sparks */
+.gbg { position: absolute; inset: -200px; background: radial-gradient(46% 20% at 50% 12%, #1b3a12 0%, rgba(27,58,18,.75) 45%, rgba(27,58,18,0) 100%), radial-gradient(16% 9% at 80% 13%, rgba(214,200,96,.6), rgba(214,200,96,0)), linear-gradient(180deg, #55772f 0%, #6f9140 26%, #92b254 62%, #a9c667 100%); }
+.ring { position: absolute; left: 180px; top: 680px; width: 720px; height: 720px; border-radius: 50%; border: 44px solid rgba(216,234,150,.8); background: rgba(196,220,124,.3); box-shadow: 0 0 60px rgba(230,250,150,.25); }
+.ring2 { position: absolute; left: 238px; top: 738px; width: 604px; height: 604px; border-radius: 50%; border: 1.5px solid rgba(240,250,180,.6); }
+.blk { position: absolute; width: 44px; height: 44px; background: #ecf85e; opacity: 0; }
+.lcard { position: absolute; width: 260px; height: 150px; border-radius: 34px; border: 2.5px solid rgba(250,255,220,.75); background: linear-gradient(160deg, rgba(236,248,176,.9), rgba(198,226,126,.82)); box-shadow: 0 14px 34px rgba(40,70,10,.22), inset 0 0 26px rgba(255,255,255,.3); opacity: 0; }
+.lcard .chip { position: absolute; left: 50%; top: 28px; transform: translateX(-50%); padding: 5px 20px 7px; border-radius: 22px; font-weight: 400; font-size: 27px; letter-spacing: -0.03em; color: #3d3a14; white-space: nowrap; }
+.lcard i { position: absolute; left: 50%; transform: translateX(-50%); height: 11px; border-radius: 6px; background: rgba(74,96,30,.42); }
+.spk { position: absolute; border-radius: 50%; background: #f4ff9a; box-shadow: 0 0 10px 3px rgba(226,255,90,.85); opacity: 0; }
+
+/* app tiles for the products the speaker names (real logo inside, name under it) and a toggle knob for the hook's pill */
+.knob { position: absolute; right: 8px; top: 8px; width: 58px; height: 58px; border-radius: 50%; background: #fff; box-shadow: 0 4px 12px rgba(0,0,0,.3); }
+.app { position: absolute; top: 556px; width: 150px; height: 150px; border-radius: 40px; background: linear-gradient(160deg, #ffffff 0%, #e4e9f4 100%); box-shadow: 0 14px 34px rgba(0,0,0,.4), inset 0 0 0 2px rgba(255,255,255,.9); }
+.app img { position: absolute; left: 35px; top: 35px; width: 80px; height: 80px; display: block; }
+.app.dkt { background: linear-gradient(155deg, #171d31 0%, #0b0f1c 100%); box-shadow: 0 14px 34px rgba(0,0,0,.45), inset 0 0 0 3px rgba(92,112,176,.6); }
+.app.dkt img { filter: invert(1); }
+.apl { position: absolute; top: 722px; width: 190px; text-align: center; font-weight: 400; font-size: 31px; letter-spacing: -0.03em; color: rgba(255,255,255,.94); white-space: nowrap; }
+
+/* film burns, as a light leak over a dissolve */
+.burn { position: absolute; inset: 0; z-index: 95; opacity: .6; mix-blend-mode: screen; pointer-events: none; }
+.burn video { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; display: block; }
+/* ===== this film's own parts (scenes 5 to 13) ===== */
+/* S5 the save tile fills orange */
+.otile .fillo { position: absolute; inset: 0; border-radius: 39px; background: linear-gradient(150deg, #ff8a3a, #e05a12); opacity: 0; }
+/* S6 dark violet ground, a whole glass phone whose screen shows the studio, a red record dot */
+.vbg { position: absolute; inset: 0; background: radial-gradient(50% 34% at 50% 54%, #33196e 0%, rgba(51,25,110,0) 100%), radial-gradient(40% 24% at 80% 18%, rgba(255,106,31,.26), rgba(255,106,31,0)), #070512; }
+.ph2 { position: absolute; left: 380px; top: 700px; width: 320px; height: 620px; border-radius: 62px; background: linear-gradient(180deg, #ff8a3a 0%, #f56d1e 30%, #c94c0d 100%); box-shadow: inset 0 0 0 3px rgba(255,214,170,.7), 0 30px 80px rgba(0,0,0,.5), 0 0 90px rgba(255,120,40,.25); }
+.ph2 .scr { position: absolute; left: 14px; top: 14px; width: 292px; height: 592px; border-radius: 48px; background: #0a0a16; overflow: hidden; }
+.ph2 .scr .in { background: radial-gradient(70% 50% at 50% 47%, #15427f 0%, #0c2c5f 45%, #061839 100%); }
+.ph2 .isl { position: absolute; left: 118px; top: 30px; width: 84px; height: 24px; border-radius: 12px; background: #030812; }
+.rec { position: absolute; width: 22px; height: 22px; border-radius: 50%; background: #ff2a2a; box-shadow: 0 0 14px rgba(255,40,40,.8); }
+/* S7 three count pips under the words */
+.pp { position: absolute; top: 782px; width: 18px; height: 18px; border-radius: 50%; background: rgba(255,255,255,.25); }
+/* S8 a checklist inside the dark tile, which warms to orange on the last check */
+.dkor { position: absolute; inset: 0; background: radial-gradient(90% 60% at 34% 34%, #4a2206 0%, #1c0d03 55%, #070301 100%); opacity: 0; }
+.tile .orf { position: absolute; inset: 0; background: radial-gradient(90% 80% at 30% 25%, #6b2f0a 0%, #381804 45%, #160a02 100%); opacity: 0; }
+.chk { position: absolute; left: 62px; width: 62px; height: 62px; border-radius: 50%; border: 4px solid rgba(255,255,255,.35); }
+.chk .f { position: absolute; left: -4px; top: -4px; width: 62px; height: 62px; border-radius: 50%; background: linear-gradient(150deg, #ff8a3a, #ff6a1f); opacity: 0; }
+.chk svg { position: absolute; left: 7px; top: 9px; }
+.ck { position: absolute; left: 148px; height: 62px; line-height: 60px; white-space: nowrap; font-weight: 300; font-size: 35px; letter-spacing: -0.04em; color: rgba(255,255,255,.95); }
+/* S9 a glass chat bar: the app's tile, file chips that drop in, a send button */
+.cbar { position: absolute; left: 130px; top: 500px; width: 820px; height: 150px; border-radius: 46px; background: linear-gradient(160deg, rgba(255,255,255,.22), rgba(255,255,255,.08)); border: 2.5px solid rgba(255,255,255,.5); box-shadow: 0 18px 44px rgba(0,0,0,.35), inset 0 0 30px rgba(255,255,255,.08); }
+.cbar .app { left: 20px; top: 19px; width: 106px; height: 106px; border-radius: 30px; }
+.cbar .app img { left: 21px; top: 21px; width: 64px; height: 64px; }
+.fchip { position: absolute; top: 32px; height: 80px; border-radius: 24px; background: linear-gradient(160deg, #ffffff, #e4e9f4); box-shadow: 0 8px 20px rgba(0,0,0,.3); padding: 0 26px 0 78px; font-weight: 500; font-size: 36px; letter-spacing: -0.03em; line-height: 78px; color: #0b1530; white-space: nowrap; }
+.fchip .ic { position: absolute; left: 14px; top: 14px; width: 52px; height: 52px; border-radius: 15px; background: #ff6a1f; }
+.fchip .ic svg { position: absolute; left: 0; top: 0; }
+.send { position: absolute; left: 708px; top: 30px; width: 84px; height: 84px; border-radius: 50%; background: linear-gradient(150deg, #ff8a3a, #ff6a1f); box-shadow: 0 6px 18px rgba(255,106,31,.5); }
+.send svg { position: absolute; left: 0; top: 0; }
+/* S10 violet world: the green world's flood and ring in violet, then a video card with a timeline */
+.vio { position: absolute; inset: -200px; background: radial-gradient(46% 20% at 50% 12%, #1e1147 0%, rgba(30,17,71,.75) 45%, rgba(30,17,71,0) 100%), radial-gradient(16% 9% at 80% 13%, rgba(255,150,220,.5), rgba(255,150,220,0)), linear-gradient(180deg, #3b2a8f 0%, #5a3fc0 26%, #7c5be0 62%, #9b7cf0 100%); }
+.ring.v { border-color: rgba(214,200,255,.8); background: rgba(190,170,255,.3); box-shadow: 0 0 60px rgba(210,190,255,.3); }
+.ring2.v { border-color: rgba(230,220,255,.6); }
+#s10sp .spk { background: #fff; box-shadow: 0 0 10px 3px rgba(240,200,255,.9); }
+.vcard { position: absolute; left: 200px; top: 800px; width: 680px; height: 400px; border-radius: 44px; background: linear-gradient(160deg, rgba(255,255,255,.96), rgba(232,226,255,.92)); box-shadow: 0 30px 70px rgba(30,10,90,.45), inset 0 0 0 2.5px rgba(255,255,255,.9); opacity: 0; }
+.vcard .scr2 { position: absolute; left: 22px; top: 22px; width: 636px; height: 270px; border-radius: 28px; background: linear-gradient(150deg, #1f1750, #0b0820); overflow: hidden; }
+.vcard .tlb { position: absolute; left: 22px; top: 312px; width: 636px; height: 64px; }
+.seg { position: absolute; top: 0; height: 64px; border-radius: 14px; background: #7c5be0; }
+.playh { position: absolute; top: -8px; width: 6px; height: 80px; border-radius: 3px; background: #0b0820; }
+/* S11 small app tiles, three vertical clips, a waveform */
+.app.sm { width: 130px; height: 130px; border-radius: 36px; }
+.app.sm img { left: 27px; top: 27px; width: 76px; height: 76px; }
+.sclip { position: absolute; top: 632px; width: 104px; height: 172px; border-radius: 22px; background: linear-gradient(160deg, rgba(255,255,255,.96), rgba(226,232,246,.92)); box-shadow: 0 12px 28px rgba(0,0,0,.4); }
+.sclip i { position: absolute; left: 10px; top: 10px; width: 84px; height: 122px; border-radius: 14px; background: linear-gradient(150deg, #ff9a4a, #ff6a1f); }
+.sclip b { position: absolute; left: 14px; top: 146px; width: 52px; height: 9px; border-radius: 5px; background: #aab4cc; }
+.wb { position: absolute; top: 618px; width: 12px; height: 150px; border-radius: 6px; background: #fff; }
+/* S12 orange world: flood, white carousel slides, page dots */
+.obg { position: absolute; inset: -200px; background: radial-gradient(46% 20% at 50% 12%, #4a1c06 0%, rgba(74,28,6,.75) 45%, rgba(74,28,6,0) 100%), radial-gradient(16% 9% at 80% 13%, rgba(255,226,150,.55), rgba(255,226,150,0)), linear-gradient(180deg, #a8440c 0%, #d65f17 26%, #f07c2c 62%, #ff9a4a 100%); }
+.slide { position: absolute; left: 375px; top: 685px; width: 330px; height: 412px; border-radius: 38px; background: linear-gradient(165deg, #ffffff 0%, #fff1e4 100%); box-shadow: 0 22px 50px rgba(90,30,0,.35), inset 0 0 0 2.5px rgba(255,255,255,.9); }
+.slide .chip { position: absolute; left: 28px; top: 28px; padding: 5px 20px 7px; border-radius: 22px; font-weight: 500; font-size: 27px; letter-spacing: -0.03em; color: #fff; background: #ff6a1f; white-space: nowrap; }
+.slide .num { position: absolute; right: 30px; top: 20px; font-weight: 800; font-size: 46px; letter-spacing: -0.05em; color: #f3c9a4; }
+.slide .pic { position: absolute; left: 28px; top: 100px; width: 274px; height: 160px; border-radius: 24px; background: linear-gradient(150deg, #ffe0c4, #ffb37a); }
+.slide i { position: absolute; left: 28px; height: 16px; border-radius: 8px; background: #f0d6c0; }
+.dots span { position: absolute; top: 0; width: 14px; height: 14px; border-radius: 50%; background: rgba(255,255,255,.45); }
+.dots b { position: absolute; left: 0; top: 0; width: 14px; height: 14px; border-radius: 50%; background: #fff; }
+/* S13 follow pill */
+.fpill { position: absolute; left: 390px; top: 694px; width: 300px; height: 92px; border-radius: 46px; background: linear-gradient(150deg, #ff8a3a, #ff6a1f); box-shadow: 0 14px 34px rgba(255,106,31,.4), inset 0 0 0 3px rgba(255,214,170,.7); overflow: hidden; }
+.fpill .wf { position: absolute; inset: 0; background: #fff; opacity: 0; }
+.fpill .t { position: absolute; inset: 0; text-align: center; line-height: 90px; font-weight: 600; font-size: 40px; letter-spacing: -0.03em; color: #fff; }
+.fpill .t2 { color: #0b1530; opacity: 0; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="77.7777" data-width="1080" data-height="1920">
+
+<!-- S1  hook: studio, the speaker in front of the orange glass phone: "Everyone is asking you as a studio potter to film lessons, but you simply don't have time." -->
+<div id="s1" class="scene" data-layout-allow-overflow data-layout-allow-overlap><div class="in" id="s1z"><div class="in" id="s1in" style="transform-origin:50% 46%">
+  <div class="bd"></div>
+  <div class="in" id="s1ph" style="transform-origin:540px 900px">
+    <div class="phglow"></div>
+    <div class="phone"></div>
+    <div class="island" id="s1isl"></div>
+    <svg class="dd" style="left:0;top:0" width="1080" height="1920" viewBox="0 0 1080 1920"><path id="s1sq" d="M500 412 C 516 392, 538 356, 534 376 C 530 400, 520 418, 532 416 C 548 412, 566 364, 562 386 C 558 406, 552 420, 564 416 C 574 412, 580 404, 590 394" pathLength="1" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/></svg>
+    <div class="row lt" id="s1a" style="top:436px;font-size:54px"><span class="w">Everyone </span><span class="w">is </span><span class="w">asking </span><span class="w">you</span></div>
+    <div class="row lt" id="s1a2" style="top:500px;font-size:46px"><span class="w">as </span><span class="w">a </span><span class="w">studio </span><span class="w">potter </span><span class="w">to </span><span class="w">film</span></div>
+    <div class="row hv" id="s1k" style="top:570px;font-size:172px">lessons</div>
+    <div class="row lt" id="s1b" style="top:728px;font-size:62px"><span class="w">but </span><span class="w">you </span><span class="w">simply</span></div>
+    <div class="row lt" id="s1b2" style="top:794px;font-size:62px"><span class="w">don't </span><span class="w">have </span><span class="w">time.</span></div>
+  </div>
+  <div class="in" id="s1orn" style="transform-origin:540px 800px">
+    <div class="btn" id="s1btn" style="left:116px;top:722px"><div class="knob"></div></div>
+    <div class="otile" id="s1tile"><svg width="72" height="66" viewBox="0 0 72 66"><rect x="5" y="6" width="62" height="54" rx="15" fill="none" stroke="#fff" stroke-width="5"/><path d="M29 21 L48 33 L29 45 Z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg></div>
+  </div>
+  <div class="in" id="s1sub" style="transform-origin:540px 1500px">
+    <div class="seat"></div>
+    <div class="cutw"><div class="fl">
+      <video id="s1v" class="clip" src="assets/v/cut.webm" muted playsinline data-start="0" data-duration="5.6395" data-media-start="0" data-track-index="3"></video>
+    </div></div>
+  </div>
+  <svg class="dd" style="left:0;top:0" width="1080" height="1920" viewBox="0 0 1080 1920">
+    <path id="s1cm" d="M604 308 L 440 308 C 300 308, 176 300, 118 410 C 52 536, 30 900, 64 1180 C 96 1420, 290 1590, 560 1566 C 800 1544, 1010 1450, 1260 1350" fill="none" stroke="#fff" stroke-width="40" stroke-linecap="round" style="opacity:0;filter:drop-shadow(0 0 10px rgba(255,255,255,.55))"/>
+  </svg>
+</div></div></div>
+
+<!-- S2  green world, graphic only: "Here's how to get a season's worth of lessons for your pupils with only one hour a week." -->
+<div id="s2" class="scene" data-layout-allow-overflow data-layout-allow-overlap>
+  <div class="in" id="s2x" style="transform-origin:540px 960px"><div class="in" id="s2g" style="overflow:hidden">
+    <div class="gbg"></div>
+    <div class="in" id="s2dr" style="transform-origin:540px 1040px">
+      <div class="in" id="s2rg" style="transform-origin:540px 1040px"><div class="ring"></div><div class="ring2"></div></div>
+      <div class="abs" id="s2orb" style="left:280px;top:780px;width:520px;height:520px">
+        <svg width="520" height="520" viewBox="0 0 520 520" style="display:block;overflow:visible">
+          <defs>
+            <radialGradient id="og" cx="36%" cy="27%" r="80%"><stop offset="0" stop-color="#e6f58e"/><stop offset=".28" stop-color="#a2cc48"/><stop offset=".66" stop-color="#417f25"/><stop offset="1" stop-color="#143312"/></radialGradient>
+            <radialGradient id="orim" cx="50%" cy="50%" r="50%"><stop offset=".7" stop-color="#06180a" stop-opacity="0"/><stop offset="1" stop-color="#06180a" stop-opacity=".6"/></radialGradient>
+            <filter id="om1" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".024" numOctaves="4" seed="11"/><feColorMatrix values="0 0 0 0 .05  0 0 0 0 .2  0 0 0 0 .05  0 0 0 2.8 -1.3"/></filter>
+            <filter id="om2" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="3" seed="4"/><feColorMatrix values="0 0 0 0 .88  0 0 0 0 .98  0 0 0 0 .5  0 0 0 2.6 -1.5"/></filter>
+            <clipPath id="oclip"><circle cx="260" cy="260" r="252"/></clipPath>
+          </defs>
+          <ellipse cx="270" cy="500" rx="210" ry="34" fill="#1c3a10" opacity=".35" style="filter:blur(22px)"/>
+          <circle cx="260" cy="260" r="252" fill="url(#og)"/>
+          <g clip-path="url(#oclip)"><rect width="520" height="520" filter="url(#om1)" opacity=".5"/><rect width="520" height="520" filter="url(#om2)" opacity=".3"/><path id="s2wd" d="" fill="rgba(244,255,140,.34)"/></g>
+          <g id="s2tk"></g>
+          <g id="s2hd"><line x1="260" y1="260" x2="260" y2="86" stroke="#fff" stroke-width="12" stroke-linecap="round"/></g>
+          <circle cx="260" cy="260" r="17" fill="#fff"/>
+          <circle cx="260" cy="260" r="252" fill="url(#orim)"/>
+          <ellipse cx="176" cy="126" rx="92" ry="52" fill="#fff" opacity=".26" style="filter:blur(22px)"/>
+        </svg>
+      </div>
+      <div class="abs" id="s2wh" style="left:280px;top:780px;width:520px;height:520px;border-radius:50%;background:#fff;opacity:0"></div>
+      <div class="in" id="s2sp"></div>
+      <div class="in" id="s2cards"></div>
+    </div>
+    <div class="in" id="s2tx" style="transform-origin:540px 420px">
+      <div class="in" id="s2bk"></div>
+      <div class="row lt" id="s2c" style="top:306px;font-size:40px;color:rgba(255,255,255,.86)"><span class="w">Here's </span><span class="w">how </span><span class="w">to </span><span class="w">get </span><span class="w">a</span></div>
+      <div class="row lt" id="s2a" style="top:362px;font-size:60px"><span class="w">season's </span><span class="w">worth </span><span class="w">of </span><span class="w">lessons</span></div>
+      <div class="row lt" id="s2d" style="top:446px;font-size:40px;color:rgba(255,255,255,.86)"><span class="w">for </span><span class="w">your </span><span class="w">pupils </span><span class="w">with </span><span class="w">only</span></div>
+      <div class="row lt" id="s2b" style="top:512px;font-size:60px"><span class="w">one </span><span class="w ser" style="font-size:88px;line-height:.7">hour </span><span class="w">a </span><span class="w">week.</span></div>
+    </div>
+  </div></div>
+</div>
+
+<!-- S3  studio: "You know that your pottery could be on Instagram, TikTok, Facebook, LinkedIn, Twitter." Five app tiles above the head -->
+<div id="s3" class="scene" data-layout-allow-overflow data-layout-allow-overlap><div class="in" id="s3z"><div class="in" id="s3in" style="transform-origin:50% 50%">
+  <div class="bd"></div>
+  <div class="in" id="s3tx" style="transform-origin:540px 600px">
+    <div class="row lt" id="s3a" style="top:372px;font-size:56px"><span class="w">You </span><span class="w">know </span><span class="w">that </span><span class="w">your </span><span class="w">pottery</span></div>
+    <div class="row lt" id="s3a2" style="top:440px;font-size:56px"><span class="w">could </span><span class="w">be </span><span class="w">on</span></div>
+    <div class="app" id="s3t0" style="left:113px"><img src="assets/logos/instagram.svg" alt=""></div>
+    <div class="app dkt" id="s3t1" style="left:289px"><img src="assets/logos/tiktok.svg" alt=""></div>
+    <div class="app" id="s3t2" style="left:465px"><img src="assets/logos/facebook.svg" alt=""></div>
+    <div class="app" id="s3t3" style="left:641px"><img src="assets/logos/linkedin.svg" alt=""></div>
+    <div class="app dkt" id="s3t4" style="left:817px"><img src="assets/logos/x.svg" alt=""></div>
+    <div class="apl" id="s3n0" style="left:93px">Instagram</div>
+    <div class="apl" id="s3n1" style="left:269px">TikTok</div>
+    <div class="apl" id="s3n2" style="left:445px">Facebook</div>
+    <div class="apl" id="s3n3" style="left:621px">LinkedIn</div>
+    <div class="apl" id="s3n4" style="left:797px">Twitter</div>
+  </div>
+  <div class="in" id="s3sub" style="transform-origin:540px 1500px">
+    <div class="seat"></div>
+    <div class="cutw"><div class="fl">
+      <video id="s3v" class="clip" src="assets/v/cut.webm" muted playsinline data-start="9.7436" data-duration="5.1718" data-media-start="9.7436" data-track-index="3"></video>
+    </div></div>
+  </div>
+</div></div></div>
+
+<!-- S4  one dark glass tile, graphic only: "But throwing, glazing, drying, and packing for every market is a full-time job, and you already have one." -->
+<div id="s4" class="scene" data-layout-allow-overflow data-layout-allow-overlap>
+  <div class="dk"></div><div class="dkred" id="s4red"></div>
+  <div class="in" id="s4x" style="transform-origin:540px 920px"><div class="in" id="s4in" style="transform-origin:540px 920px">
+    <div class="tile" id="s4tile">
+      <div class="redf" id="s4tr"></div>
+      <div class="pip" id="s4p0" style="left:241px"></div><div class="pip" id="s4p1" style="left:281px"></div><div class="pip" id="s4p2" style="left:321px"></div><div class="pip" id="s4p3" style="left:361px"></div>
+      <svg class="dd" id="s4ic" style="left:162px;top:124px" width="300" height="300" viewBox="0 0 300 300">
+        <line id="s4l1" x1="150" y1="58" x2="150" y2="242" stroke="#fff" stroke-width="30" stroke-linecap="round"/>
+        <line id="s4l2" x1="58" y1="150" x2="242" y2="150" stroke="#fff" stroke-width="30" stroke-linecap="round"/>
+      </svg>
+      <div class="in" id="s4capA">
+        <div class="cap2" id="s4ca" style="top:452px"><span class="w">But </span><span class="w">throwing, </span><span class="w">glazing, </span><span class="w">drying,</span></div>
+        <div class="cap2" id="s4cb" style="top:500px"><span class="w">and </span><span class="w">packing </span><span class="w">for </span><span class="w">every </span><span class="w">market</span></div>
+      </div>
+      <div class="cap2" id="s4cc" style="top:452px"><span class="w">is </span><span class="w">a </span><span class="w">full-time </span><span class="w">job,</span></div>
+      <div class="cap2" id="s4cd" style="top:500px"><span class="w">and </span><span class="w">you </span><span class="w">already </span><span class="w">have </span><span class="w">one.</span></div>
+    </div>
+  </div></div>
+</div>
+
+<!-- S5  studio: "Here's the shortcut." then, through a slow push over the clip's own cut, "Before I explain the routine, make sure you save this lesson so you can come back and practise it in your studio later." -->
+<div id="s5" class="scene" data-layout-allow-overflow data-layout-allow-overlap><div class="in" id="s5z"><div class="in" id="s5in" style="transform-origin:50% 50%">
+  <div class="bd"></div>
+  <div class="in" id="s5tx" style="transform-origin:540px 600px">
+    <div class="in" id="s5A">
+      <div class="row lt" id="s5a" style="top:348px;font-size:56px"><span class="w">Here's </span><span class="w">the</span></div>
+      <div class="row hv" id="s5k" style="top:426px;font-size:200px">shortcut</div>
+      <div class="bub" id="s5d2" style="left:262px;top:434px;width:15px;height:15px"></div>
+      <div class="bub" id="s5d1" style="left:234px;top:400px;width:27px;height:27px"></div>
+      <div class="bub big" id="s5bb" style="left:138px;top:284px;width:116px;height:116px"><span class="emo">💡</span></div>
+    </div>
+    <div class="in" id="s5B">
+      <div class="row lt" id="s5c" style="top:330px;font-size:50px"><span class="w">Before </span><span class="w">I </span><span class="w">explain </span><span class="w">the </span><span class="w">routine,</span></div>
+      <div class="row lt" id="s5d" style="top:392px;font-size:50px"><span class="w">make </span><span class="w">sure </span><span class="w">you</span></div>
+      <div class="row hv" id="s5k2" style="top:452px;font-size:190px;left:-60px">save</div>
+      <div class="otile" id="s5sv" style="left:740px;top:472px"><div class="fillo" id="s5svf"></div><svg width="72" height="72" viewBox="0 0 72 72" style="top:39px"><path id="s5bm" d="M17 8 h38 a5 5 0 0 1 5 5 v51 l-24 -17 l-24 17 v-51 a5 5 0 0 1 5 -5 z" fill="rgba(255,255,255,0)" stroke="#fff" stroke-width="5" stroke-linejoin="round"/></svg></div>
+      <div class="row lt" id="s5e" style="top:664px;font-size:46px"><span class="w">this </span><span class="w">lesson </span><span class="w">so </span><span class="w">you </span><span class="w">can </span><span class="w">come </span><span class="w">back</span></div>
+      <div class="row lt" id="s5f" style="top:722px;font-size:46px"><span class="w">and </span><span class="w">practise </span><span class="w">it </span><span class="w">in </span><span class="w">your </span><span class="w">studio </span><span class="w">later.</span></div>
+    </div>
+  </div>
+  <div class="in" id="s5pz" style="transform-origin:497px 940px"><div class="in" id="s5sub" style="transform-origin:540px 1500px">
+    <div class="seat"></div>
+    <div class="cutw"><div class="fl">
+      <video id="s5v" class="clip" src="assets/v/cut.webm" muted playsinline data-start="20.9881" data-duration="6.7734" data-media-start="20.9881" data-track-index="3"></video>
+    </div></div>
+  </div></div>
+</div></div></div>
+
+<!-- S6  dark violet, graphic only: "Once a week, take out your phone, stand it up on a tripod," The phone's screen shows the studio, and the push goes into it -->
+<div id="s6" class="scene" data-layout-allow-overflow data-layout-allow-overlap>
+  <div class="vbg"></div>
+  <div class="in" id="s6z"><div class="in" id="s6in" style="transform-origin:540px 960px">
+    <div class="in" id="s6tx" style="transform-origin:540px 420px">
+      <div class="row lt" id="s6a" style="top:310px;font-size:76px"><span class="w">Once </span><span class="w">a </span><span class="w">week,</span></div>
+      <div class="row lt" id="s6b" style="top:410px;font-size:50px"><span class="w">take </span><span class="w">out </span><span class="w">your </span><span class="w">phone,</span></div>
+      <div class="row lt" id="s6c" style="top:472px;font-size:50px"><span class="w">stand </span><span class="w">it </span><span class="w">up </span><span class="w">on </span><span class="w">a </span><span class="w">tripod,</span></div>
+    </div>
+    <svg class="dd" style="left:0;top:0" width="1080" height="1920" viewBox="0 0 1080 1920" fill="none" stroke="#fff" stroke-linecap="round">
+      <path id="s6l0" d="M540 1352 L 396 1572" pathLength="1" stroke-width="13"/>
+      <path id="s6l2" d="M540 1352 L 684 1572" pathLength="1" stroke-width="13"/>
+      <path id="s6l1" d="M540 1352 L 540 1584" pathLength="1" stroke-width="13"/>
+      <path id="s6m" d="M496 1338 L 584 1338" pathLength="1" stroke-width="26"/>
+    </svg>
+    <div class="ph2" id="s6ph">
+      <div class="scr">
+        <div class="in" id="s6scr"></div>
+        <svg class="dd" id="s6per" style="left:0;top:0" width="292" height="592" viewBox="0 0 292 592"><circle cx="146" cy="262" r="50" fill="rgba(255,255,255,.16)" stroke="#fff" stroke-width="5"/><path d="M40 592 V 470 C 40 380, 252 380, 252 470 V 592" fill="rgba(255,255,255,.16)" stroke="#fff" stroke-width="5" stroke-linejoin="round"/></svg>
+        <div class="rec" id="s6rec" style="left:30px;top:66px"></div>
+      </div>
+      <div class="isl"></div>
+    </div>
+  </div></div>
+</div>
+
+<!-- S7  studio, as seen through that phone: "And record yourself talking about what textures your beginners might like, what materials they like, what mistakes you often see them make at the wheel." -->
+<div id="s7" class="scene" data-layout-allow-overflow data-layout-allow-overlap><div class="in" id="s7x" style="transform-origin:540px 960px"><div class="in" id="s7in" style="transform-origin:50% 50%">
+  <div class="bd"></div>
+  <div class="in" id="s7tx" style="transform-origin:540px 600px">
+    <div class="abs" id="s7rec" style="left:172px;top:336px;width:22px;height:22px"><div class="rec" id="s7reci" style="left:0;top:0"></div></div>
+    <div class="row lt" id="s7a" style="top:320px;font-size:50px;left:16px"><span class="w">And </span><span class="w">record </span><span class="w">yourself </span><span class="w">talking </span><span class="w">about</span></div>
+    <div class="in" id="s7g0">
+      <div class="row lt" id="s7w0" style="top:398px;font-size:54px">what</div>
+      <div class="row hv" id="s7k0" style="top:468px;font-size:168px">textures</div>
+      <div class="row lt" id="s7s0" style="top:650px;font-size:48px"><span class="w">your </span><span class="w">beginners </span><span class="w">might </span><span class="w">like,</span></div>
+    </div>
+    <div class="in" id="s7g1">
+      <div class="row lt" id="s7w1" style="top:398px;font-size:54px">what</div>
+      <div class="row hv" id="s7k1" style="top:468px;font-size:168px">materials</div>
+      <div class="row lt" id="s7s1" style="top:668px;font-size:48px"><span class="w">they </span><span class="w">like,</span></div>
+    </div>
+    <div class="in" id="s7g2">
+      <div class="row lt" id="s7w2" style="top:398px;font-size:54px">what</div>
+      <div class="row hv" id="s7k2" style="top:468px;font-size:168px">mistakes</div>
+      <div class="row lt" id="s7s2" style="top:650px;font-size:48px"><span class="w">you </span><span class="w">often </span><span class="w">see </span><span class="w">them </span><span class="w">make</span></div>
+      <div class="row lt" id="s7t2" style="top:706px;font-size:48px"><span class="w">at </span><span class="w">the </span><span class="w">wheel.</span></div>
+    </div>
+    <div class="pp" id="s7p0" style="left:501px"></div><div class="pp" id="s7p1" style="left:531px"></div><div class="pp" id="s7p2" style="left:561px"></div>
+  </div>
+  <div class="in" id="s7pz" style="transform-origin:497px 940px"><div class="in" id="s7sub" style="transform-origin:540px 1500px">
+    <div class="seat"></div>
+    <div class="cutw"><div class="fl">
+      <video id="s7v" class="clip" src="assets/v/cut.webm" muted playsinline data-start="30.8647" data-duration="9.9766" data-media-start="30.8647" data-track-index="3"></video>
+    </div></div>
+  </div></div>
+</div></div></div>
+
+<!-- S8  one dark glass tile, graphic only: "Answer their questions, show them all the steps. And give honest feedback." Three checks, then the tile warms up -->
+<div id="s8" class="scene" data-layout-allow-overflow data-layout-allow-overlap>
+  <div class="dk"></div><div class="dkor" id="s8bgor"></div>
+  <div class="in" id="s8x" style="transform-origin:540px 920px"><div class="in" id="s8in" style="transform-origin:540px 920px">
+    <div class="tile" id="s8tile">
+      <div class="orf" id="s8or"></div>
+      <div class="chk" style="top:150px"><div class="f" id="s8f0"></div><svg width="40" height="36" viewBox="0 0 40 36"><path id="s8c0" d="M6 19 L16 29 L34 8" pathLength="1" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="ck" id="s8r0" style="top:150px"><span class="w">Answer </span><span class="w">their </span><span class="w">questions,</span></div>
+      <div class="chk" style="top:281px"><div class="f" id="s8f1"></div><svg width="40" height="36" viewBox="0 0 40 36"><path id="s8c1" d="M6 19 L16 29 L34 8" pathLength="1" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="ck" id="s8r1" style="top:281px"><span class="w">show </span><span class="w">them </span><span class="w">all </span><span class="w">the </span><span class="w">steps.</span></div>
+      <div class="chk" style="top:412px"><div class="f" id="s8f2"></div><svg width="40" height="36" viewBox="0 0 40 36"><path id="s8c2" d="M6 19 L16 29 L34 8" pathLength="1" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="ck" id="s8r2" style="top:412px"><span class="w">And </span><span class="w">give </span><span class="w" style="font-weight:700">honest </span><span class="w" style="font-weight:700">feedback.</span></div>
+    </div>
+  </div></div>
+</div>
+
+<!-- S9  studio: "Then once you've done filming, drop the video into Claude," then, through a slow push over the cut, "Add this little pottery editing skill into the chat." A glass chat bar above the head -->
+<div id="s9" class="scene" data-layout-allow-overflow data-layout-allow-overlap><div class="in" id="s9z"><div class="in" id="s9in" style="transform-origin:50% 50%">
+  <div class="bd"></div>
+  <div class="in" id="s9tx" style="transform-origin:540px 600px">
+    <div class="in" id="s9A">
+      <div class="row lt" id="s9a" style="top:318px;font-size:50px"><span class="w">Then </span><span class="w">once </span><span class="w">you've </span><span class="w">done </span><span class="w">filming,</span></div>
+      <div class="row lt" id="s9b" style="top:382px;font-size:50px"><span class="w">drop </span><span class="w">the </span><span class="w">video </span><span class="w">into </span><span class="w">Claude,</span></div>
+    </div>
+    <div class="in" id="s9B">
+      <div class="row lt" id="s9c" style="top:318px;font-size:50px"><span class="w">Add </span><span class="w">this </span><span class="w">little </span><span class="w">pottery</span></div>
+      <div class="row lt" id="s9d" style="top:382px;font-size:50px"><span class="w">editing </span><span class="w" style="font-weight:700">skill </span><span class="w">into </span><span class="w">the </span><span class="w">chat.</span></div>
+    </div>
+    <div class="cbar" id="s9bar">
+      <div class="app" id="s9cl"><img src="assets/logos/claude.svg" alt=""></div>
+      <div class="fchip" id="s9c0" style="left:150px"><span class="ic"><svg width="52" height="52" viewBox="0 0 52 52"><path d="M20 15 L37 26 L20 37 Z" fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg></span>video</div>
+      <div class="fchip" id="s9c1" style="left:366px"><span class="ic"><svg width="52" height="52" viewBox="0 0 52 52"><path d="M26 9 C 27.5 20, 32 24.5, 43 26 C 32 27.5, 27.5 32, 26 43 C 24.5 32, 20 27.5, 9 26 C 20 24.5, 24.5 20, 26 9 Z" fill="#fff"/></svg></span>skill</div>
+      <div class="send" id="s9send"><svg width="84" height="84" viewBox="0 0 84 84"><path d="M42 60 V 26 M28 39 L42 25 L56 39" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    </div>
+  </div>
+  <div class="in" id="s9pz" style="transform-origin:497px 940px"><div class="in" id="s9sub" style="transform-origin:540px 1500px">
+    <div class="seat"></div>
+    <div class="cutw"><div class="fl">
+      <video id="s9v" class="clip" src="assets/v/cut.webm" muted playsinline data-start="45.0455" data-duration="6.7734" data-media-start="45.0455" data-track-index="3"></video>
+    </div></div>
+  </div></div>
+</div></div></div>
+
+<!-- S10  violet world, graphic only: "What comes back can feel like magic." then "Claude will cut a full class lesson for YouTube." -->
+<div id="s10" class="scene" data-layout-allow-overflow data-layout-allow-overlap>
+  <div class="in" id="s10x" style="transform-origin:540px 960px"><div class="in" id="s10g" style="overflow:hidden">
+    <div class="vio"></div>
+    <div class="in" id="s10dr" style="transform-origin:540px 1040px">
+      <div class="in" id="s10rg" style="transform-origin:540px 1040px"><div class="ring v"></div><div class="ring2 v"></div></div>
+      <div class="in" id="s10orbw" style="transform-origin:540px 1040px">
+        <div class="abs" id="s10orb" style="left:280px;top:780px;width:520px;height:520px">
+          <svg width="520" height="520" viewBox="0 0 520 520" style="display:block;overflow:visible">
+            <defs>
+              <radialGradient id="vg" cx="36%" cy="27%" r="80%"><stop offset="0" stop-color="#f3e2ff"/><stop offset=".28" stop-color="#b48cf6"/><stop offset=".66" stop-color="#5a34c4"/><stop offset="1" stop-color="#1d0f55"/></radialGradient>
+              <radialGradient id="vrim" cx="50%" cy="50%" r="50%"><stop offset=".7" stop-color="#0c0530" stop-opacity="0"/><stop offset="1" stop-color="#0c0530" stop-opacity=".6"/></radialGradient>
+            </defs>
+            <ellipse cx="270" cy="500" rx="210" ry="34" fill="#1a0f4a" opacity=".4" style="filter:blur(22px)"/>
+            <circle cx="260" cy="260" r="252" fill="url(#vg)"/>
+            <path id="s10st" d="M260 96 C 270 206, 314 250, 424 260 C 314 270, 270 314, 260 424 C 250 314, 206 270, 96 260 C 206 250, 250 206, 260 96 Z" fill="#fff"/>
+            <path d="M388 112 C 391 140, 402 151, 430 154 C 402 157, 391 168, 388 196 C 385 168, 374 157, 346 154 C 374 151, 385 140, 388 112 Z" fill="#fff" opacity=".9"/>
+            <circle cx="260" cy="260" r="252" fill="url(#vrim)"/>
+            <ellipse cx="176" cy="126" rx="92" ry="52" fill="#fff" opacity=".26" style="filter:blur(22px)"/>
+          </svg>
+        </div>
+        <div class="abs" id="s10wh" style="left:280px;top:780px;width:520px;height:520px;border-radius:50%;background:#ffb37a;opacity:0"></div>
+      </div>
+      <div class="in" id="s10sp"></div>
+      <div class="in" id="s10cw" style="transform-origin:540px 1000px">
+        <div class="vcard" id="s10card">
+          <div class="scr2"><svg class="dd" style="left:268px;top:85px" width="100" height="100" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="rgba(255,255,255,.14)" stroke="#fff" stroke-width="4"/><path d="M40 31 L70 50 L40 69 Z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg></div>
+          <div class="tlb">
+            <div class="seg" id="s10g0" style="left:0;width:150px"></div><div class="seg" id="s10g1" style="left:156px;width:70px"></div><div class="seg" id="s10g2" style="left:232px;width:180px"></div><div class="seg" id="s10g3" style="left:418px;width:60px"></div><div class="seg" id="s10g4" style="left:484px;width:152px"></div>
+            <div class="playh" id="s10ph" style="left:16px"></div>
+          </div>
+        </div>
+        <div class="app" id="s10yt" style="left:790px;top:726px"><img src="assets/logos/youtube.svg" alt=""></div>
+      </div>
+    </div>
+    <div class="in" id="s10tx" style="transform-origin:540px 420px">
+      <div class="in" id="s10A">
+        <div class="row lt" id="s10a" style="top:326px;font-size:50px"><span class="w">What </span><span class="w">comes </span><span class="w">back </span><span class="w">can </span><span class="w">feel </span><span class="w">like</span></div>
+        <div class="row" id="s10mr" style="top:396px"><span class="w ser" id="s10m" style="font-size:190px;line-height:1">magic.</span></div>
+      </div>
+      <div class="in" id="s10B">
+        <div class="row lt" id="s10b" style="top:326px;font-size:50px"><span class="w">Claude </span><span class="w">will </span><span class="w">cut </span><span class="w">a</span></div>
+        <div class="row hv" id="s10k" style="top:396px;font-size:150px"><span class="w">full </span><span class="w">class</span></div>
+        <div class="row lt" id="s10c" style="top:566px;font-size:54px"><span class="w">lesson </span><span class="w">for </span><span class="w">YouTube.</span></div>
+      </div>
+    </div>
+  </div></div>
+</div>
+
+<!-- S11  studio: "It will find and clip shorts for busy feeds like Instagram and TikTok." then, through a slow push over the cut, "It can save the audio for podcasts." -->
+<div id="s11" class="scene" data-layout-allow-overflow data-layout-allow-overlap><div class="in" id="s11z"><div class="in" id="s11in" style="transform-origin:50% 50%">
+  <div class="bd"></div>
+  <div class="in" id="s11tx" style="transform-origin:540px 600px">
+    <div class="in" id="s11A">
+      <div class="row lt" id="s11a" style="top:320px;font-size:50px"><span class="w">It </span><span class="w">will </span><span class="w">find </span><span class="w">and </span><span class="w">clip</span></div>
+      <div class="row hv" id="s11k" style="top:384px;font-size:170px">shorts</div>
+      <div class="row lt" id="s11b" style="top:548px;font-size:44px"><span class="w">for </span><span class="w">busy </span><span class="w">feeds </span><span class="w">like </span><span class="w">Instagram </span><span class="w">and </span><span class="w">TikTok.</span></div>
+      <div class="sclip" id="s11q0" style="left:384px"><i></i><b></b></div><div class="sclip" id="s11q1" style="left:488px"><i></i><b></b></div><div class="sclip" id="s11q2" style="left:592px"><i></i><b></b></div>
+      <div class="app sm" id="s11ig" style="left:196px;top:652px"><img src="assets/logos/instagram.svg" alt=""></div>
+      <div class="app sm dkt" id="s11tt" style="left:754px;top:652px"><img src="assets/logos/tiktok.svg" alt=""></div>
+    </div>
+    <div class="in" id="s11B">
+      <div class="row lt" id="s11c" style="top:330px;font-size:50px"><span class="w">It </span><span class="w">can </span><span class="w">save </span><span class="w">the </span><span class="w">audio </span><span class="w">for</span></div>
+      <div class="row hv" id="s11k2" style="top:396px;font-size:170px">podcasts</div>
+      <div class="in" id="s11bars"></div>
+      <div class="app sm" id="s11ap" style="left:160px;top:628px"><img src="assets/logos/applepodcasts.svg" alt=""></div>
+      <div class="app sm" id="s11sp" style="left:790px;top:628px"><img src="assets/logos/spotify.svg" alt=""></div>
+    </div>
+  </div>
+  <div class="in" id="s11pz" style="transform-origin:497px 940px"><div class="in" id="s11sub" style="transform-origin:540px 1500px">
+    <div class="seat"></div>
+    <div class="cutw"><div class="fl">
+      <video id="s11v" class="clip" src="assets/v/cut.webm" muted playsinline data-start="56.6905" data-duration="7.2739" data-media-start="56.6905" data-track-index="3"></video>
+    </div></div>
+  </div></div>
+</div></div></div>
+
+<!-- S12  orange world, graphic only: "Take the glazes that you mixed and the patterns that you carved and turn them into carousel posts for Instagram and Facebook, LinkedIn and Twitter posts on X." -->
+<div id="s12" class="scene" data-layout-allow-overflow data-layout-allow-overlap>
+  <div class="in" id="s12x" style="transform-origin:540px 960px"><div class="in" id="s12g" style="overflow:hidden">
+    <div class="obg"></div>
+    <div class="in" id="s12dr" style="transform-origin:540px 900px">
+      <div class="in" id="s12row"></div>
+      <div class="abs dots" id="s12dots" style="left:477px;top:1128px;width:126px;height:14px"><span style="left:0"></span><span style="left:28px"></span><span style="left:56px"></span><span style="left:84px"></span><span style="left:112px"></span><b id="s12dot"></b></div>
+      <div class="app" id="s12t0" style="left:160px;top:1196px"><img src="assets/logos/instagram.svg" alt=""></div>
+      <div class="app" id="s12t1" style="left:350px;top:1196px"><img src="assets/logos/facebook.svg" alt=""></div>
+      <div class="app" id="s12t2" style="left:540px;top:1196px"><img src="assets/logos/linkedin.svg" alt=""></div>
+      <div class="app dkt" id="s12t3" style="left:730px;top:1196px"><img src="assets/logos/x.svg" alt=""></div>
+      <div class="apl" id="s12n0" style="left:140px;top:1362px">Instagram</div>
+      <div class="apl" id="s12n1" style="left:330px;top:1362px">Facebook</div>
+      <div class="apl" id="s12n2" style="left:520px;top:1362px">LinkedIn</div>
+      <div class="apl" id="s12n3" style="left:710px;top:1362px">Twitter</div>
+      <div class="apl" id="s12n4" style="left:710px;top:1362px">X</div>
+    </div>
+    <div class="in" id="s12tx" style="transform-origin:540px 420px">
+      <div class="row lt" id="s12a" style="top:304px;font-size:46px"><span class="w">Take </span><span class="w">the </span><span class="w">glazes </span><span class="w">that </span><span class="w">you </span><span class="w">mixed</span></div>
+      <div class="row lt" id="s12b" style="top:360px;font-size:46px"><span class="w">and </span><span class="w">the </span><span class="w">patterns </span><span class="w">that </span><span class="w">you </span><span class="w">carved</span></div>
+      <div class="row lt" id="s12c" style="top:416px;font-size:46px"><span class="w">and </span><span class="w">turn </span><span class="w">them </span><span class="w">into</span></div>
+      <div class="row hv" id="s12k" style="top:476px;font-size:112px"><span class="w">carousel </span><span class="w">posts</span></div>
+    </div>
+  </div></div>
+</div>
+
+<!-- S13  studio: "Make sure you follow me for more tips and tricks on how to run a kiln in your studio." -->
+<div id="s13" class="scene" data-layout-allow-overflow data-layout-allow-overlap><div class="in" id="s13in" style="transform-origin:50% 50%">
+  <div class="bd"></div>
+  <div class="in" id="s13tx" style="transform-origin:540px 600px">
+    <div class="row lt" id="s13a" style="top:326px;font-size:54px"><span class="w">Make </span><span class="w">sure </span><span class="w">you</span></div>
+    <div class="row hv" id="s13k" style="top:392px;font-size:150px"><span class="w">follow </span><span class="w">me</span></div>
+    <div class="row lt" id="s13b" style="top:560px;font-size:46px"><span class="w">for </span><span class="w">more </span><span class="w">tips </span><span class="w">and </span><span class="w">tricks</span></div>
+    <div class="row lt" id="s13c" style="top:616px;font-size:46px"><span class="w">on </span><span class="w">how </span><span class="w">to </span><span class="w">run </span><span class="w">a </span><span class="w">kiln </span><span class="w">in </span><span class="w">your </span><span class="w">studio.</span></div>
+    <div class="fpill" id="s13pill"><div class="wf" id="s13wf"></div><div class="t" id="s13t1">Follow</div><div class="t t2" id="s13t2">Following</div></div>
+  </div>
+  <div class="in" id="s13pz" style="transform-origin:497px 940px"><div class="in" id="s13sub" style="transform-origin:540px 1500px">
+    <div class="seat"></div>
+    <div class="cutw"><div class="fl">
+      <video id="s13v" class="clip" src="assets/v/cut.webm" muted playsinline data-start="72.9067" data-duration="4.8690" data-media-start="72.9067" data-track-index="3"></video>
+    </div></div>
+  </div></div>
+</div></div>
+
+<!-- ============ film burns (light leaks over four of the changes), then sound ============ -->
+<div class="burn" id="b1"><video id="b1v" class="clip" src="assets/burns/burn-20.mp4" muted playsinline data-start="9.7102" data-duration="0.4338" data-media-start="0.0000" data-track-index="10"></video></div>
+<div class="burn" id="b2"><video id="b2v" class="clip" src="assets/burns/burn-02.mp4" muted playsinline data-start="20.9214" data-duration="0.4338" data-media-start="0.0000" data-track-index="11"></video></div>
+<div class="burn" id="b3"><video id="b3v" class="clip" src="assets/burns/burn-33.mp4" muted playsinline data-start="44.9120" data-duration="0.5672" data-media-start="0.0000" data-track-index="12"></video></div>
+<div class="burn" id="b4"><video id="b4v" class="clip" src="assets/burns/burn-40.mp4" muted playsinline data-start="72.9067" data-duration="0.6006" data-media-start="0.0000" data-track-index="13"></video></div>
+<audio id="vo" class="clip" src="assets/audio/voice.wav" data-start="0" data-duration="77.75" data-track-index="20" data-volume="1"></audio>
+<audio id="mu" class="clip" src="assets/audio/music.wav" data-start="0" data-duration="77.77" data-track-index="21" data-volume="0.095"></audio>
+<audio id="fx00" class="clip" src="assets/audio/whoosh_soft.wav" data-start="0.000" data-duration="0.90" data-track-index="22" data-volume="0.22"></audio>
+<audio id="fx01" class="clip" src="assets/audio/pop1.wav" data-start="2.740" data-duration="0.26" data-track-index="22" data-volume="0.36"></audio>
+<audio id="fx02" class="clip" src="assets/audio/swish1.wav" data-start="4.121" data-duration="0.67" data-track-index="22" data-volume="0.24"></audio>
+<audio id="fx03" class="clip" src="assets/audio/whoosh1.wav" data-start="4.993" data-duration="0.90" data-track-index="22" data-volume="0.32"></audio>
+<audio id="fx04" class="clip" src="assets/audio/ding2.wav" data-start="5.373" data-duration="1.20" data-track-index="23" data-volume="0.18"></audio>
+<audio id="fx05" class="clip" src="assets/audio/pop2.wav" data-start="6.210" data-duration="0.19" data-track-index="22" data-volume="0.34"></audio>
+<audio id="fx06" class="clip" src="assets/audio/pop1.wav" data-start="6.450" data-duration="0.26" data-track-index="22" data-volume="0.30"></audio>
+<audio id="fx07" class="clip" src="assets/audio/tick1.wav" data-start="6.950" data-duration="0.17" data-track-index="22" data-volume="0.28"></audio>
+<audio id="fx08" class="clip" src="assets/audio/swish2.wav" data-start="8.580" data-duration="0.19" data-track-index="22" data-volume="0.22"></audio>
+<audio id="fx09" class="clip" src="assets/audio/pop2.wav" data-start="8.810" data-duration="0.19" data-track-index="22" data-volume="0.32"></audio>
+<audio id="fx10" class="clip" src="assets/audio/whoosh_soft.wav" data-start="9.364" data-duration="0.90" data-track-index="22" data-volume="0.30"></audio>
+<audio id="fx11" class="clip" src="assets/audio/tick1.wav" data-start="11.600" data-duration="0.17" data-track-index="22" data-volume="0.38"></audio>
+<audio id="fx12" class="clip" src="assets/audio/tick2.wav" data-start="12.320" data-duration="0.19" data-track-index="22" data-volume="0.38"></audio>
+<audio id="fx13" class="clip" src="assets/audio/tick1.wav" data-start="12.980" data-duration="0.17" data-track-index="22" data-volume="0.38"></audio>
+<audio id="fx14" class="clip" src="assets/audio/tick2.wav" data-start="13.550" data-duration="0.19" data-track-index="22" data-volume="0.38"></audio>
+<audio id="fx15" class="clip" src="assets/audio/tick1.wav" data-start="14.210" data-duration="0.17" data-track-index="22" data-volume="0.38"></audio>
+<audio id="fx16" class="clip" src="assets/audio/whoosh1.wav" data-start="14.268" data-duration="0.90" data-track-index="23" data-volume="0.32"></audio>
+<audio id="fx17" class="clip" src="assets/audio/tick2.wav" data-start="14.890" data-duration="0.19" data-track-index="22" data-volume="0.34"></audio>
+<audio id="fx18" class="clip" src="assets/audio/tick1.wav" data-start="15.490" data-duration="0.17" data-track-index="22" data-volume="0.34"></audio>
+<audio id="fx19" class="clip" src="assets/audio/tick2.wav" data-start="16.090" data-duration="0.19" data-track-index="22" data-volume="0.34"></audio>
+<audio id="fx20" class="clip" src="assets/audio/tick1.wav" data-start="16.810" data-duration="0.17" data-track-index="22" data-volume="0.34"></audio>
+<audio id="fx21" class="clip" src="assets/audio/swish2.wav" data-start="18.850" data-duration="0.19" data-track-index="22" data-volume="0.28"></audio>
+<audio id="fx22" class="clip" src="assets/audio/pop2.wav" data-start="18.930" data-duration="0.19" data-track-index="23" data-volume="0.36"></audio>
+<audio id="fx23" class="clip" src="assets/audio/whoosh_soft.wav" data-start="20.608" data-duration="0.90" data-track-index="22" data-volume="0.30"></audio>
+<audio id="fx24" class="clip" src="assets/audio/pop1.wav" data-start="21.470" data-duration="0.26" data-track-index="23" data-volume="0.40"></audio>
+<audio id="fx25" class="clip" src="assets/audio/ding2.wav" data-start="21.700" data-duration="1.20" data-track-index="22" data-volume="0.18"></audio>
+<audio id="fx26" class="clip" src="assets/audio/tick1.wav" data-start="23.560" data-duration="0.17" data-track-index="22" data-volume="0.30"></audio>
+<audio id="fx27" class="clip" src="assets/audio/pop2.wav" data-start="24.040" data-duration="0.19" data-track-index="22" data-volume="0.38"></audio>
+<audio id="fx28" class="clip" src="assets/audio/whoosh1.wav" data-start="27.115" data-duration="0.90" data-track-index="22" data-volume="0.32"></audio>
+<audio id="fx29" class="clip" src="assets/audio/swish2.wav" data-start="28.370" data-duration="0.19" data-track-index="22" data-volume="0.22"></audio>
+<audio id="fx30" class="clip" src="assets/audio/tick1.wav" data-start="28.950" data-duration="0.17" data-track-index="22" data-volume="0.30"></audio>
+<audio id="fx31" class="clip" src="assets/audio/tick2.wav" data-start="29.600" data-duration="0.19" data-track-index="22" data-volume="0.26"></audio>
+<audio id="fx32" class="clip" src="assets/audio/tick1.wav" data-start="30.180" data-duration="0.17" data-track-index="22" data-volume="0.32"></audio>
+<audio id="fx33" class="clip" src="assets/audio/whoosh_soft.wav" data-start="30.485" data-duration="0.90" data-track-index="22" data-volume="0.30"></audio>
+<audio id="fx34" class="clip" src="assets/audio/tick2.wav" data-start="31.100" data-duration="0.19" data-track-index="23" data-volume="0.30"></audio>
+<audio id="fx35" class="clip" src="assets/audio/pop1.wav" data-start="33.300" data-duration="0.26" data-track-index="22" data-volume="0.38"></audio>
+<audio id="fx36" class="clip" src="assets/audio/pop2.wav" data-start="35.510" data-duration="0.19" data-track-index="22" data-volume="0.38"></audio>
+<audio id="fx37" class="clip" src="assets/audio/pop1.wav" data-start="37.140" data-duration="0.26" data-track-index="22" data-volume="0.38"></audio>
+<audio id="fx38" class="clip" src="assets/audio/whoosh_soft.wav" data-start="40.194" data-duration="0.90" data-track-index="22" data-volume="0.26"></audio>
+<audio id="fx39" class="clip" src="assets/audio/tick1.wav" data-start="41.230" data-duration="0.17" data-track-index="22" data-volume="0.34"></audio>
+<audio id="fx40" class="clip" src="assets/audio/tick2.wav" data-start="42.730" data-duration="0.19" data-track-index="22" data-volume="0.34"></audio>
+<audio id="fx41" class="clip" src="assets/audio/ding2.wav" data-start="44.420" data-duration="1.20" data-track-index="22" data-volume="0.20"></audio>
+<audio id="fx42" class="clip" src="assets/audio/whoosh_soft.wav" data-start="44.666" data-duration="0.90" data-track-index="23" data-volume="0.30"></audio>
+<audio id="fx43" class="clip" src="assets/audio/pop2.wav" data-start="47.110" data-duration="0.19" data-track-index="22" data-volume="0.36"></audio>
+<audio id="fx44" class="clip" src="assets/audio/tick1.wav" data-start="47.590" data-duration="0.17" data-track-index="22" data-volume="0.34"></audio>
+<audio id="fx45" class="clip" src="assets/audio/pop2.wav" data-start="49.930" data-duration="0.19" data-track-index="22" data-volume="0.36"></audio>
+<audio id="fx46" class="clip" src="assets/audio/tick2.wav" data-start="50.890" data-duration="0.19" data-track-index="22" data-volume="0.34"></audio>
+<audio id="fx47" class="clip" src="assets/audio/whoosh1.wav" data-start="51.172" data-duration="0.90" data-track-index="22" data-volume="0.32"></audio>
+<audio id="fx48" class="clip" src="assets/audio/ding2.wav" data-start="52.990" data-duration="1.20" data-track-index="22" data-volume="0.22"></audio>
+<audio id="fx49" class="clip" src="assets/audio/swish2.wav" data-start="53.800" data-duration="0.19" data-track-index="23" data-volume="0.22"></audio>
+<audio id="fx50" class="clip" src="assets/audio/tick2.wav" data-start="54.430" data-duration="0.19" data-track-index="22" data-volume="0.32"></audio>
+<audio id="fx51" class="clip" src="assets/audio/swish2.wav" data-start="54.640" data-duration="0.19" data-track-index="22" data-volume="0.24"></audio>
+<audio id="fx52" class="clip" src="assets/audio/pop1.wav" data-start="54.910" data-duration="0.26" data-track-index="22" data-volume="0.34"></audio>
+<audio id="fx53" class="clip" src="assets/audio/tick1.wav" data-start="55.810" data-duration="0.17" data-track-index="22" data-volume="0.34"></audio>
+<audio id="fx54" class="clip" src="assets/audio/whoosh_soft.wav" data-start="56.310" data-duration="0.90" data-track-index="22" data-volume="0.30"></audio>
+<audio id="fx55" class="clip" src="assets/audio/tick1.wav" data-start="57.770" data-duration="0.17" data-track-index="22" data-volume="0.30"></audio>
+<audio id="fx56" class="clip" src="assets/audio/tick2.wav" data-start="57.890" data-duration="0.19" data-track-index="23" data-volume="0.30"></audio>
+<audio id="fx57" class="clip" src="assets/audio/tick1.wav" data-start="58.010" data-duration="0.17" data-track-index="22" data-volume="0.30"></audio>
+<audio id="fx58" class="clip" src="assets/audio/pop1.wav" data-start="58.250" data-duration="0.26" data-track-index="22" data-volume="0.38"></audio>
+<audio id="fx59" class="clip" src="assets/audio/tick2.wav" data-start="59.930" data-duration="0.19" data-track-index="22" data-volume="0.34"></audio>
+<audio id="fx60" class="clip" src="assets/audio/tick1.wav" data-start="60.590" data-duration="0.17" data-track-index="22" data-volume="0.34"></audio>
+<audio id="fx61" class="clip" src="assets/audio/pop1.wav" data-start="62.710" data-duration="0.26" data-track-index="22" data-volume="0.38"></audio>
+<audio id="fx62" class="clip" src="assets/audio/tick2.wav" data-start="62.860" data-duration="0.19" data-track-index="23" data-volume="0.26"></audio>
+<audio id="fx63" class="clip" src="assets/audio/whoosh1.wav" data-start="63.317" data-duration="0.90" data-track-index="22" data-volume="0.32"></audio>
+<audio id="fx64" class="clip" src="assets/audio/tick1.wav" data-start="64.180" data-duration="0.17" data-track-index="23" data-volume="0.28"></audio>
+<audio id="fx65" class="clip" src="assets/audio/tick2.wav" data-start="64.660" data-duration="0.19" data-track-index="22" data-volume="0.28"></audio>
+<audio id="fx66" class="clip" src="assets/audio/tick1.wav" data-start="65.260" data-duration="0.17" data-track-index="22" data-volume="0.28"></audio>
+<audio id="fx67" class="clip" src="assets/audio/tick2.wav" data-start="65.920" data-duration="0.19" data-track-index="22" data-volume="0.28"></audio>
+<audio id="fx68" class="clip" src="assets/audio/swish1.wav" data-start="66.500" data-duration="0.67" data-track-index="22" data-volume="0.24"></audio>
+<audio id="fx69" class="clip" src="assets/audio/pop2.wav" data-start="67.180" data-duration="0.19" data-track-index="23" data-volume="0.36"></audio>
+<audio id="fx70" class="clip" src="assets/audio/swish2.wav" data-start="68.140" data-duration="0.19" data-track-index="22" data-volume="0.18"></audio>
+<audio id="fx71" class="clip" src="assets/audio/tick1.wav" data-start="68.680" data-duration="0.17" data-track-index="22" data-volume="0.34"></audio>
+<audio id="fx72" class="clip" src="assets/audio/swish2.wav" data-start="69.200" data-duration="0.19" data-track-index="22" data-volume="0.18"></audio>
+<audio id="fx73" class="clip" src="assets/audio/tick2.wav" data-start="69.300" data-duration="0.19" data-track-index="23" data-volume="0.34"></audio>
+<audio id="fx74" class="clip" src="assets/audio/swish2.wav" data-start="70.070" data-duration="0.19" data-track-index="22" data-volume="0.18"></audio>
+<audio id="fx75" class="clip" src="assets/audio/tick1.wav" data-start="70.170" data-duration="0.17" data-track-index="23" data-volume="0.34"></audio>
+<audio id="fx76" class="clip" src="assets/audio/swish2.wav" data-start="70.920" data-duration="0.19" data-track-index="22" data-volume="0.18"></audio>
+<audio id="fx77" class="clip" src="assets/audio/tick2.wav" data-start="71.020" data-duration="0.19" data-track-index="23" data-volume="0.34"></audio>
+<audio id="fx78" class="clip" src="assets/audio/whoosh_soft.wav" data-start="72.527" data-duration="0.90" data-track-index="22" data-volume="0.30"></audio>
+<audio id="fx79" class="clip" src="assets/audio/pop1.wav" data-start="73.450" data-duration="0.26" data-track-index="22" data-volume="0.40"></audio>
+<audio id="fx80" class="clip" src="assets/audio/tick1.wav" data-start="73.780" data-duration="0.17" data-track-index="22" data-volume="0.28"></audio>
+<audio id="fx81" class="clip" src="assets/audio/tick2.wav" data-start="76.970" data-duration="0.19" data-track-index="22" data-volume="0.34"></audio>
+</div>
+
+<script>
+(function () {
+  const END = 77.7777;
+/* ===== glass-ui-graphics kit (engine/kit.js) ===== */
+  const tl = gsap.timeline({ paused: true });
+  const FR = 1001 / 30000, $ = (s) => document.querySelector(s), $$ = (s) => Array.from(document.querySelectorAll(s));
+  const F = (n) => n * FR + 0.0005;                    // a time that sits on a frame edge: every scene change uses F(frame)
+
+  // ---------- everything is a pure function of timeline time (the renderer only seeks) ----------
+  function drive(t, d, fn, ease) { const o = { _p: 0 }; Object.defineProperty(o, "p", { get() { return this._p; }, set(v) { this._p = v; fn(v); } }); fn(0); tl.fromTo(o, { p: 0 }, { p: 1, duration: d, ease: ease || "none" }, t); }
+  function rng(seed) { let a = seed >>> 0; return () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let x = Math.imul(a ^ (a >>> 15), 1 | a); x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x; return ((x ^ (x >>> 14)) >>> 0) / 4294967296; }; }
+  function win(i, a, b) { if (a > 0) tl.set("#s" + i, { visibility: "visible" }, a); if (b != null) tl.set("#s" + i, { visibility: "hidden" }, b); }
+
+  // ---------- words ----------
+  // the look's word move: each word comes out of a soft blur in 5 frames, on the frame it is spoken
+  function wd(el, t, o) { o = o || {}; tl.fromTo(el, { opacity: 0, y: o.y == null ? 7 : o.y, filter: "blur(" + (o.b || 12) + "px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: o.d || 0.17, ease: "power2.out" }, t); }
+  function wds(sel, times, o) { $$(sel + " .w").forEach((el, i) => { if (times[i] != null) wd(el, times[i], o); }); }
+  // the heavy word: dim and very soft, it takes about 12 frames to sharpen
+  function big(el, t, o) { o = o || {}; tl.fromTo(el, { opacity: 0, scale: 0.95, filter: "blur(" + (o.b || 34) + "px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: o.d || 0.4, ease: "power2.out" }, t); }
+  // the one serif word: lands brighter and a little larger than it rests
+  function serif(el, t) { tl.fromTo(el, { opacity: 0, scale: 1.25, filter: "blur(14px) brightness(2)" }, { opacity: 1, scale: 1, filter: "blur(0px) brightness(1)", duration: 0.32, ease: "power2.out" }, t); }
+
+  // ---------- small parts ----------
+  function draw(sel, t, d) { gsap.set(sel, { opacity: 0 }); tl.set(sel, { opacity: 1 }, t); tl.fromTo(sel, { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: d, ease: "power2.inOut" }, t); }
+  function pop(sel, t, d) { tl.fromTo(sel, { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1, duration: d || 0.3, ease: "back.out(1.35)" }, t); }
+  // thought bubble: small dot, bigger dot, then the disc, 2 frames apart; t is when the first dot pops
+  function bubble(d2, d1, bb, t) { pop(d2, t, 0.16); pop(d1, t + 0.05, 0.18); pop(bb, t + 0.10, 0.24); }
+  // every scene drifts: a slow linear scale so no frame is still (use different amounts on text and on the speaker for depth)
+  function drift(sel, a, b, s0, s1) { tl.fromTo(sel, { scale: s0 }, { scale: s1, duration: b - a, ease: "none" }, a); }
+  // a white stroke that lets go at t0 and runs the path with a bright head and a stretching tail, arriving at t1
+  function comet(sel, t0, t1, o) { o = o || {}; const el = $(sel), L = el.getTotalLength(), D0 = o.len || 88, lead = o.lead || 108, w0 = o.w || 40;
+    drive(t0, t1 - t0, (p) => { const e = Math.pow(p, 2.3), head = lead + (L - lead) * e, D = D0 + 240 * Math.sin(Math.PI * Math.min(1, e * 1.05)) * (0.35 + 0.65 * p);
+      el.style.opacity = p > 0 ? 1 : 0; el.style.strokeWidth = (w0 - 10 * p).toFixed(1);
+      el.style.strokeDasharray = D.toFixed(1) + " " + (L * 3).toFixed(1); el.style.strokeDashoffset = (-(head - D)).toFixed(1); }); }
+  // a few lime pixel blocks that fade up and away beside a word (host = an empty .in div, R = rng(seed))
+  let _bk = 0;
+  function blocks(host, x, y, t, n, R) { const g = 44, used = {}; let cx = 0, cy = 0;
+    for (let i = 0; i < n; i++) { const el = document.createElement("div"); el.className = "blk"; el.id = "kb" + (_bk++); el.style.left = (x + cx * g) + "px"; el.style.top = (y + cy * g) + "px"; $(host).appendChild(el);
+      const on = t + Math.floor(R() * 3) * FR, life = (3 + Math.floor(R() * 4)) * FR, a = [1, 0.75, 0.45][Math.floor(R() * 3)];
+      tl.to(el, { opacity: a, duration: 3 * FR, ease: "sine.out" }, on); tl.to(el, { opacity: 0, duration: 6 * FR, ease: "sine.inOut" }, on + life + 2 * FR);
+      used[cx + "," + cy] = 1; for (let k = 0; k < 8; k++) { const d = [[1, 0], [0, 1], [-1, 0], [0, -1]][Math.floor(R() * 4)]; if (!used[(cx + d[0]) + "," + (cy + d[1])]) { cx += d[0]; cy += d[1]; break; } } } }
+  // glass cards fly out of one point to their places, big ones first: list = [[cx, cy, scale, time], ...], html(i) = the card's inside
+  let _cd = 0;
+  function cards(host, O, list, html) { list.forEach((c, i) => { const el = document.createElement("div"); el.className = "lcard"; el.id = "kc" + (_cd++); el.style.left = (c[0] - 130) + "px"; el.style.top = (c[1] - 75) + "px"; el.innerHTML = html(i); $(host).appendChild(el);
+    tl.fromTo(el, { opacity: 0, x: (O.x - c[0]) * 0.85, y: (O.y - c[1]) * 0.85, scale: c[2] * 0.22, filter: "blur(9px)" }, { opacity: 1, x: 0, y: 0, scale: c[2], filter: "blur(0px)", duration: 0.5, ease: "power3.out" }, c[3]); }); }
+  // sparks around a point for the first frames of a scene
+  function sparks(host, O, t, n, R) { for (let i = 0; i < n; i++) { const a = R() * 6.283, r = 60 + R() * 240, s = 4 + R() * 7, el = document.createElement("div"); el.className = "spk";
+    el.style.cssText = "left:" + (O.x + r * Math.cos(a) - s / 2).toFixed(0) + "px;top:" + (O.y + r * Math.sin(a) * 0.95 - s / 2).toFixed(0) + "px;width:" + s.toFixed(1) + "px;height:" + s.toFixed(1) + "px"; $(host).appendChild(el);
+    const t1 = t + Math.floor(R() * 5) * FR; tl.set(el, { opacity: 0.5 + R() * 0.5 }, t1); tl.to(el, { opacity: 0, scale: 0.3, duration: (3 + Math.floor(R() * 5)) * FR, ease: "power1.in" }, t1 + FR); } }
+
+  // ---------- scene changes: no cuts at all ----------
+  // The old scene keeps pushing in and going soft for OUT seconds, the new one dissolves in over it for XD (8 frames)
+  // while the old one is still moving, then the new one settles out of blur. Both sides always move the same way.
+  const XD = 8 * FR, OUT = 0.42;
+  function openIn(sel, d) { tl.fromTo(sel, { scale: 1.42, filter: "blur(30px)" }, { scale: 1, filter: "blur(0px)", duration: d || 0.75, ease: "power3.out" }, 0); }
+  function xfade(n, t) { tl.fromTo("#s" + n, { opacity: 0 }, { opacity: 1, duration: XD, ease: "sine.inOut" }, t); }
+  function sOut(sel, t) { tl.fromTo(sel, { filter: "blur(0px)", scale: 1 }, { filter: "blur(30px)", scale: 1.16, duration: OUT + XD, ease: "power2.in", immediateRender: false }, t - OUT); }
+  function sIn(sel, t) { tl.fromTo(sel, { filter: "blur(30px)" }, { filter: "blur(0px)", duration: 0.85, ease: "power2.out" }, t); }
+  // object match: push into one small thing (from = its centre) so it travels to where the next scene's object sits (to)
+  function pushInto(sel, t, from, to, o) { o = o || {}; const d = o.out == null ? OUT : o.out; gsap.set(sel, { transformOrigin: from[0] + "px " + from[1] + "px" });
+    tl.fromTo(sel, { scale: 1, x: 0, y: 0, filter: "blur(0px)" }, { scale: o.scale || 3, x: to[0] - from[0], y: to[1] - from[1], filter: "blur(" + (o.blur || 28) + "px)", duration: d + XD, ease: "power2.in", immediateRender: false }, t - d); }
+  // ...and the next scene's object grows out of blur to meet it
+  function meet(sel, t, o) { o = o || {}; tl.fromTo(sel, { scale: o.from || 0.62, filter: "blur(24px)" }, { scale: 1, filter: "blur(0px)", duration: o.d || 0.9, ease: "power3.out" }, t); }
+  function tail(id, a, b) { tl.to(id, { opacity: 0, duration: b - a, ease: "none" }, a); }   // the burn's red wash fades instead of dropping off
+
+  /* ===== the film: scene times, scene changes, then each scene ===== */
+  // The clip's own jump cuts sit at frames 161, 292, 439, 629, 663, 824, 925, 1216, 1306, 1350, 1448, 1545, 1615, 1699, 1840, 1909 and 2185.
+  // Twelve of them are the scene changes. Two fall inside graphic-only scenes (1306, 1615) and cannot be seen.
+  // Three fall inside studio scenes (663, 1448, 1840): each sits in the middle of a slow push on the speaker.
+  const C1 = F(161), C2 = F(292), C3 = F(439), C4 = F(629), C5 = F(824), C6 = F(925), C7 = F(1216), C8 = F(1350), C9 = F(1545), C10 = F(1699), C11 = F(1909), C12 = F(2185);
+  const P5 = F(663), P9 = F(1448), P11 = F(1840);
+  const CS = [0, C1, C2, C3, C4, C5, C6, C7, C8, C9, C10, C11, C12];
+  for (let n = 1; n <= 13; n++) win(n, CS[n - 1], n < 13 ? CS[n] + XD : null);
+  for (let n = 2; n <= 13; n++) xfade(n, CS[n - 1]);
+  tail("#b1", 10.0105, 10.1440);
+  tail("#b2", 21.1883, 21.3552);
+  tail("#b3", 45.2457, 45.4793);
+  tail("#b4", 73.0735, 73.5073);
+  // a cut inside a studio scene: half a second of push on the speaker with the cut in the middle of it
+  function punch(sel, t, a, b) { tl.fromTo(sel, { scale: a }, { scale: b, duration: 16 * FR, ease: "power2.inOut", immediateRender: false }, t - 8 * FR); }
+  // words that make way for the next ones
+  function gone(sel, t, d) { tl.to(sel, { opacity: 0, filter: "blur(10px)", duration: d || 0.16, ease: "power1.in" }, t); }
+
+  // S1  hook: pull back out of blur, the sentence lands on the phone, the island lets go as a comet, push into the toggle's knob
+  openIn("#s1in");
+  drift("#s1ph", 0, C1 + XD, 1.0, 1.045); drift("#s1orn", 0, C1 + XD, 0.985, 1.08); drift("#s1sub", 0, C1 + XD, 1.0, 1.03);
+  gsap.set("#s1tile", { rotation: -14 });
+  tl.fromTo("#s1tile", { rotation: -24, y: 30 }, { rotation: -14, y: 0, duration: 0.5, ease: "power3.out" }, 0);
+  tl.fromTo("#s1btn", { x: -60 }, { x: 0, duration: 0.5, ease: "power3.out" }, 0);
+  draw("#s1sq", 0.03, 0.34);
+  wds("#s1a", [0.04, 0.46, 0.70, 0.88], { b: 14 });
+  wds("#s1a2", [1.12, 1.54, 1.72, 1.90, 2.20, 2.56]);
+  big("#s1k", 2.74, { d: 0.34, b: 30 });
+  wds("#s1b", [3.65, 3.80, 3.98]);
+  wds("#s1b2", [4.48, 4.86, 4.98]);
+  tl.set("#s1isl", { opacity: 0 }, F(128)); comet("#s1cm", F(128), C1);
+  pushInto("#s1z", C1, [282, 762], [540, 1040], { scale: 4.4 });      // the white knob travels to where the orb sits
+
+  // S2  green world: the knob has become the orb; lesson cards fly out on "a season's worth of lessons", the hand sweeps one hour
+  (function () {
+    const O = { x: 540, y: 1040 }, R = rng(23);
+    let tk = ""; for (let i = 0; i < 12; i++) { const a = (i * 30 - 90) * Math.PI / 180, r0 = i % 3 === 0 ? 196 : 208, r1 = 226; tk += '<line x1="' + (260 + r0 * Math.cos(a)).toFixed(1) + '" y1="' + (260 + r0 * Math.sin(a)).toFixed(1) + '" x2="' + (260 + r1 * Math.cos(a)).toFixed(1) + '" y2="' + (260 + r1 * Math.sin(a)).toFixed(1) + '" stroke="#fff" stroke-opacity="' + (i % 3 === 0 ? 0.95 : 0.6) + '" stroke-width="' + (i % 3 === 0 ? 8 : 5) + '" stroke-linecap="round"/>'; }
+    $("#s2tk").innerHTML = tk;
+    tl.fromTo("#s2wh", { opacity: 1, scale: 0.9 }, { opacity: 0, scale: 1, duration: 0.8, ease: "power2.out" }, C1);
+    tl.fromTo("#s2rg", { scale: 0.7, opacity: 0.2, filter: "blur(10px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.95, ease: "power3.out" }, C1);
+    tl.fromTo("#s2orb", { scale: 0.88, filter: "blur(16px) brightness(1.5)" }, { scale: 1, filter: "blur(0px) brightness(1)", duration: 0.85, ease: "power3.out" }, C1);
+    sparks("#s2sp", O, C1, 44, R);
+    drift("#s2dr", C1, C2 + XD, 0.975, 1.02);
+    tl.fromTo("#s2tx", { y: -34 }, { y: 0, duration: 2.6, ease: "power2.out" }, C1);
+    wds("#s2c", [5.45, 5.73, 5.85, 5.97, 6.09], { b: 9 });
+    blocks("#s2bk", 212, 250, 5.41, 4, R); blocks("#s2bk", 790, 236, 5.93, 4, R);
+    wds("#s2a", [6.21, 6.51, 6.63, 6.81]);
+    blocks("#s2bk", 110, 300, 6.17, 5, R); blocks("#s2bk", 890, 290, 6.77, 4, R);
+    wds("#s2d", [7.11, 7.35, 7.53, 8.22, 8.39], { b: 9 });
+    blocks("#s2bk", 160, 440, 7.07, 3, R); blocks("#s2bk", 850, 400, 7.49, 5, R);
+    wds("#s2b", [8.63, null, 9.05, 9.29]);
+    serif($$("#s2b .w")[1], 8.81);
+    blocks("#s2bk", 150, 530, 8.59, 4, R); blocks("#s2bk", 846, 524, 9.25, 4, R);
+    // lesson cards out of the orb on "a season's worth of lessons"
+    const CH = ["#f6a58a", "#f3e47c", "#d9f28c"];
+    cards("#s2cards", O, [[250, 812, 1, 6.21], [836, 866, 1, 6.33], [222, 1062, 0.94, 6.45], [826, 1196, 1, 6.57], [330, 1318, 0.98, 6.69],
+      [650, 1408, 0.62, 6.77], [880, 1400, 0.56, 6.83], [156, 690, 0.56, 6.89], [932, 700, 0.6, 6.95], [470, 1500, 0.56, 7.01],
+      [930, 1030, 0.5, 7.07], [136, 1300, 0.52, 7.13], [760, 1548, 0.5, 7.19], [560, 706, 0.42, 7.25]],
+      (i) => '<div class="chip" style="background:' + CH[i % 3] + '">Lesson</div><i style="top:88px;width:' + (120 + (i * 37) % 60) + 'px"></i><i style="top:112px;width:' + (70 + (i * 53) % 50) + 'px;opacity:.6"></i>');
+    // the hand goes once round while the speaker says "one hour a week"
+    const H0 = 8.63, HD = 9.66 - 8.63, wdg = $("#s2wd");
+    tl.fromTo("#s2hd", { rotation: 0, svgOrigin: "260 260" }, { rotation: 360, svgOrigin: "260 260", duration: HD, ease: "power1.inOut" }, H0);
+    drive(H0, HD, (p) => { const a = Math.min(359.9, 360 * p), r = 232, x = 260 + r * Math.sin(a * Math.PI / 180), y = 260 - r * Math.cos(a * Math.PI / 180);
+      wdg.setAttribute("d", a < 0.2 ? "" : "M260 260 L260 " + (260 - r) + " A" + r + " " + r + " 0 " + (a > 180 ? 1 : 0) + " 1 " + x.toFixed(1) + " " + y.toFixed(1) + " Z"); }, "power1.inOut");
+    sOut("#s2x", C2);
+  })();
+
+  // S3  studio: focus in through the burn, the line, then one app tile per platform as the speaker names it; push into the last tile
+  sIn("#s3in", C2);
+  drift("#s3tx", C2, C3 + XD, 1.0, 1.035); drift("#s3sub", C2, C3 + XD, 1.0, 1.055);
+  wds("#s3a", [9.80, 10.04, 10.34, 10.58, 10.76]);
+  wds("#s3a2", [11.00, 11.30, 11.48]);
+  [11.60, 12.32, 12.98, 13.55, 14.21].forEach((t, i) => { pop("#s3t" + i, t, 0.32); wd($("#s3n" + i), t + 0.04); });
+  pushInto("#s3z", C3, [892, 631], [540, 920], { scale: 4.2, out: 0.36 });      // the dark X tile travels to where the big tile sits
+
+  // S4  the tile grows out of the push; a plus counts the jobs; on "full-time" it turns into a cross and everything goes red
+  meet("#s4tile", C3);
+  drift("#s4in", C3, C4 + XD, 1.0, 1.07);
+  tl.fromTo("#s4ic", { rotation: -90, transformOrigin: "50% 50%" }, { rotation: 0, duration: 0.7, ease: "power3.out" }, C3);
+  wds("#s4ca", [14.68, 14.89, 15.49, 16.09], { b: 9, y: 4, d: 0.15 });
+  wds("#s4cb", [16.39, 16.81, 17.35, 17.59, 17.77], { b: 9, y: 4, d: 0.15 });
+  [14.89, 15.49, 16.09, 16.81].forEach((t, i) => {
+    tl.to("#s4p" + i, { backgroundColor: "#ffffff", duration: 0.12, ease: "none" }, t);
+    tl.fromTo("#s4p" + i, { scale: 1 }, { scale: 1.5, duration: 0.1, ease: "power2.out", immediateRender: false }, t); tl.to("#s4p" + i, { scale: 1, duration: 0.22, ease: "power2.inOut" }, t + 0.1);
+    tl.fromTo(["#s4l1", "#s4l2"], { strokeWidth: 30 }, { strokeWidth: 37, duration: 0.1, ease: "power2.out", immediateRender: false }, t); tl.to(["#s4l1", "#s4l2"], { strokeWidth: 30, duration: 0.24, ease: "power2.inOut" }, t + 0.1); });
+  tl.to("#s4capA", { opacity: 0, filter: "blur(10px)", duration: 0.16, ease: "power1.in" }, 18.30);
+  wds("#s4cc", [18.55, 18.73, 18.91, 19.27], { b: 9, y: 4, d: 0.15 });
+  wds("#s4cd", [19.86, 20.00, 20.18, 20.36, 20.54], { b: 9, y: 4, d: 0.15 });
+  const TURN = 18.91;                                              // "full-time": the plus turns into a cross
+  tl.fromTo("#s4ic", { rotation: 0 }, { rotation: 135, duration: 0.5, ease: "back.out(1.4)", immediateRender: false }, TURN);
+  tl.to(["#s4l1", "#s4l2"], { stroke: "#ff1a1a", duration: 0.3, ease: "none" }, TURN);
+  tl.to(["#s4tr", "#s4red"], { opacity: 1, duration: 0.5, ease: "power1.out" }, TURN + 0.05);
+  tl.to("#s4tile", { borderColor: "rgba(214,22,28,0.92)", duration: 0.45, ease: "power1.out" }, TURN + 0.05);
+  tl.to(["#s4p0", "#s4p1", "#s4p2", "#s4p3"], { backgroundColor: "#ff5a5a", duration: 0.4, ease: "none" }, TURN + 0.05);
+  sOut("#s4x", C4);
+
+  // S5  studio: focus in through the burn, "shortcut" and its bulb; a slow push carries the clip's own cut; then the save line and a bookmark that fills
+  sIn("#s5in", C4);
+  drift("#s5tx", C4, C5 + XD, 1.0, 1.035); drift("#s5sub", C4, C5 + XD, 1.0, 1.04);
+  wds("#s5a", [21.03, 21.41]);
+  big("#s5k", 21.47);
+  bubble("#s5d2", "#s5d1", "#s5bb", 21.66);
+  punch("#s5pz", P5, 1, 1.09);
+  gone("#s5A", P5 - 0.10, 0.14);
+  wds("#s5c", [22.20, 22.54, 22.66, 23.02, 23.20]);
+  wds("#s5d", [23.56, 23.68, 23.86]);
+  gsap.set("#s5sv", { rotation: 10 });
+  pop("#s5sv", 23.56, 0.32);
+  big("#s5k2", 24.04, { d: 0.34 });
+  tl.to("#s5svf", { opacity: 1, duration: 0.16, ease: "none" }, 24.04); tl.to("#s5bm", { fill: "rgba(255,255,255,1)", duration: 0.16, ease: "none" }, 24.04);
+  tl.fromTo("#s5sv", { scale: 1 }, { scale: 1.22, duration: 0.1, ease: "power2.out", immediateRender: false }, 24.04); tl.to("#s5sv", { scale: 1, duration: 0.3, ease: "power2.inOut" }, 24.14);
+  wds("#s5e", [24.22, 24.46, 24.64, 25.06, 25.24, 25.36, 25.48]);
+  wds("#s5f", [25.66, 26.02, 26.44, 26.56, 26.68, 26.80, 26.92]);
+  pushInto("#s5z", C5, [815, 547], [540, 1010], { scale: 4.2 });      // the orange save tile travels to where the phone stands
+
+  // S6  the phone grows out of the push, tips upright on "take out", its screen wakes, the tripod draws under it; push into its screen
+  meet("#s6ph", C5, { from: 0.7 });
+  drift("#s6in", C5, C6 + XD, 1.0, 1.05);
+  tl.fromTo("#s6tx", { y: -26 }, { y: 0, duration: 2.2, ease: "power2.out" }, C5);
+  wds("#s6a", [27.54, 27.85, 28.03], { b: 14 });
+  wds("#s6b", [28.37, 28.65, 28.83, 28.95]);
+  wds("#s6c", [29.46, 29.70, 29.88, 30.00, 30.12, 30.18]);
+  tl.fromTo("#s6ph", { rotation: -15, y: 64 }, { rotation: 0, y: 0, duration: 0.62, ease: "back.out(1.25)" }, 28.37);
+  tl.fromTo("#s6scr", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power1.out" }, 28.95);
+  draw("#s6m", 29.46, 0.2); draw("#s6l1", 29.60, 0.36); draw("#s6l0", 29.72, 0.38); draw("#s6l2", 29.84, 0.38);
+  tl.fromTo("#s6per", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 29.90);
+  tl.fromTo("#s6rec", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(2)" }, 30.18);
+  pushInto("#s6z", C6, [540, 1010], [540, 1110], { scale: 3.7 });     // into the phone's screen, which already shows the studio
+
+  // S7  studio: the record dot, then one heavy word per thing to talk about (textures, materials, mistakes) with a pip for each
+  sIn("#s7in", C6);
+  drift("#s7tx", C6, C7 + XD, 1.0, 1.03); drift("#s7sub", C6, C7 + XD, 1.0, 1.04);
+  wds("#s7a", [30.91, 31.10, 31.34, 31.76, 32.24]);
+  tl.fromTo("#s7rec", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(2)" }, 31.10);
+  (function () { const el = $("#s7reci"), d = C7 + XD - 31.4; drive(31.4, d, (p) => { el.style.opacity = (0.4 + 0.6 * (0.5 + 0.5 * Math.cos(p * d * 6.2832 / 1.1))).toFixed(3); }); })();
+  [[33.09, 33.30, [33.78, 33.96, 34.38, 34.62], null], [35.33, 35.51, [35.81, 36.29], null], [36.97, 37.14, [37.68, 38.04, 38.28, 38.64, 38.88], [39.06, 39.42, 39.54]]].forEach((k, i, all) => {
+    wd($("#s7w" + i), k[0]); big("#s7k" + i, k[1], { d: 0.34 }); wds("#s7s" + i, k[2]); if (k[3]) wds("#s7t" + i, k[3]);
+    tl.to("#s7p" + i, { backgroundColor: "#ffffff", duration: 0.12, ease: "none" }, k[1]);
+    tl.fromTo("#s7p" + i, { scale: 1 }, { scale: 1.6, duration: 0.1, ease: "power2.out", immediateRender: false }, k[1]); tl.to("#s7p" + i, { scale: 1, duration: 0.24, ease: "power2.inOut" }, k[1] + 0.1);
+    if (i < 2) gone("#s7g" + i, all[i + 1][0] - 0.16, 0.14);
+  });
+  sOut("#s7x", C7);
+
+  // S8  the tile comes up out of the defocus; three lines, a check for each; on "honest feedback" the tile warms to orange
+  meet("#s8tile", C7);
+  drift("#s8in", C7, C8 + XD, 1.0, 1.06);
+  [[[40.61, 40.81, 41.17], 41.17], [[41.71, 42.19, 42.37, 42.55, 42.67], 42.67], [[43.62, 43.76, 44.12, 44.36], 44.36]].forEach((r, i) => {
+    wds("#s8r" + i, r[0], { b: 9, y: 4, d: 0.15 });
+    tl.fromTo("#s8f" + i, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.24, ease: "back.out(1.7)" }, r[1] + 0.06);
+    draw("#s8c" + i, r[1] + 0.12, 0.2);
+  });
+  tl.to(["#s8or", "#s8bgor"], { opacity: 1, duration: 0.5, ease: "power1.out" }, 44.36);
+  tl.to("#s8tile", { borderColor: "rgba(255,138,58,0.92)", duration: 0.45, ease: "power1.out" }, 44.36);
+  sOut("#s8x", C8);
+
+  // S9  studio: focus in through the third burn; a glass chat bar; the video chip drops in, Claude's tile pops; push over the cut; the skill chip drops in
+  sIn("#s9in", C8);
+  drift("#s9tx", C8, C9 + XD, 1.0, 1.03); drift("#s9sub", C8, C9 + XD, 1.0, 1.04);
+  function drop(sel, t) { tl.fromTo(sel, { opacity: 0, y: -96, rotation: -9, filter: "blur(8px)" }, { opacity: 1, y: 0, rotation: 0, filter: "blur(0px)", duration: 0.42, ease: "back.out(1.5)" }, t); }
+  wds("#s9a", [45.10, 45.28, 45.52, 45.76, 45.88]);
+  wds("#s9b", [46.59, 46.93, 47.11, 47.23, 47.59]);
+  tl.fromTo("#s9bar", { opacity: 0, y: 30, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.42, ease: "power3.out" }, 46.40);
+  drop("#s9c0", 47.11); pop("#s9cl", 47.59, 0.3);
+  punch("#s9pz", P9, 1, 1.09);
+  gone("#s9A", P9 - 0.15, 0.13);
+  wds("#s9c", [48.32, 48.67, 48.85, 49.09]);
+  wds("#s9d", [49.33, 49.93, 50.29, 50.59, 50.89]);
+  drop("#s9c1", 49.93);
+  gsap.set("#s9send", { opacity: 0.55 });
+  tl.to("#s9send", { opacity: 1, duration: 0.15, ease: "none" }, 50.89);
+  tl.fromTo("#s9send", { scale: 1 }, { scale: 1.28, duration: 0.12, ease: "power2.out", immediateRender: false }, 50.89); tl.to("#s9send", { scale: 1, duration: 0.3, ease: "power2.inOut" }, 51.01);
+  pushInto("#s9z", C9, [880, 572], [540, 1040], { scale: 4.4 });      // the orange send button travels to where the orb sits
+
+  // S10  violet world: the button has become an orb with a star; "magic" in the serif with sparks; then a video card rises and its timeline is cut
+  (function () {
+    const O = { x: 540, y: 1040 }, R = rng(57), K = F(1615);
+    tl.fromTo("#s10wh", { opacity: 1, scale: 0.9 }, { opacity: 0, scale: 1, duration: 0.8, ease: "power2.out" }, C9);
+    tl.fromTo("#s10rg", { scale: 0.7, opacity: 0.2, filter: "blur(10px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.95, ease: "power3.out" }, C9);
+    tl.fromTo("#s10orb", { scale: 0.88, filter: "blur(16px) brightness(1.5)" }, { scale: 1, filter: "blur(0px) brightness(1)", duration: 0.85, ease: "power3.out" }, C9);
+    sparks("#s10sp", O, C9, 40, R);
+    drift("#s10dr", C9, C10 + XD, 0.975, 1.03);
+    tl.fromTo("#s10tx", { y: -30 }, { y: 0, duration: 2.4, ease: "power2.out" }, C9);
+    wds("#s10a", [51.60, 51.79, 52.03, 52.21, 52.57, 52.81], { b: 9 });
+    serif($("#s10m"), 52.99);
+    sparks("#s10sp", O, 52.99, 56, R); sparks("#s10sp", { x: 540, y: 500 }, 53.02, 26, R);
+    tl.fromTo("#s10st", { rotation: 0, scale: 1, svgOrigin: "260 260" }, { rotation: 90, scale: 1.16, svgOrigin: "260 260", duration: 0.5, ease: "back.out(1.6)", immediateRender: false }, 52.99);
+    // the clip's own cut is at K; nobody is on screen, so the orb just makes way for the video card
+    gone("#s10A", K - 0.15, 0.14);
+    tl.to("#s10orbw", { scale: 0.5, opacity: 0, filter: "blur(18px)", duration: 0.38, ease: "power2.in" }, K - 0.22);
+    tl.fromTo("#s10card", { opacity: 0, y: 170, scale: 0.86, filter: "blur(14px)" }, { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, K - 0.04);
+    wds("#s10b", [53.93, 54.25, 54.43, 54.61]);
+    const lf = $$("#s10k .w"); big(lf[0], 54.91, { d: 0.3 }); big(lf[1], 55.03, { d: 0.3 });
+    wds("#s10c", [55.27, 55.51, 55.81]);
+    tl.to(["#s10g1", "#s10g3"], { backgroundColor: "#ff6a1f", duration: 0.1, ease: "none" }, 54.43);
+    tl.to(["#s10g1", "#s10g3"], { scaleY: 0, opacity: 0, duration: 0.2, ease: "power2.in" }, 54.64);
+    tl.to("#s10g2", { x: -76, duration: 0.36, ease: "power3.inOut" }, 54.80); tl.to("#s10g3", { x: -76, duration: 0.36, ease: "power3.inOut" }, 54.80); tl.to("#s10g4", { x: -142, duration: 0.36, ease: "power3.inOut" }, 54.80);
+    tl.fromTo("#s10ph", { x: 0 }, { x: 440, duration: C10 + XD - K, ease: "none" }, K);
+    pop("#s10yt", 55.81, 0.3);
+    sOut("#s10x", C10);
+  })();
+
+  // S11  studio: three vertical clips fan out on "clip", "shorts", the two apps as the speaker names them; push over the cut; a waveform and "podcasts"
+  sIn("#s11in", C10);
+  drift("#s11tx", C10, C11 + XD, 1.0, 1.03); drift("#s11sub", C10, C11 + XD, 1.0, 1.04);
+  wds("#s11a", [56.74, 56.93, 57.11, 57.41, 57.77]);
+  [[-9, 12, 57.77], [0, 0, 57.89], [9, 12, 58.01]].forEach((q, i) => { tl.fromTo("#s11q" + i, { opacity: 0, y: q[1] + 46, scale: 0.5, rotation: q[0] * 2.4 }, { opacity: 1, y: q[1], scale: 1, rotation: q[0], duration: 0.34, ease: "back.out(1.5)" }, q[2]); });
+  big("#s11k", 58.25, { d: 0.34 });
+  wds("#s11b", [58.79, 59.03, 59.27, 59.57, 59.93, 60.17, 60.59]);
+  pop("#s11ig", 59.93, 0.3); pop("#s11tt", 60.59, 0.3);
+  punch("#s11pz", P11, 1, 1.09);
+  gone("#s11A", P11 - 0.16, 0.13);
+  wds("#s11c", [61.45, 61.63, 61.81, 61.99, 62.23, 62.35]);
+  big("#s11k2", 62.71, { d: 0.34 });
+  (function () { const host = $("#s11bars"), N = 23, els = []; for (let i = 0; i < N; i++) { const el = document.createElement("div"); el.className = "wb"; el.style.left = (314 + i * 20) + "px"; host.appendChild(el); els.push(el); }
+    const t0 = 61.99, d = C11 + XD - t0;
+    drive(t0, d, (p) => { const T = p * d, up = Math.min(1, T / 0.35); els.forEach((el, i) => { const v = (0.14 + 0.86 * Math.abs(Math.sin(i * 0.83 + T * 8.2)) * (0.55 + 0.45 * Math.sin(i * 0.37 + T * 4.9))) * up * (1 - 0.5 * Math.abs(i - 11) / 11); el.style.transform = "scaleY(" + Math.max(0.02, v).toFixed(3) + ")"; el.style.opacity = up.toFixed(2); }); }); })();
+  pop("#s11ap", 62.71, 0.3); pop("#s11sp", 62.86, 0.3);
+  pushInto("#s11z", C11, [225, 693], [540, 891], { scale: 4, out: 0.36 });      // the white podcast tile travels to where the first slide sits
+
+  // S12  orange world: slides are dealt onto a pile (glazes, patterns), the pile opens into a carousel that swipes; an app tile for each platform
+  (function () {
+    const host = $("#s12row"), X0 = 366, rot = [-7, 6, -4, 8, -2], lab = ["Glaze", "Glaze", "Glaze", "Pattern", "Pattern"], deal = [null, 64.18, 64.66, 65.26, 65.92];
+    for (let k = 0; k < 5; k++) { const el = document.createElement("div"); el.className = "slide"; el.id = "s12c" + k;
+      el.innerHTML = '<div class="chip">' + lab[k] + '</div><div class="num">' + (5 - k) + '</div><div class="pic"></div><i style="top:290px;width:' + (200 + (k * 29) % 70) + 'px"></i><i style="top:322px;width:' + (130 + (k * 47) % 90) + 'px;opacity:.7"></i><i style="top:354px;width:' + (160 + (k * 31) % 60) + 'px;opacity:.5"></i>';
+      host.appendChild(el); gsap.set(el, { rotation: rot[k], y: k * -7 });
+      if (deal[k] != null) tl.fromTo(el, { opacity: 0, y: -170, scale: 1.14, rotation: rot[k] + 12, filter: "blur(8px)" }, { opacity: 1, y: k * -7, scale: 1, rotation: rot[k], filter: "blur(0px)", duration: 0.42, ease: "power3.out" }, deal[k]);
+      tl.to(el, { x: (4 - k) * X0, y: 0, rotation: 0, duration: 0.75, ease: "power3.inOut" }, 66.52); }
+    meet("#s12c0", C11);
+    drift("#s12dr", C11, C12 + XD, 0.985, 1.03);
+    tl.fromTo("#s12tx", { y: -30 }, { y: 0, duration: 2.4, ease: "power2.out" }, C11);
+    wds("#s12a", [63.75, 64.00, 64.18, 64.42, 64.60, 64.66], { b: 9 });
+    wds("#s12b", [64.90, 65.08, 65.26, 65.62, 65.80, 65.92], { b: 9 });
+    wds("#s12c", [66.34, 66.58, 66.76, 67.00], { b: 9 });
+    const cp = $$("#s12k .w"), hw = cp[1].offsetWidth / 2; big(cp[0], 67.18, { d: 0.32 }); big(cp[1], 68.20, { d: 0.3 });
+    tl.fromTo("#s12k", { x: hw }, { x: 0, duration: 0.34, ease: "power2.inOut" }, 68.10);     // "carousel" sits centred until "posts" joins it
+    tl.fromTo("#s12dots", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "none" }, 67.1);
+    [68.10, 69.18, 70.05, 70.90].forEach((t, j) => { tl.to("#s12row", { x: -X0 * (j + 1), duration: 0.5, ease: "power3.inOut" }, t); tl.to("#s12dot", { x: 28 * (j + 1), duration: 0.3, ease: "power2.inOut" }, t + 0.1); });
+    [68.68, 69.28, 70.15, 71.00].forEach((t, i) => { pop("#s12t" + i, t, 0.32); wd($("#s12n" + i), t + 0.04); });
+    tl.to("#s12n3", { opacity: 0, filter: "blur(8px)", duration: 0.12, ease: "power1.in" }, 72.12); wd($("#s12n4"), 72.25);
+    sOut("#s12x", C12);
+  })();
+
+  // S13  studio: focus in through the last burn; "follow me" heavy, the rest light, a follow pill that is pressed as the speaker finishes
+  sIn("#s13in", C12);
+  drift("#s13tx", C12, END, 1.0, 1.03); drift("#s13sub", C12, END, 1.0, 1.045);
+  wds("#s13a", [72.95, 73.15, 73.33]);
+  (function () { const fm = $$("#s13k .w"); big(fm[0], 73.45, { d: 0.34 }); big(fm[1], 73.63, { d: 0.3 }); })();
+  wds("#s13b", [73.87, 74.11, 74.29, 74.65, 74.83]);
+  wds("#s13c", [75.07, 75.25, 75.43, 75.61, 75.73, 76.21, 76.45, 76.57, 76.87]);
+  pop("#s13pill", 73.78, 0.34);
+  tl.to("#s13pill", { scale: 0.92, duration: 0.09, ease: "power2.out" }, 76.95); tl.to("#s13pill", { scale: 1, duration: 0.32, ease: "back.out(2.2)" }, 77.04);
+  tl.to("#s13wf", { opacity: 1, duration: 0.12, ease: "none" }, 77.0); tl.to("#s13t1", { opacity: 0, duration: 0.1, ease: "none" }, 77.0); tl.to("#s13t2", { opacity: 1, duration: 0.12, ease: "none" }, 77.03);
+  tl.set({}, {}, END);
+  window.__timelines = window.__timelines || {};
+  window.__timelines["main"] = tl;
+  tl.seek(0);
+})();
+</script>
+</body>
+</html>

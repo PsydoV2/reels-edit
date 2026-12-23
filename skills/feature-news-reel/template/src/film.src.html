@@ -1,0 +1,239 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; }
+    #f-all { position: absolute; inset: 0; overflow: hidden; background: #000; color: #fff; font-family: Inter, sans-serif;
+      --a: #ff6a1f; --a-rgb: 255,95,26; --b: #5d8bff; --b-rgb: 75,123,255; }
+    #f-all div, #f-all span, #f-all i, #f-all b, #f-all u, #f-all s { box-sizing: border-box; }
+    #f-all i, #f-all b, #f-all u, #f-all s { font-style: normal; font-weight: inherit; text-decoration: none; }
+    .abs { position: absolute; }
+    canvas.lay { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
+    .sc { position: absolute; inset: 0; display: none; perspective: 1700px; perspective-origin: 50% 46%; }
+
+    /* big type: condensed, heavy, each letter its own piece */
+    .hero { position: absolute; font-family: Inter, sans-serif; text-transform: uppercase; white-space: nowrap; text-align: center; letter-spacing: 0.006em; line-height: 0.93; }
+    .hero.l { text-align: left; }
+    .hl { display: block; }
+    .lt { display: inline-block; transform-origin: 50% 82%; }
+    .w { color: #fff; text-shadow: 0 0 34px rgba(255,255,255,0.34), 0 0 110px rgba(255,255,255,0.16); }
+    .a { color: var(--a); text-shadow: 1px 2px 0 var(--a-d1), 2px 4px 0 var(--a-d2), 3px 6px 0 var(--a-d3), 4px 8px 0 var(--a-d4), 0 0 26px rgba(var(--a-rgb),0.95), 0 0 80px rgba(var(--a-rgb),0.6), 0 0 190px rgba(var(--a-rgb),0.38); }
+    .b { color: var(--b); text-shadow: 1px 2px 0 var(--b-d1), 2px 4px 0 var(--b-d2), 3px 6px 0 var(--b-d3), 0 0 26px rgba(var(--b-rgb),0.9), 0 0 90px rgba(var(--b-rgb),0.5); }
+    .k { color: #0a0a0a; }
+    .mono { font-family: "JetBrains Mono", monospace; }
+
+    /* caption: the spoken word sits in a highlighter box */
+    #f-cap { position: absolute; left: 62px; top: 88px; font: 700 50px Inter, sans-serif; letter-spacing: -0.02em; }
+    .crow { display: none; position: absolute; left: 0; top: 0; white-space: nowrap; }
+    .cw { display: inline-block; opacity: 0; padding: 3px 12px 7px; margin-right: -7px; border-radius: 10px; color: #fff; }
+
+    /* frame furniture */
+    .hud { position: absolute; font: 500 15px "JetBrains Mono", monospace; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.5); white-space: nowrap; }
+    .hud b { color: var(--a); }
+    .tick { position: absolute; width: 14px; height: 14px; border: 0 solid rgba(255,255,255,0.45); }
+
+    /* UI: windows, pills, chips */
+    .win { position: absolute; border-radius: 22px; background: linear-gradient(180deg, #17171a 0%, #0c0c0e 100%); border: 1.5px solid rgba(255,255,255,0.2); box-shadow: 0 50px 140px rgba(0,0,0,0.85), inset 0 1px 0 rgba(255,255,255,0.1); overflow: hidden; }
+    .win .bar { position: absolute; left: 0; right: 0; top: 0; height: 54px; border-bottom: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.03); }
+    .win .bar i { position: absolute; top: 20px; width: 14px; height: 14px; border-radius: 50%; background: #3a3a40; }
+    .win .bar b { position: absolute; left: 0; right: 0; top: 16px; text-align: center; font: 500 19px "JetBrains Mono", monospace; letter-spacing: 0.06em; color: rgba(255,255,255,0.62); }
+    .win.wire { background: #000; border: 3px solid #fff; box-shadow: 0 0 26px rgba(255,255,255,0.3); }
+    .win.wa { border-color: var(--a); box-shadow: 0 0 34px rgba(var(--a-rgb),0.65), inset 0 0 40px rgba(var(--a-rgb),0.1); }
+    .cream { position: absolute; border-radius: 30px; background: #f7f4ec; border: 1px solid #e3ddcf; color: #201d18; box-shadow: 0 60px 160px rgba(0,0,0,0.9), 0 0 120px rgba(var(--a-rgb),0.22), inset 0 1px 0 #fff; }
+    .pill { position: absolute; border-radius: 26px; border: 3px solid var(--a); background: var(--a); color: #0a0a0a; font-family: Inter, sans-serif; text-transform: uppercase; text-align: center; white-space: nowrap; box-shadow: 0 0 40px rgba(var(--a-rgb),0.75), 0 0 120px rgba(var(--a-rgb),0.35); }
+    .pill.o { background: #000; color: var(--a); }
+    .row { position: absolute; border-radius: 16px; border: 3px solid var(--b); background: #05070f; color: #fff; font-family: Inter, sans-serif; text-transform: uppercase; white-space: nowrap; box-shadow: 0 0 26px rgba(var(--b-rgb),0.5); }
+    .hi { background: var(--a); color: #160800; border-radius: 7px; padding: 0 8px; margin: 0 -8px; box-shadow: 0 0 30px rgba(var(--a-rgb),0.55); }
+    svg.dr { position: absolute; overflow: visible; }
+    svg.dr * { fill: none; stroke: #fff; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+    svg.dr .o { stroke: var(--a); filter: drop-shadow(0 0 10px rgba(var(--a-rgb),0.9)); }
+    svg.dr .bl { stroke: var(--b); filter: drop-shadow(0 0 10px rgba(var(--b-rgb),0.9)); }
+
+    .pl { position: absolute; left: 0; top: 0; width: {{W}}px; height: {{H}}px; overflow: hidden; opacity: 0; }
+    .pl video, .pl img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+    #f-flood { position: absolute; inset: 0; background: var(--a); display: none; overflow: hidden; }
+    #f-flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+  </style>
+
+  <div id="root" data-composition-id="film" data-width="{{W}}" data-height="{{H}}">
+    <div id="f-all">
+      <canvas id="c-bg" class="lay"></canvas>
+      <div id="f-plates" class="abs" style="inset: 0; perspective: 2200px">
+<!--PLATES-->
+      </div>
+      <div id="f-scenes" class="abs" style="inset: 0"></div>
+      <div id="f-flood"></div>
+      <canvas id="c-fx" class="lay"></canvas>
+      <div id="f-hud" class="abs" style="inset: 0">
+        <i class="tick" style="left: 30px; top: 30px; border-width: 2px 0 0 2px"></i>
+        <i class="tick" style="right: 30px; top: 30px; border-width: 2px 2px 0 0"></i>
+        <i class="tick" style="left: 30px; bottom: 30px; border-width: 0 0 2px 2px"></i>
+        <i class="tick" style="right: 30px; bottom: 30px; border-width: 0 2px 2px 0"></i>
+        <span class="hud" style="left: 66px; top: 50px"><b>●</b> {{HUD_LEFT}}</span>
+        <span class="hud" style="right: 66px; top: 50px">{{HUD_RIGHT}}</span>
+        <span class="hud" id="hud-l" style="left: 66px; bottom: 48px"></span>
+        <span class="hud" id="hud-r" style="right: 66px; bottom: 48px"></span>
+      </div>
+      <div id="f-cap"></div>
+      <div id="f-flash"></div>
+    </div>
+  </div>
+
+  <!--AE_MOTION-->
+  <script>
+    (function () {
+      /*__DATA__*/
+      const $ = (s) => document.querySelector(s);
+      /* THEME: the only place colours are chosen. accent = the hot colour (things that are true, new, the point);
+         second = the colour for whatever is being refused or left behind. Injected by build.py from project.json. */
+      const ACC = THEME.accent, BLUE = THEME.second, WH = "#ffffff", NS = "http://www.w3.org/2000/svg";
+      const hx = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+      const mix = (h, to, k) => "#" + hx(h).map((v, i) => Math.round(v + (to[i] - v) * k).toString(16).padStart(2, "0")).join("");
+      const AR = hx(ACC).join(","), BR = hx(BLUE).join(",");
+      const A = (a) => `rgba(${AR},${a})`, B = (a) => `rgba(${BR},${a})`;      /* accent / second at an opacity, for glows */
+      const VW = SIZE[0], VH = SIZE[1];
+
+      function build() {
+        const fa = $("#f-all");
+        fa.style.setProperty("--a", ACC); fa.style.setProperty("--a-rgb", AR); fa.style.setProperty("--b", BLUE); fa.style.setProperty("--b-rgb", BR);
+        [0.24, 0.31, 0.39, 0.48].forEach((k, i) => fa.style.setProperty("--a-d" + (i + 1), mix(ACC, [0, 0, 0], k)));
+        [0.5, 0.56, 0.62].forEach((k, i) => fa.style.setProperty("--b-d" + (i + 1), mix(BLUE, [0, 0, 20], k)));
+        for (const c of [$("#c-bg"), $("#c-fx")]) { c.width = VW; c.height = VH; }
+        const rootTl = gsap.timeline({ paused: true });
+        const tl = gsap.timeline();
+        rootTl.add(tl, 0);
+        const W = WORDS.map((q) => q[1]), WE = WORDS.map((q) => q[2]), TX = WORDS.map((q) => q[0]);
+        const ticks = [];
+        const mk = (parent, cls = "abs", css = "", html = "") => { const e = document.createElement("div"); e.className = cls; e.style.cssText = css; e.innerHTML = html; parent.appendChild(e); return e; };
+        const svg = (parent, x, y, w, h, inner) => { const s = document.createElementNS(NS, "svg"); s.setAttribute("class", "dr"); s.setAttribute("width", w); s.setAttribute("height", h); s.style.left = x + "px"; s.style.top = y + "px"; s.innerHTML = inner; parent.appendChild(s); return s; };
+        const gb = $("#c-bg").getContext("2d"), g = $("#c-fx").getContext("2d");
+        let seed = 77123;
+        const rnd = () => { seed = (seed + 0x6d2b79f5) | 0; let q = Math.imul(seed ^ (seed >>> 15), 1 | seed); q = (q + Math.imul(q ^ (q >>> 7), 61 | q)) ^ q; return ((q ^ (q >>> 14)) >>> 0) / 4294967296; };
+        const hash = (n) => { let q = Math.imul((n | 0) ^ 0x9e3779b9, 0x85ebca6b); q ^= q >>> 13; q = Math.imul(q, 0xc2b2ae35); q ^= q >>> 16; return (q >>> 0) / 4294967296; };
+        const EIO = (u) => (u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2), EO = (u) => 1 - Math.pow(1 - u, 3), EI = (u) => u * u * u, LIN = (u) => u;
+        const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+
+        /* ---------- scenes ---------- */
+        const SC = {};
+        function scene(id, t0, t1) { const e = mk($("#f-scenes"), "sc"); SC[id] = e; tl.set(e, { display: "block" }, Math.max(0, t0)); if (t1 != null) tl.set(e, { display: "none" }, t1); return e; }
+        const hudL = $("#hud-l"), hudR = $("#hud-r");
+        const label = (t, txt) => tl.set(hudL, { textContent: txt }, Math.max(0, t));
+        ticks.push((T) => { const f = Math.round(T * 30); hudR.textContent = "T " + T.toFixed(2).padStart(5, "0") + " S · F " + String(f).padStart(4, "0"); });
+
+        /* ---------- type ---------- */
+        function letters(el, text) { const out = []; for (const ch of text) { const s = document.createElement("span"); s.className = "lt"; if (ch === " ") { s.innerHTML = "&nbsp;"; s.style.width = "0.22em"; } else s.textContent = ch; el.appendChild(s); out.push(s); } return out; }
+        /* letters arrive stretched tall and thin and snap to shape */
+        function stretchIn(ls, t, o = {}) { const st = o.stagger != null ? o.stagger : 0.022, d = o.d || 0.3; ls.forEach((l, i) => tl.fromTo(l, { opacity: 0, scaleY: o.sy || 2.9, scaleX: o.sx || 0.4, y: o.y != null ? o.y : 70, filter: "blur(9px)" }, { opacity: 1, scaleY: 1, scaleX: 1, y: 0, filter: "blur(0px)", duration: d, ease: o.ease || "back.out(2.4)" }, t + i * st)); }
+        const meas = (txt, font = '400 100px Inter') => { g.font = font; return g.measureText(txt.toUpperCase()).width; };
+        function hero(parent, lines, o = {}) {
+          const maxW = o.maxW || VW * 0.78, maxH = o.maxH || VH * 0.74, lh = 0.93;
+          const size = o.size || Math.floor(Math.min(...lines.map((l) => (maxW / meas(l.t)) * 100 / (l.s || 1)), maxH / (lines.reduce((s, l) => s + (l.s || 1), 0) * lh)));
+          const box = mk(parent, "hero" + (o.left ? " l" : ""), `left:${o.x != null ? o.x : VW / 2}px;top:${o.y != null ? o.y : VH / 2}px;font-size:${size}px`);
+          gsap.set(box, { xPercent: o.left ? 0 : -50, yPercent: o.top ? 0 : -50 });
+          const out = lines.map((l) => { const r = mk(box, "hl " + (l.c || "w"), l.s ? `font-size:${l.s}em` : ""); const ls = letters(r, l.t); if (l.at != null) stretchIn(ls, l.at, l); else gsap.set(ls, { opacity: 1 }); return { el: r, ls }; });
+          return { box, lines: out, size };
+        }
+        /* caption rows: a clause at a time, the spoken word boxed */
+        const capEl = $("#f-cap");
+        function caption(ranges) {
+          ranges.forEach(([a, z], k) => {
+            const row = mk(capEl, "crow"), tOn = Math.max(0, W[a] - 0.06), tOff = ranges[k + 1] ? W[ranges[k + 1][0]] - 0.06 : WE[z] + 0.9;
+            tl.set(row, { display: "block" }, tOn); tl.set(row, { display: "none" }, tOff);
+            for (let i = a; i <= z; i++) { const s = document.createElement("span"); s.className = "cw"; s.textContent = TX[i]; row.appendChild(s); tl.set(s, { opacity: 1, backgroundColor: ACC, color: "#120700" }, Math.max(0, W[i] - 0.04)); tl.set(s, { backgroundColor: "rgba(0,0,0,0)", color: "#fff" }, i < z ? W[i + 1] - 0.04 : Math.min(WE[i] + 0.3, tOff)); }
+          });
+        }
+        function typeInto(el, text, t0, dur) { const out = []; [...text].forEach((ch, i, a) => { const s = document.createElement("span"); s.textContent = ch; s.style.display = "none"; s.style.whiteSpace = "pre"; el.appendChild(s); out.push(s); tl.set(s, { display: "inline" }, t0 + (dur * i) / a.length); }); return out; }
+        function stroke(path, t, d = 0.5, ease = "power2.inOut") { const L = path.getTotalLength ? path.getTotalLength() : 1000; gsap.set(path, { attr: { "stroke-dasharray": L, "stroke-dashoffset": L } }); tl.to(path, { attr: { "stroke-dashoffset": 0 }, duration: d, ease }, t); }
+
+        /* ---------- motion helpers ---------- */
+        const pop = (el, t, d = 0.34, from = 0.3) => tl.fromTo(el, { scale: from, opacity: 0 }, { scale: 1, opacity: 1, duration: d, ease: "back.out(2.6)" }, t);
+        const fade = (el, t, d = 0.2, to = 1) => tl.fromTo(el, { opacity: 0 }, { opacity: to, duration: d, ease: "power2.out" }, t);
+        const smearOut = (el, t, dir = -1, d = 0.17) => tl.to(el, { x: `+=${dir * VW * 0.32}`, scaleX: 1.7, opacity: 0, filter: "blur(26px)", duration: d, ease: "power2.in" }, t);
+        const smearIn = (el, t, dir = 1, d = 0.24) => tl.fromTo(el, { x: dir * VW * 0.32, scaleX: 1.7, opacity: 0, filter: "blur(26px)" }, { x: 0, scaleX: 1, opacity: 1, filter: "blur(0px)", duration: d, ease: "power3.out" }, t);
+        const dropOut = (el, t, rot = 12, d = 0.42) => tl.to(el, { y: `+=${VH * 0.95}`, rotation: rot, opacity: 0, duration: d, ease: "power2.in" }, t);
+        const flyIn = (el, t, d = 0.55) => tl.fromTo(el, { rotationX: 58, y: 420, z: -500, opacity: 0 }, { rotationX: 0, y: 0, z: 0, opacity: 1, duration: d, ease: "power3.out" }, t);
+        const flash = (t, a = 0.16, d = 0.1) => tl.fromTo("#f-flash", { opacity: a }, { opacity: 0, duration: d, ease: "power1.out", immediateRender: false }, t);
+        const shake = (el, t, amp = 14) => tl.to(el, { keyframes: [{ x: -amp, y: amp * 0.5, duration: 0.035 }, { x: amp * 0.8, y: -amp * 0.4, duration: 0.045 }, { x: -amp * 0.4, y: amp * 0.25, duration: 0.05 }, { x: 0, y: 0, duration: 0.07 }] }, t);
+        /* a desktop app window: dark glass, title bar, three dots */
+        function win(parent, x, y, w, h, title = "", cls = "") { const e = mk(parent, "win " + cls, `left:${x}px;top:${y}px;width:${w}px;height:${h}px`, cls.includes("wire") ? "" : `<div class="bar"><i style="left:22px"></i><i style="left:46px"></i><i style="left:70px"></i><b>${title}</b></div>`); return e; }
+        /* build the same thing twice inside two clipped halves, so it can be cut along a line and fall apart */
+        function sliceable(parent, x, y, w, h, a, b, make) {
+          const wrap = mk(parent, "abs", `left:${x}px;top:${y}px;width:${w}px;height:${h}px;transform-style:preserve-3d`);
+          const top = mk(wrap, "abs", `inset:0;clip-path:polygon(-40px -40px, ${w + 40}px -40px, ${w + 40}px ${h * b}px, -40px ${h * a}px)`), bot = mk(wrap, "abs", `inset:0;clip-path:polygon(-40px ${h * a}px, ${w + 40}px ${h * b}px, ${w + 40}px ${h + 40}px, -40px ${h + 40}px)`);
+          make(top, 0); make(bot, 1);
+          return { wrap, top, bot, cut(t) { tl.to(top, { x: -70, y: -90, rotation: -7, duration: 0.5, ease: "power3.out" }, t); tl.to(bot, { x: 80, y: 70, rotation: 6, duration: 0.5, ease: "power3.out" }, t); }, fall(t) { tl.to(top, { y: VH * 1.2, x: -260, rotation: -38, duration: 0.6, ease: "power2.in" }, t); tl.to(bot, { y: VH * 1.2, x: 300, rotation: 30, duration: 0.55, ease: "power2.in" }, t + 0.04); } };
+        }
+
+        /* ---------- the comet: one glowing point that draws, underlines, cuts and carries every change of scene ---------- */
+        const CM = { segs: [], vis: [] };
+        function cometAt(T) { let p = CM.segs.length ? CM.segs[0].a : [-200, VH * 0.55]; for (const s of CM.segs) { if (T < s.t0) break; if (T >= s.t1) { p = s.b; continue; } const u = s.ease((T - s.t0) / (s.t1 - s.t0)), v = 1 - u; return s.c ? [v * v * s.a[0] + 2 * v * u * s.c[0] + u * u * s.b[0], v * v * s.a[1] + 2 * v * u * s.c[1] + u * u * s.b[1]] : [s.a[0] + (s.b[0] - s.a[0]) * u, s.a[1] + (s.b[1] - s.a[1]) * u]; } return p; }
+        function cometTo(t, x, y, d = 0.3, o = {}) { const a = o.from || (CM.segs.length ? CM.segs[CM.segs.length - 1].b : [x, y]); CM.segs.push({ t0: t, t1: t + d, a, b: [x, y], c: o.c || null, ease: o.ease || EIO }); }
+        const cometShow = (t0, t1) => CM.vis.push([t0, t1]);
+        const cometA = (T) => { let a = 0; for (const [t0, t1] of CM.vis) a = Math.max(a, clamp((T - t0) / 0.08) * clamp((t1 - T) / 0.1)); return a; };
+        const FX = { splats: [], slashes: [], rings: [], glitches: [] };
+        function splat(t, x, y, n = 26, power = 1, col = ACC) { const ps = []; for (let i = 0; i < n; i++) ps.push({ a: rnd() * 6.283, v: power * (260 + 1500 * rnd() * rnd()), l: 0.22 + rnd() * 0.5, w: 2.5 + rnd() * 7, dot: rnd() < 0.42 }); FX.splats.push({ t, x, y, ps, col, power }); }
+        function slash(t, x0, y0, x1, y1, o = {}) { const d = o.d || 0.13; cometTo(t, x1, y1, d, { from: [x0, y0], ease: LIN }); FX.slashes.push({ t, d, x0, y0, x1, y1, col: o.col || ACC, w: o.w || 22 }); if (!o.quiet) { splat(t + d * 0.5, (x0 + x1) / 2, (y0 + y1) / 2, 30, 1.1, o.col || ACC); } }
+        const ring = (t, x, y, r = 500, d = 0.5, col = ACC) => FX.rings.push({ t, x, y, r, d, col });
+        const glitch = (t, d = 0.1) => FX.glitches.push({ t, d });
+        const lens = [];                       /* extra bright patches in the dot field: [t0, t1, x, y, r] */
+        ticks.push((T) => {
+          /* dot field */
+          gb.clearRect(0, 0, VW, VH);
+          const ca = cometA(T), [cx, cy] = cometAt(T), dx = VW / 2 + Math.sin(T * 0.37) * VW * 0.27, dy = VH / 2 + Math.cos(T * 0.29) * VH * 0.22;
+          gb.fillStyle = "#fff";
+          for (let j = 0; j < Math.ceil(VH / 53) + 1; j++) for (let i = 0; i < Math.ceil(VW / 53) + 1; i++) {
+            const x = 6 + i * 53, y = 10 + j * 53; let e = 0.34 * Math.exp(-((x - dx) ** 2 + (y - dy) ** 2) / 170000);
+            if (ca > 0) e += ca * 0.9 * Math.exp(-((x - cx) ** 2 + (y - cy) ** 2) / 52000);
+            for (const l of lens) if (T > l[0] && T < l[1]) e += clamp((T - l[0]) / 0.15) * clamp((l[1] - T) / 0.3) * Math.exp(-((x - l[2]) ** 2 + (y - l[3]) ** 2) / (l[4] * l[4]));
+            gb.globalAlpha = Math.min(1, 0.2 + e * 0.75); const r = 1.5 + Math.min(3.4, e * 3.2); gb.beginPath(); gb.arc(x, y, r, 0, 6.2832); gb.fill();
+          }
+          gb.globalAlpha = 1;
+          /* effects */
+          g.clearRect(0, 0, VW, VH); g.lineCap = "round"; g.globalCompositeOperation = "lighter";
+          for (const s of FX.slashes) { const dt = T - s.t; if (dt < 0 || dt > s.d + 0.5) continue; const u = clamp(dt / s.d), k = dt > s.d ? Math.pow(1 - (dt - s.d) / 0.5, 2.2) : 1; const x = s.x0 + (s.x1 - s.x0) * u, y = s.y0 + (s.y1 - s.y0) * u; g.shadowColor = s.col; g.shadowBlur = 44; g.strokeStyle = s.col; g.globalAlpha = 0.95 * k; g.lineWidth = s.w * k + 1; g.beginPath(); g.moveTo(s.x0, s.y0); g.lineTo(x, y); g.stroke(); g.shadowBlur = 0; g.strokeStyle = "#fff"; g.lineWidth = Math.max(1, s.w * k * 0.34); g.beginPath(); g.moveTo(s.x0, s.y0); g.lineTo(x, y); g.stroke(); }
+          for (const s of FX.rings) { const dt = T - s.t; if (dt < 0 || dt > s.d) continue; const u = EO(dt / s.d); g.globalAlpha = 1 - u; g.strokeStyle = s.col; g.shadowColor = s.col; g.shadowBlur = 30; g.lineWidth = 14 * (1 - u) + 2; g.beginPath(); g.arc(s.x, s.y, 30 + s.r * u, 0, 6.2832); g.stroke(); }
+          for (const s of FX.splats) { const dt = T - s.t; if (dt < 0 || dt > 0.8) continue; g.shadowColor = s.col; g.shadowBlur = 16; if (dt < 0.1) { const k = 1 - dt / 0.1; g.globalAlpha = k; g.fillStyle = "#fff"; g.beginPath(); g.arc(s.x, s.y, 20 + 70 * s.power * (1 - k), 0, 6.2832); g.fill(); }
+            for (const p of s.ps) { if (dt > p.l) continue; const k = dt / p.l, e = Math.exp(-7 * dt), dist = (p.v * (1 - e)) / 7, px = s.x + Math.cos(p.a) * dist, py = s.y + Math.sin(p.a) * dist + 420 * dt * dt; g.globalAlpha = 1 - k * k; g.fillStyle = g.strokeStyle = k < 0.2 ? "#fff" : s.col;
+              if (p.dot) { g.beginPath(); g.arc(px, py, p.w * (1 - k * 0.6), 0, 6.2832); g.fill(); } else { const tail = p.v * e * 0.045 + 3; g.lineWidth = p.w * (1 - k * 0.7); g.beginPath(); g.moveTo(px, py); g.lineTo(px - Math.cos(p.a) * tail, py - Math.sin(p.a) * tail); g.stroke(); } } }
+          if (ca > 0) { const pts = [[cx, cy]]; for (let k = 1; k <= 36; k++) pts.push(cometAt(T - k * 0.0058));
+            g.strokeStyle = ACC; g.shadowColor = ACC; g.shadowBlur = 34; g.lineJoin = "round";
+            if (Math.hypot(pts[36][0] - cx, pts[36][1] - cy) > 2) for (const [n, w, al] of [[36, 3, 0.5], [28, 8, 0.45], [20, 14, 0.45], [12, 21, 0.5], [6, 28, 0.6]]) { g.globalAlpha = ca * al; g.lineWidth = w; g.beginPath(); g.moveTo(cx, cy); for (let k = 1; k <= n; k++) g.lineTo(pts[k][0], pts[k][1]); g.stroke(); }
+            g.shadowBlur = 0; g.globalAlpha = ca; const rr = 100 + 12 * Math.sin(T * 9), gr = g.createRadialGradient(cx, cy, 0, cx, cy, rr); gr.addColorStop(0, mix(ACC, [255, 255, 255], 0.9)); gr.addColorStop(0.13, mix(ACC, [255, 255, 255], 0.3)); gr.addColorStop(0.34, A(0.42)); gr.addColorStop(1, A(0)); g.fillStyle = gr; g.beginPath(); g.arc(cx, cy, rr, 0, 6.2832); g.fill(); g.fillStyle = "#fff"; g.beginPath(); g.arc(cx, cy, 11, 0, 6.2832); g.fill(); }
+          g.globalCompositeOperation = "source-over"; g.shadowBlur = 0;
+          for (const s of FX.glitches) { const dt = T - s.t; if (dt < 0 || dt >= s.d) continue; const f = Math.round(T * 30); for (let i = 0; i < 46; i++) { const h1 = hash(f * 131 + i * 7), h2 = hash(f * 137 + i * 11 + 3), h3 = hash(f * 139 + i * 13 + 5), h4 = hash(f * 149 + i * 17 + 9); const bw = 90 + h3 * 520, bh = 26 + h4 * 150, v = hash(f + i * 31); g.globalAlpha = 1; g.fillStyle = v < 0.12 ? ACC : v < 0.2 ? BLUE : v < 0.55 ? `rgb(${(150 + h1 * 105) | 0},${(150 + h1 * 105) | 0},${(155 + h1 * 100) | 0})` : "#000"; g.fillRect(((h1 * (VW + 180)) | 0) - 120, ((h2 * (VH + 120)) | 0) - 60, bw, bh); } }
+          g.globalAlpha = 1;
+        });
+
+        /* ---------- small shared pieces ---------- */
+        /* one line of big type made of differently coloured parts: line(s, x, y, size, [{t:"NO", c:"b", at:W[3]}, {t:" TIMELINE.", c:"w", at:W[4]}], {maxW: 1700}) */
+        function line(parent, x, y, size, parts, o = {}) {
+          if (o.maxW) size = Math.min(size, Math.floor((o.maxW / meas(parts.map((p) => p.t).join(""))) * 100));   /* shrink to fit */
+          const box = mk(parent, "hero l", `left:${x}px;top:${y}px;font-size:${size}px` + (o.css || ""));
+          return { box, parts: parts.map((p) => { const sp = document.createElement("span"); sp.className = p.c || "w"; sp.style.display = "inline-block"; if (p.css) sp.style.cssText += p.css; box.appendChild(sp); const ls = letters(sp, p.t); if (p.at != null) stretchIn(ls, p.at, p); else gsap.set(ls, { opacity: 1 }); return { el: sp, ls }; }) };
+        }
+        /* a glowing bar that draws from the left: underline, strike-through, progress. Animate scaleX to 1. */
+        const bar = (parent, x, y, w, h = 14, col = ACC) => { const e = mk(parent, "abs", `left:${x}px;top:${y}px;width:${w}px;height:${h}px;border-radius:${h}px;background:${col};box-shadow:0 0 24px ${col};transform-origin:0 50%`); gsap.set(e, { scaleX: 0 }); return e; };
+        const logo = (parent, x, y, s, src = "assets/app-k.svg") => mk(parent, "abs", `left:${x}px;top:${y}px;width:${s}px;height:${s}px`, `<img src="${src}" alt="" style="width:${s}px;height:${s}px;filter:drop-shadow(0 0 ${s * 0.2}px ${A(0.85)})" />`);
+        /* the flood: the accent colour takes the whole screen; put black type (class k) inside $("#f-flood") */
+        const flood = { el: $("#f-flood"),
+          open(t, x = VW / 2, y = VH / 2, d = 0.24) { tl.set(this.el, { display: "block" }, t); tl.fromTo(this.el, { clipPath: `circle(0px at ${x}px ${y}px)` }, { clipPath: `circle(${Math.hypot(VW, VH)}px at ${x}px ${y}px)`, duration: d, ease: "power2.in" }, t); },
+          /* shrink to a rounded box (left, top, width, height): it becomes the first object of the next scene */
+          closeTo(t, l, tp, w, h, r = 40, d = 0.26) { tl.fromTo(this.el, { clipPath: "inset(0px 0px 0px 0px round 0px)" }, { clipPath: `inset(${tp}px ${VW - l - w}px ${VH - tp - h}px ${l}px round ${r}px)`, duration: d, ease: "power3.inOut", immediateRender: false }, t); tl.set(this.el, { display: "none" }, t + d + 0.01); } };
+
+        const plate = (id) => $("#w-" + id);
+        const put = (el, x, y, w, h, r = 0) => gsap.set(el, { left: x, top: y, width: w, height: h, borderRadius: r });
+        const full = (el) => put(el, 0, 0, VW, VH, 0);
+        /*__SCENES__*/
+
+        /* procedural parts run from a property setter, which also fires on a silent seek */
+        const clock = { _t: 0 };
+        Object.defineProperty(clock, "t", { get() { return this._t; }, set(v) { this._t = v; for (const f of ticks) f(v); } });
+        rootTl.to(clock, { t: DUR, duration: DUR, ease: "none" }, 0);
+        for (const f of ticks) f(0);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["film"] = rootTl;
+      }
+
+      const ready = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+      Promise.all([ready, document.fonts.load('400 100px Inter'), document.fonts.load('700 40px Inter'), document.fonts.load('500 40px Inter'), document.fonts.load('500 30px "JetBrains Mono"'), document.fonts.load('700 30px "JetBrains Mono"'), document.fonts.load('400 40px "Instrument Serif"')]).then(build, build);
+    })();
+  </script>
+</template>

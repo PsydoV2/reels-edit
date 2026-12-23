@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=720, height=1280" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script src="assets/ae-motion.js"></script>
+    <style>
+      @font-face { font-family: 'Inter Tight'; src: url('assets/fonts/InterTight-Variable.ttf'); font-weight: 100 900; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 720px; height: 1280px; overflow: hidden; background: #0D0F13; }
+      #root { position: relative; width: 720px; height: 1280px; overflow: hidden; background: #0D0F13 url('assets/dusk.jpg') center / cover no-repeat; }
+      #vp { position: absolute; inset: 0; }
+      #world { position: absolute; left: 0; top: 0; width: 720px; height: 1280px; }
+      .layer { position: absolute; left: 0; top: 0; width: 720px; height: 1280px; }
+      .tile { position: absolute; width: 232px; height: 255px; margin: -89px 0 0 -108px; visibility: hidden; opacity: 0; }
+      .tile > img.t { position: absolute; inset: 0; width: 100%; height: 100%; }
+      .tile > img.g { position: absolute; left: 46.7%; top: 35%; width: 31%; transform: translate(-50%, -50%) rotate(-9deg) skewX(-3deg); }
+      .tile > img.g.inv { filter: invert(1); }
+      .sheen { position: absolute; inset: 0; -webkit-mask: url('assets/tile.webp') center / 100% 100% no-repeat; mask: url('assets/tile.webp') center / 100% 100% no-repeat; overflow: hidden; }
+      .sheen i { position: absolute; top: -20%; bottom: -20%; left: 0; width: 60%; transform: translateX(-120%) rotate(14deg);
+        background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.34) 50%, rgba(255,255,255,0)); mix-blend-mode: screen; }
+      #wires { position: absolute; left: 0; top: 0; width: 720px; height: 1280px; overflow: visible; }
+      #wires path { fill: none; stroke: rgba(255,255,255,.26); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 2 9; }
+      .pulse { position: absolute; left: 0; top: 0; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: #fff;
+        box-shadow: 0 0 0 5px rgba(255,255,255,.16); visibility: hidden; opacity: 0; }
+      #head { position: absolute; left: 0; right: 0; top: 1030px; text-align: center; font: 500 76px/1.04 'Inter Tight', sans-serif; letter-spacing: -0.045em; color: #fff;
+        text-shadow: 0 2px 18px rgba(0,0,0,.55); }
+      #head .ln { display: block; white-space: nowrap; }
+      #h1, #h2 { display: inline-block; visibility: hidden; opacity: 0; }
+      .bar { position: relative; display: inline-block; font-weight: 800; color: #0E0F12; padding: 0 .16em .07em; margin-left: .06em; transform: rotate(-2deg); text-shadow: none; }
+      .bar i { position: absolute; inset: .06em 0 0; background: #fff; border-radius: .18em; transform-origin: 0 50%; transform: scaleX(0); box-shadow: 0 14px 30px rgba(0,0,0,.28); }
+      .bar span { position: relative; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="8" data-width="720" data-height="1280" data-fps="30">
+      <div id="vp">
+        <div id="world">
+          <div class="layer" data-z="40">
+            <svg id="wires" viewBox="0 0 720 1280"></svg>
+            <div id="pulses"></div>
+          </div>
+          <div class="layer" data-z="0" id="ring"></div>
+          <div class="layer" data-z="-90" id="herol"></div>
+        </div>
+      </div>
+      <div id="head">
+        <span class="ln"><span id="h1">One app.</span></span>
+        <span class="ln"><span id="h2">Every <span class="bar"><i id="hb"></i><span>tool.</span></span></span></span>
+      </div>
+    </div>
+    <script>
+      (function () {
+        const CX = 360, CY = 600, DX = 212, DY = 214;
+        // the tools round the middle: [logo file in assets/logos, column, row]
+        const RING = [
+          ['gmail', -1, -1], ['googlecalendar', 0, -1], ['meta', 1, -1],
+          ['instagram', -1, 0], ['youtube', 1, 0],
+          ['stripe', -1, 1], ['shopify', 0, 1], ['notion', 1, 1],
+        ];
+        function tileEl(id, glyph) {
+          const d = document.createElement('div');
+          d.className = 'tile'; d.id = id;
+          d.innerHTML = '<img class="t" src="assets/tile.webp">' +
+            '<img class="g' + (glyph === 'notion' ? ' inv' : '') + '" src="assets/logos/' + glyph + '.svg">' +
+            '<div class="sheen"><i></i></div>';
+          return d;
+        }
+        function build() {
+          const { keys, camera3d, highlight, trim, follow, react, finish } = AE;
+          const tl = gsap.timeline({ paused: true });
+          const ring = document.getElementById('ring'), herol = document.getElementById('herol');
+          const hero = tileEl('t-hero', 'app');
+          hero.style.left = CX + 'px'; hero.style.top = CY + 'px';
+          herol.appendChild(hero);
+          const wires = document.getElementById('wires'), pulses = document.getElementById('pulses');
+          RING.forEach(([g, c, r], i) => {
+            const x = CX + c * DX, y = CY + r * DY;
+            const t = tileEl('t' + i, g);
+            t.style.left = x + 'px'; t.style.top = y + 'px';
+            ring.appendChild(t);
+            const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            const mx = (CX + x) / 2 + r * 22, my = (CY + y) / 2 - c * 22;          // a slight bend
+            p.setAttribute('d', 'M' + CX + ' ' + CY + ' Q' + mx + ' ' + my + ' ' + x + ' ' + y);
+            p.id = 'w' + i;
+            wires.appendChild(p);
+            const q = document.createElement('div'); q.className = 'pulse'; q.id = 'p' + i; pulses.appendChild(q);
+          });
+
+          camera3d(tl, {
+            viewport: '#vp', world: '#world', perspective: 1700,
+            keys: [
+              { t: 0, target: [360, 640, 0], fw: 980, rx: 22, ry: -26 },
+              { t: 1.7, target: [360, 620, 0], fw: 720, rx: 6, ry: -7, stop: true },
+              { t: 5.4, target: [360, 620, 0], fw: 700, rx: 3, ry: 11 },
+              { t: 7.4, target: [360, 650, 0], fw: 820, rx: 12, ry: 20 },
+            ],
+            handheld: { amp: 2.2, rot: 0.07 }, until: 8,
+          });
+
+          // The middle tile lands first; the tools fly in from depth around it, outer ones last.
+          const land = (sel, t, fromX, fromY, rot) => {
+            tl.set(sel, { visibility: 'visible' }, t);
+            keys(tl, sel, {
+              x: [[t, fromX], [t + 0.8, 0, 'kit.land'], [6.3 + Math.abs(fromX) / 4000, 0], [6.85 + Math.abs(fromX) / 4000, fromX * 0.6, 'kit.leave']],
+              y: [[t, fromY], [t + 0.8, 0, 'kit.land'], [6.3, 0], [6.85, fromY * 0.6, 'kit.leave']],
+              scale: [[t, 0.32], [t + 0.85, 1, 'spring(0.5,0.66)'], [6.3, 1], [6.85, 0.3, 'kit.leave']],
+              rotation: [[t, rot], [t + 0.9, 0, 'kit.heavy']],
+              opacity: [[t, 0], [t + 0.16, 1, 'ae.easy'], [6.6, 1], [6.85, 0, 'kit.leave']],
+            }, { smear: { max: 26 } });
+          };
+          land('#t-hero', 0.15, 0, 160, -8);
+          RING.forEach(([g, c, r], i) => {
+            const order = [1, 0, 2, 3, 4, 6, 5, 7][i];
+            land('#t' + i, 0.42 + react(order, 1.3), c * 420, r * 360, c * 14 - r * 6);
+          });
+
+          // Wires draw out from the middle to every tool; then pulses run out along three of them.
+          RING.forEach((_, i) => {
+            trim(tl, '#w' + i, 1.45 + react(i, 0.8), 0.55, { end: [0, 1], ease: 'kit.land' });
+            keys(tl, '#w' + i, { opacity: [[6.2, 1], [6.6, 0, 'kit.leave']] });
+          });
+          [[0, 2.35], [4, 2.65], [7, 2.95], [2, 3.6], [5, 3.9], [1, 4.4], [6, 4.7], [3, 5.0]].forEach(([i, t]) => {
+            tl.set('#p' + i, { visibility: 'visible', opacity: 1 }, t);
+            follow(tl, '#p' + i, '#w' + i, t, 0.5, { ease: 'ae.easy' });
+            tl.set('#p' + i, { opacity: 0 }, t + 0.52);
+            keys(tl, '#t' + i + ' .sheen i', { x: [[t + 0.42, -170], [t + 1.0, 300, 'ae.easy']] });   // the tile lights up on arrival
+          });
+          keys(tl, '#t-hero .sheen i', { x: [[1.3, -170], [1.95, 300, 'ae.easy']] });
+
+          // Headline.
+          tl.set(['#h1', '#h2'], { visibility: 'visible' }, 0);
+          keys(tl, '#h1', { y: [[1.9, 44], [2.5, 0, 'kit.land']], opacity: [[1.9, 0], [2.1, 1, 'ae.easy']] });
+          keys(tl, '#h2', { y: [[2.05, 44], [2.65, 0, 'kit.land']], opacity: [[2.05, 0], [2.25, 1, 'ae.easy']] });
+          highlight(tl, '#hb', 2.35, { from: 'left' });
+          keys(tl, '#head', { y: [[6.5, 0], [6.9, -50, 'kit.leave']], opacity: [[6.5, 1], [6.85, 0, 'kit.leave']] });
+
+          finish(tl, 'main', 8);
+          window.__timelines = window.__timelines || {};
+          window.__timelines['main'] = tl;
+        }
+        const fonts = document.fonts ? Promise.all([document.fonts.load("500 76px 'Inter Tight'"), document.fonts.load("800 76px 'Inter Tight'")]) : Promise.resolve();
+        fonts.then(build, build);
+      })();
+    </script>
+  </body>
+</html>

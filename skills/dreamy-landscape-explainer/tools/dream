@@ -1,0 +1,5 @@
+#!/bin/bash
+# dream <command> <project> ...   (see SKILL.md, or: dream help)
+P="${REELS_PYTHON:-$HOME/.cache/reels-edit/venv/bin/python}"; [ -x "$P" ] || P=$(command -v python3)
+D="$0"; while [ -L "$D" ]; do D=$(readlink "$D"); done
+exec "$P" "$(cd "$(dirname "$D")" && pwd)/dream.py" "$@"

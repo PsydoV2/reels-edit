@@ -1,0 +1,7 @@
+{
+  "film": 27.5,
+  "source": "",
+  "lead_silence": 5.15,
+  "segments": [{"from": 14.063, "dur": 15.75}, {"from": 135.938, "dur": 6.6}],
+  "out": "assets/audio/music.wav"
+}

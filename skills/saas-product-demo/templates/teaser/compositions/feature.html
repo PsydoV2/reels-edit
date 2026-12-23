@@ -1,0 +1,64 @@
+<template>
+  <link rel="stylesheet" href="assets/brand.css" />
+  <style>
+    /* A FEATURE BEAT (one claim per camera hop). The real app window, rebuilt from the product's own markup
+       and CSS; the camera hops between the parts that prove the claim; one claim per hop, spoken (VO F1, F2) and rising
+       word by word on the voice. Replace the window's contents with the product's real screen. Duplicate this file per
+       feature (feature2.html...), each with its own VO lines and its own START. */
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: Inter, sans-serif; color: var(--ink); }
+    #ft-cam { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+    #ft-win { left: 180px; top: 70px; width: 1560px; height: 940px; }
+    #ft-rows { position: absolute; left: 40px; top: 120px; width: 760px; }
+    .ft-row { display: flex; gap: 18px; margin-bottom: 22px; font-size: 22px; line-height: 1.4; color: var(--soft); }
+    .ft-row b { font-family: var(--mono); font-weight: 400; font-size: 15px; color: var(--faint); padding-top: 5px; }
+    #ft-side { position: absolute; left: 834px; top: 144px; width: 702px; }   /* hero card lands at screen (1014, 214) */
+    #ft-side .card { margin-top: 14px; }
+    #ft-c1 { position: absolute; left: 110px; top: 330px; width: 540px; font-size: 92px; }
+    #ft-c2 { position: absolute; left: 1270px; top: 390px; width: 560px; }
+  </style>
+  <div id="root" data-composition-id="feature" data-width="1920" data-height="1080">
+    <div id="ft-cam">
+      <div id="ft-win" class="win glass">
+        <div class="hdr"><b>Product</b><span>/</span><span>A real project name</span></div>
+        <div id="ft-rows">
+          <div class="ft-row"><b>00:22</b><span>Rows of the product's real content, one per line.</span></div>
+          <div class="ft-row"><b>00:26</b><span>Sample data only: no real customers, emails or keys.</span></div>
+          <div class="ft-row"><b>00:31</b><span>Each part is its own element, so it can move.</span></div>
+          <div class="ft-row" id="ft-live"><b>00:38</b><span id="ft-livep">This line types in like the product does it.</span></div>
+        </div>
+        <div id="ft-side">
+          <div class="hero"><div class="hlab"><i data-ic="mic" data-s="16"></i>Hero output</div><div class="htxt">The thing it hands you, in its own words.</div></div>
+          <div class="card glass"><div class="chd"><span class="lab" style="color:var(--k1)"><i data-ic="message-circle-question"></i>Kind one</span><span class="stp">00:41</span></div><div class="ctt">A real example of this kind of output.</div></div>
+          <div class="card glass"><div class="chd"><span class="lab" style="color:var(--k2)"><i data-ic="lightbulb"></i>Kind two</span><span class="stp">00:12</span></div><div class="ctt">Another real example.</div></div>
+        </div>
+      </div>
+    </div>
+    <div id="ft-c1" class="claim">First claim, as spoken</div>
+    <div id="ft-c2" class="claim">Second claim, as spoken</div>
+  </div>
+  <script>
+    (function () {
+      const START = 13.95;   // this scene's start on the film (index.html data-start): claims sync to the voice through it
+      const tl = gsap.timeline({ paused: true });
+      const build = () => {
+        VF.icons(document.getElementById("root"));
+        // camera states (scale, x, y on #ft-cam, origin 0 0): rest, push into the rows, hop to the cards, pull back
+        const A = { scale: 1, x: 0, y: 0 }, Bk = { scale: 1.55, x: 360, y: 80 }, D = { scale: 1.43, x: -1306, y: -63 }, E = { scale: 1.12, x: -115, y: -65 };
+        tl.fromTo("#ft-cam", A, { ...Bk, duration: 0.6, ease: AE.C.heavy }, 0.62);
+        tl.to("#ft-cam", { ...D, duration: 0.62, ease: AE.C.heavy }, 3.22);
+        tl.to("#ft-cam", { ...E, duration: 0.58, ease: AE.C.heavy }, 5.37);
+        tl.to("#ft-cam", { x: E.x - 1300, duration: 0.32, ease: AE.C.accel }, 6.82);   // whip out into the next scene
+        tl.fromTo("#ft-win", { scale: 1.03 }, { scale: 1, duration: 0.5, ease: AE.C.land }, 0);
+        VF.words(tl, document.getElementById("ft-livep"), 0.82, { step: 0.12, mode: "transcript" });
+        // claims: each word rises when it is said; holds until the camera moves on; leaves up through its masks
+        VF.say(tl, document.getElementById("ft-c1"), "F1", START, { minAt: 1.22, fallbackAt: 1.22 });
+        VF.wordsOut(tl, document.getElementById("ft-c1"), 3.16);
+        VF.say(tl, document.getElementById("ft-c2"), "F2", START, { minAt: 3.55, fallbackAt: 3.55 });
+        VF.wordsOut(tl, document.getElementById("ft-c2"), 5.95);
+        tl.set({}, {}, 7.14);
+        window.__timelines["feature"] = tl;
+      };
+      document.fonts.ready.then(build);
+    })();
+  </script>
+</template>

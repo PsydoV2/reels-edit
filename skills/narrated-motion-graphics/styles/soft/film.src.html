@@ -1,0 +1,124 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #f6f0e6; }
+    #f-all { position: absolute; inset: 0; overflow: hidden; color: #2a2622; font-family: "{{FONT_TEXT}}", sans-serif; --a: #f26a1b; --ink: #2a2622; --mute: #9b9389; }
+    #f-all div, #f-all span, #f-all i, #f-all b, #f-all u { box-sizing: border-box; }
+    #f-all i, #f-all b, #f-all u { font-style: normal; font-weight: inherit; text-decoration: none; }
+    .abs { position: absolute; }
+    /* ground: warm paper with two slow pools of colour */
+    #bg { position: absolute; inset: 0; background: linear-gradient(160deg, #f8f2e7 0%, #f4ece3 46%, #ece8f0 100%); }
+    .pool { position: absolute; border-radius: 50%; filter: blur(90px); }
+    /* generated footage: each clip sits in a wrapper that scenes place, round and fade */
+    .pl { position: absolute; left: 0; top: 0; width: {{W}}px; height: {{H}}px; overflow: hidden; opacity: 0; }
+    .pl video, .pl img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+    .sc { position: absolute; inset: 0; display: none; perspective: 2000px; }
+    /* type: one quiet sans family; the word that matters is heavier (.em) and in the accent colour (.ac) */
+    .t { position: absolute; font-weight: 400; letter-spacing: -0.035em; line-height: 1.12; white-space: nowrap; color: var(--ink); }
+    .t.c { left: 0; width: {{W}}px; text-align: center; }
+    .t.wh { color: #fff; font-weight: 500; text-shadow: 0 2px 40px rgba(40, 52, 78, 0.5), 0 1px 3px rgba(40, 52, 78, 0.28); }
+    .em { font-weight: 600; letter-spacing: -0.045em; }
+    .ac { color: var(--a); }
+    .mu { color: var(--mute); }
+    .mono { font-family: "JetBrains Mono", monospace; letter-spacing: 0; }
+    .wd { display: inline-block; white-space: pre; }
+    .lbl { position: absolute; font: 500 20px "JetBrains Mono", monospace; letter-spacing: 0.2em; text-transform: uppercase; color: var(--mute); white-space: nowrap; }
+    /* surfaces */
+    .glass { position: absolute; border-radius: 34px; background: rgba(255, 255, 255, 0.8); border: 1px solid rgba(255, 255, 255, 0.95); box-shadow: 0 40px 110px rgba(74, 58, 40, 0.16), 0 6px 20px rgba(74, 58, 40, 0.06); }
+    .card { position: absolute; border-radius: 30px; overflow: hidden; background: #e9e2d6; box-shadow: 0 44px 120px rgba(74, 58, 40, 0.22), 0 8px 24px rgba(74, 58, 40, 0.08); }
+    .card img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+    svg.ic { position: absolute; overflow: visible; }
+    svg.ic * { fill: none; stroke: #2a2622; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    #grain { position: absolute; left: 0; top: 0; width: {{W}}px; height: {{H}}px; opacity: 0.07; mix-blend-mode: multiply; pointer-events: none; }
+    #veil { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 50%, #fffdf8 0%, #fbf5ea 60%, #f6efe4 100%); opacity: 0; pointer-events: none; }
+  </style>
+
+  <div id="root" data-composition-id="film" data-width="{{W}}" data-height="{{H}}">
+    <div id="f-all">
+      <div id="bg">
+        <div class="pool" id="pool-a" style="left: -200px; top: -260px; width: 1100px; height: 900px; background: #ffd7bd; opacity: 0.55"></div>
+        <div class="pool" id="pool-b" style="left: 1050px; top: 420px; width: 1200px; height: 900px; background: #cfe1f6; opacity: 0.6"></div>
+      </div>
+      <div id="f-plates" class="abs" style="inset: 0; perspective: 2200px">
+<!--PLATES-->
+      </div>
+      <div id="f-scenes" class="abs" style="inset: 0"></div>
+      <canvas id="grain" width="480" height="270"></canvas>
+      <div id="veil"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      /*__DATA__*/
+      const $ = (s) => document.querySelector(s);
+      const ACC = THEME.accent, INK = "#2a2622", NS = "http://www.w3.org/2000/svg", VW = SIZE[0], VH = SIZE[1];
+
+      function build() {
+        const rootTl = gsap.timeline({ paused: true });
+        const tl = gsap.timeline();
+        rootTl.add(tl, 0);
+        const W = WORDS.map((q) => q[1]), WE = WORDS.map((q) => q[2]), TX = WORDS.map((q) => q[0]);
+        const ticks = [];
+        $("#f-all").style.setProperty("--a", ACC);
+        const mk = (parent, cls = "abs", css = "", html = "") => { const e = document.createElement("div"); e.className = cls; e.style.cssText = css; e.innerHTML = html; parent.appendChild(e); return e; };
+        const svg = (parent, x, y, w, h, inner) => { const s = document.createElementNS(NS, "svg"); s.setAttribute("class", "ic"); s.setAttribute("width", w); s.setAttribute("height", h); s.setAttribute("viewBox", `0 0 ${w} ${h}`); s.style.left = x + "px"; s.style.top = y + "px"; s.innerHTML = inner; parent.appendChild(s); return s; };
+        const hash = (n) => { let q = Math.imul((n | 0) ^ 0x9e3779b9, 0x85ebca6b); q ^= q >>> 13; q = Math.imul(q, 0xc2b2ae35); q ^= q >>> 16; return (q >>> 0) / 4294967296; };
+        const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+
+        /* ---------- scenes ---------- */
+        const SC = {};
+        function scene(id, t0, t1) { const e = mk($("#f-scenes"), "sc"); SC[id] = e; tl.set(e, { display: "block" }, Math.max(0, t0)); if (t1 != null) tl.set(e, { display: "none" }, t1); return e; }
+
+        /* ---------- soft movement: everything arrives out of blur and leaves back into it ---------- */
+        const SOFT = "power2.out";
+        const blurIn = (el, t, d = 0.8, o = {}) => tl.fromTo(el, { opacity: 0, y: o.y != null ? o.y : 16, filter: `blur(${o.blur || 14}px)` }, { opacity: o.to != null ? o.to : 1, y: 0, filter: "blur(0px)", duration: d, ease: SOFT }, Math.max(0, t));
+        const blurOut = (el, t, d = 0.6, o = {}) => tl.to(el, { opacity: 0, y: o.y != null ? o.y : -12, filter: `blur(${o.blur || 16}px)`, duration: d, ease: "power2.in" }, t);
+        const rise = (el, t, d = 1.0, o = {}) => tl.fromTo(el, { opacity: 0, y: o.y != null ? o.y : 70, scale: o.scale || 0.965, filter: "blur(12px)" }, { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: d, ease: "power3.out" }, Math.max(0, t));
+        const drift = (el, t0, t1, from = 1, to = 1.05) => tl.fromTo(el, { scale: from }, { scale: to, duration: t1 - t0, ease: "none", immediateRender: false }, Math.max(0, t0));
+        /* a soft white bloom over the whole frame, peaking at t: used to change worlds */
+        const bloom = (t, peak = 0.92, d = 1.1) => { tl.fromTo("#veil", { opacity: 0 }, { opacity: peak, duration: d * 0.45, ease: "power2.in", immediateRender: false }, t - d * 0.45); tl.to("#veil", { opacity: 0, duration: d * 0.55, ease: "power2.out" }, t); };
+        function stroke(path, t, d = 0.9, ease = "power2.inOut") { const L = path.getTotalLength ? path.getTotalLength() : 600; gsap.set(path, { attr: { "stroke-dasharray": L, "stroke-dashoffset": L } }); tl.to(path, { attr: { "stroke-dashoffset": 0 }, duration: d, ease }, t); }
+        /* typeInto(el, text, t0, dur, { fixed }): characters appear one by one. fixed: true keeps the full width from the start, for centred or right-aligned text (otherwise it shifts with every character) */
+        function typeInto(el, text, t0, dur, o = {}) { const out = []; [...text].forEach((ch, i, a) => { const s = document.createElement("span"); s.textContent = ch; s.style.whiteSpace = "pre"; if (o.fixed) s.style.opacity = 0; else s.style.display = "none"; el.appendChild(s); out.push(s); tl.set(s, o.fixed ? { opacity: 1 } : { display: "inline" }, t0 + (dur * i) / a.length); }); return out; }
+
+        /* ---------- words: each one blurs in as it is spoken ---------- */
+        /* say(el, [[i, cls?] | "literal", ...]) fills el with word spans; a word index takes its text and its time from the narration */
+        function say(el, items, o = {}) {
+          const out = [];
+          items.forEach((it, k) => { const idx = Array.isArray(it) ? it[0] : typeof it === "number" ? it : null, cls = Array.isArray(it) ? it[1] || "" : ""; const s = document.createElement("span"); s.className = "wd " + cls; s.textContent = (idx != null ? (Array.isArray(it) && it[2] != null ? it[2] : TX[idx]) : it.t) + (k < items.length - 1 ? " " : ""); el.appendChild(s); out.push(s);
+            const at = idx != null ? W[idx] - 0.1 : it.at; if (at != null) blurIn(s, at, o.d || 0.75, { y: o.y != null ? o.y : 14, blur: o.blur || 12 }); });
+          return out;
+        }
+        const mc = document.createElement("canvas").getContext("2d");
+        /* line(parent, classes, css, items, { maxW }) : maxW shrinks the font so the whole line fits that many pixels */
+        const line = (parent, cls, css, items, o = {}) => { const e = mk(parent, "t " + cls, css); e.words = say(e, items, o);
+          if (o.maxW) { const fs = parseFloat(e.style.fontSize), wt = /\bem\b/.test(cls) ? 600 : e.style.fontWeight || (/\bwh\b/.test(cls) ? 500 : 400); mc.font = `${wt} 100px "{{FONT_TEXT}}"`; const w = (mc.measureText(e.textContent).width / 100 - 0.035 * e.textContent.length) * fs * (o.grow || 1); if (w > o.maxW) e.style.fontSize = Math.floor((fs * o.maxW) / w) + "px"; }
+          return e; };
+
+        /* ---------- generated footage ---------- */
+        /* plate("sky-a") → the wrapper around that clip (declared in src/plates.json). Scenes set where it sits and fade it. */
+        const plate = (id) => $("#w-" + id);
+        const put = (el, x, y, w, h, r = 0) => gsap.set(el, { left: x, top: y, width: w, height: h, borderRadius: r });
+        const full = (el) => put(el, 0, 0, VW, VH, 0);
+
+        /* ---------- ground: the pools wander, the grain breathes ---------- */
+        tl.fromTo("#pool-a", { x: 0, y: 0 }, { x: 260, y: 140, duration: DUR, ease: "sine.inOut" }, 0);
+        tl.fromTo("#pool-b", { x: 0, y: 0 }, { x: -320, y: -120, duration: DUR, ease: "sine.inOut" }, 0);
+        const gg = $("#grain").getContext("2d"), gi = gg.createImageData(480, 270);
+        ticks.push((T) => { const f = Math.round(T * 30); let s = (f * 9973 + 7) | 0; const d = gi.data; for (let i = 0; i < d.length; i += 4) { s = (Math.imul(s, 1664525) + 1013904223) | 0; const v = 96 + ((s >>> 24) & 127); d[i] = d[i + 1] = d[i + 2] = v; d[i + 3] = 255; } gg.putImageData(gi, 0, 0); });
+
+        /*__SCENES__*/
+
+        const clock = { _t: 0 };
+        Object.defineProperty(clock, "t", { get() { return this._t; }, set(v) { this._t = v; for (const f of ticks) f(v); } });
+        rootTl.to(clock, { t: DUR, duration: DUR, ease: "none" }, 0);
+        for (const f of ticks) f(0);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["film"] = rootTl;
+      }
+
+      const ready = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+      Promise.all([ready, document.fonts.load('300 60px "{{FONT_TEXT}}"'), document.fonts.load('400 60px "{{FONT_TEXT}}"'), document.fonts.load('500 60px "{{FONT_TEXT}}"'), document.fonts.load('600 60px "{{FONT_TEXT}}"'), document.fonts.load('500 30px "JetBrains Mono"')]).then(build, build);
+    })();
+  </script>
+</template>

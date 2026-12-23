@@ -1,0 +1,179 @@
+{
+  "always": [
+    "reels-shared"
+  ],
+  "skills": {
+    "split-screen-whiteboard": {
+      "group": "On camera (vertical)",
+      "needs": []
+    },
+    "numbered-list-overlay": {
+      "group": "On camera (vertical)",
+      "needs": []
+    },
+    "gradient-backdrop-explainer": {
+      "group": "On camera (vertical)",
+      "needs": []
+    },
+    "giant-text-behind-head": {
+      "group": "On camera (vertical)",
+      "needs": []
+    },
+    "stacked-word-captions": {
+      "group": "On camera (vertical)",
+      "needs": []
+    },
+    "video-on-top-reaction": {
+      "group": "On camera (vertical)",
+      "needs": [
+        "glowing-keywords"
+      ]
+    },
+    "dark-spotlight-text": {
+      "group": "On camera (vertical)",
+      "needs": []
+    },
+    "glass-ui-graphics": {
+      "group": "On camera (vertical)",
+      "needs": []
+    },
+    "big-word-app-cards": {
+      "group": "On camera (vertical)",
+      "needs": [
+        "glass-ui-graphics"
+      ]
+    },
+    "scrapbook-collage": {
+      "group": "On camera (vertical)",
+      "needs": []
+    },
+    "glowing-keywords": {
+      "group": "On camera (vertical)",
+      "needs": []
+    },
+    "chrome-serif-text": {
+      "group": "On camera (vertical)",
+      "needs": []
+    },
+    "paper-pop-out": {
+      "group": "On camera (vertical)",
+      "needs": [
+        "long-video-to-reels",
+        "motion-toolkit"
+      ]
+    },
+    "demo-board-shorts": {
+      "group": "On camera (vertical)",
+      "needs": [
+        "long-video-to-reels",
+        "paper-pop-out",
+        "motion-toolkit"
+      ]
+    },
+    "long-video-to-reels": {
+      "group": "On camera (vertical)",
+      "needs": [
+        "motion-toolkit"
+      ]
+    },
+    "podcast-clip-styles": {
+      "group": "Podcast clips",
+      "needs": []
+    },
+    "dreamy-landscape-explainer": {
+      "group": "Faceless",
+      "needs": []
+    },
+    "museum-poster-reel": {
+      "group": "Faceless",
+      "needs": []
+    },
+    "paper-cutout-explainer": {
+      "group": "Faceless",
+      "needs": []
+    },
+    "clean-grey-explainer": {
+      "group": "Faceless",
+      "needs": [
+        "motion-toolkit"
+      ]
+    },
+    "product-launch-promo": {
+      "group": "Faceless",
+      "needs": [
+        "motion-toolkit"
+      ]
+    },
+    "feature-news-reel": {
+      "group": "Faceless",
+      "needs": [
+        "motion-toolkit"
+      ]
+    },
+    "faceless-broll-reel": {
+      "group": "Faceless",
+      "needs": []
+    },
+    "narrated-motion-graphics": {
+      "group": "Faceless",
+      "needs": [
+        "motion-toolkit"
+      ]
+    },
+    "saas-product-demo": {
+      "group": "Faceless",
+      "needs": [
+        "motion-toolkit"
+      ]
+    },
+    "youtube-split-captions": {
+      "group": "YouTube (wide)",
+      "needs": [
+        "youtube-full-edit",
+        "youtube-hook-intro",
+        "long-video-to-reels",
+        "motion-toolkit"
+      ]
+    },
+    "youtube-hook-intro": {
+      "group": "YouTube (wide)",
+      "needs": [
+        "youtube-full-edit",
+        "long-video-to-reels",
+        "motion-toolkit",
+        "demo-board-shorts"
+      ]
+    },
+    "flower-collage-intro": {
+      "group": "YouTube (wide)",
+      "needs": []
+    },
+    "youtube-full-edit": {
+      "group": "YouTube (wide)",
+      "needs": [
+        "motion-toolkit",
+        "demo-board-shorts",
+        "long-video-to-reels"
+      ]
+    },
+    "youtube-broll-edit": {
+      "group": "YouTube (wide)",
+      "needs": [
+        "youtube-full-edit",
+        "youtube-simple-cuts",
+        "motion-toolkit"
+      ]
+    },
+    "youtube-simple-cuts": {
+      "group": "YouTube (wide)",
+      "needs": [
+        "youtube-full-edit",
+        "motion-toolkit"
+      ]
+    },
+    "motion-toolkit": {
+      "group": "Helper",
+      "needs": []
+    }
+  }
+}

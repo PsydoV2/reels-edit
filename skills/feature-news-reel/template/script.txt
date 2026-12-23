@@ -1,0 +1,3 @@
+Write the narration here, one sentence or clause per line.
+Every word gets an index, in order, starting at zero.
+The picture is timed to those indexes.

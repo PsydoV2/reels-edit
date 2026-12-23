@@ -1,0 +1,12 @@
+{
+ "name": "cyan glow",
+ "idea": "A quiet dark room lit by one cyan bar: thin white lines over a serif keyword, an off-white page where small icons drift on orbits, and a glowing blue ring of people.",
+ "grounds": {},
+ "footage": {},
+ "reel": {
+  "bg": "#090A0D",
+  "ink": "#F3F3EF",
+  "sub": "#8a93a5",
+  "accent": "#38BDF8"
+ }
+}

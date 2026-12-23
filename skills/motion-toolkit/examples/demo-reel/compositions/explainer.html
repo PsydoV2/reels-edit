@@ -1,0 +1,180 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #f3f3f1; }
+    #b-wrap { position: absolute; inset: 0; background: #f3f3f1; overflow: hidden; }
+    #b-stage { position: absolute; inset: 0; }
+    #b-far { position: absolute; inset: -30%; background-image: radial-gradient(circle, #cbcbc5 1.7px, transparent 2px); background-size: 44px 44px; background-position: center; }
+    #b-mid, #b-near { position: absolute; inset: 0; }
+    #b-h { position: absolute; left: 126px; top: 292px; width: 720px; font: 700 76px/1.04 Inter, sans-serif; letter-spacing: -0.035em; color: #111; visibility: hidden; opacity: 0; }
+    #b-win { position: absolute; left: 72px; top: 480px; width: 936px; height: 600px; border-radius: 22px; background: #fff; border: 1px solid #e1e1dc; box-shadow: 0 40px 90px rgba(17, 17, 17, 0.08); overflow: hidden; }
+    #b-win-in { position: absolute; inset: 0; }
+    .b-bar { position: absolute; left: 0; right: 0; top: 0; height: 72px; border-bottom: 1px solid #ececE8; }
+    .b-bar i { position: absolute; top: 30px; width: 13px; height: 13px; border-radius: 50%; background: #dcdcd7; }
+    #b-barc { visibility: hidden; opacity: 0; }
+    .b-title { position: absolute; left: 112px; top: 20px; font: 400 28px/32px Inter, sans-serif; color: #333; }
+    .b-read { position: absolute; right: 56px; top: 20px; font: 400 28px/32px "JetBrains Mono", monospace; color: #6f6f6a; }
+    .b-read b { font-weight: 400; color: #1f44ff; display: inline-block; min-width: 76px; text-align: right; }
+    #b-graph { position: absolute; left: 0; top: 0; width: 936px; height: 600px; overflow: visible; }
+    #b-grid { fill: none; stroke: #efefeb; stroke-width: 2; }
+    #b-axes { fill: none; stroke: #cfcfca; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+    #b-curve { fill: none; stroke: #1f44ff; stroke-width: 6; stroke-linecap: round; }
+    .b-hl { stroke: #111; stroke-width: 2; }
+    .b-knob { fill: #fff; stroke: #111; stroke-width: 3; }
+    .b-key { fill: #1f44ff; }
+    #b-axlab { visibility: hidden; opacity: 0; }
+    #b-axlab text { font: 400 28px "JetBrains Mono", monospace; fill: #6f6f6a; }
+    #b-handles { visibility: hidden; opacity: 0; }
+    .b-lab { position: absolute; left: 126px; font: 400 32px/40px Inter, sans-serif; color: #6a6a65; visibility: hidden; opacity: 0; }
+    #b-lab1 { top: 1120px; }
+    #b-lab2 { top: 1202px; }
+    .b-lab b { font-weight: 400; color: #1f44ff; }
+    #b-lanes { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+    #b-lanes path { fill: none; stroke: #cfcfca; stroke-width: 3; stroke-linecap: round; }
+    #b-ticks { position: absolute; inset: 0; }
+    #b-ticks i { position: absolute; width: 3px; height: 24px; border-radius: 2px; visibility: hidden; opacity: 0; }
+    .b-dot { position: absolute; width: 44px; height: 44px; border-radius: 50%; left: 338px; }
+    #b-d1 { top: 1118px; background: #111; }
+    #b-d2 { top: 1200px; background: #1f44ff; }
+  </style>
+
+  <div id="root" data-composition-id="explainer" data-width="1080" data-height="1920">
+    <div id="b-wrap">
+      <div id="b-stage">
+        <div id="b-far" data-z="700" data-layout-ignore></div>
+        <div id="b-mid" data-z="0">
+          <div id="b-h">Every move gets its own curve.</div>
+          <div id="b-win" data-layout-allow-overflow>
+            <div id="b-win-in">
+              <div class="b-bar">
+                <div id="b-barc">
+                  <i style="left: 30px"></i><i style="left: 52px"></i><i style="left: 74px"></i>
+                  <div class="b-title" data-layout-allow-safe-zone>Value graph</div>
+                  <div class="b-read" data-layout-allow-safe-zone>influence <b id="b-num">0%</b></div>
+                </div>
+              </div>
+              <svg id="b-graph" viewBox="0 0 936 600" width="936" height="600">
+                <path id="b-grid" d="M282 135 L282 520 M468 135 L468 520 M654 135 L654 520 M96 135 L840 135 M96 263.3 L840 263.3 M96 391.7 L840 391.7" />
+                <path id="b-axes" d="M96 135 L96 520 L840 520" />
+                <g id="b-axlab" data-layout-allow-safe-zone>
+                  <text x="110" y="116">value</text>
+                  <text x="840" y="566" text-anchor="end">time</text>
+                </g>
+                <path id="b-curve" d="M96 520 L840 135" />
+                <g id="b-handles">
+                  <line id="b-h1" class="b-hl" x1="96" y1="520" x2="96" y2="520" />
+                  <line id="b-h2" class="b-hl" x1="840" y1="135" x2="840" y2="135" />
+                  <circle id="b-k1" class="b-knob" cx="96" cy="520" r="12" />
+                  <circle id="b-k2" class="b-knob" cx="840" cy="135" r="12" />
+                </g>
+                <rect id="b-p0" class="b-key" x="86" y="510" width="20" height="20" />
+                <rect id="b-p3" class="b-key" x="830" y="125" width="20" height="20" />
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div id="b-near" data-z="-90">
+          <div id="b-lab1" class="b-lab">linear</div>
+          <div id="b-lab2" class="b-lab">influence <b>85%</b></div>
+          <svg id="b-lanes" viewBox="0 0 1080 1920" width="1080" height="1920">
+            <path id="b-line1" d="M360 1140 L968 1140" />
+            <path id="b-line2" d="M360 1222 L968 1222" />
+          </svg>
+          <div id="b-ticks"></div>
+          <div id="b-d1" class="b-dot"></div>
+          <div id="b-d2" class="b-dot"></div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        const X0 = 96, X1 = 840, YB = 520, YT = 135, W = X1 - X0, RACE = [5.2, 6.3], TRAVEL = 586;
+
+        function build() {
+          const { camera, keys, track, drive, trim, cut, react, drag, influence, tx, finish } = AE;
+          const tl = gsap.timeline({ paused: true });
+          const $ = (id) => document.getElementById(id);
+
+          // In: the whip from the title lands here at the same speed it left with.
+          tx.whip(tl, { in: '#b-wrap', at: 0, dir: 'left', duration: 0.52 });
+
+          // Camera: holds, pushes into the graph while its handles are pulled, pulls back for the race.
+          camera(tl, '#b-stage', {
+            z: [[0, 0], [1.75, 0], [2.75, 150, 'kit.glide'], [4.15, 150], [4.95, 0, 'kit.glide']],
+            y: [[0, 0], [1.75, 0], [2.75, -130, 'kit.glide'], [4.15, -130], [4.95, 0, 'kit.glide']],
+            handheld: { x: 2.5, y: 2, roll: 0.06, freq: 0.45, seed: 11 },
+            until: 7.8,
+          });
+
+          // The heading is part of the plate the whip carries in.
+          cut(tl, '#b-h', 0);
+
+          // The window is thrown in from below on a long settle with a little roll; its contents
+          // drag behind and settle last (follow-through), the way a parented layer would.
+          keys(tl, '#b-win', { y: [[0.5, 1560], [1.7, 0, 'kit.land']], rotation: [[0.5, 5], [1.85, 0, 'kit.land']] }, { smear: { max: 26 } });
+          drag(tl, '#b-win-in', 'y', 70, 0.5, 1.2, { extraFrames: 10 });
+          cut(tl, '#b-barc', 0.5);
+
+          // Graph: axes and grid draw on with trim paths, the two keys pop on a spring, then the
+          // curve draws as a straight (linear) line.
+          trim(tl, '#b-axes', 1.42, 0.55, { end: [0, 1], ease: 'kit.land' });
+          trim(tl, '#b-grid', 1.5, 0.6, { end: [0, 1], ease: 'kit.land' });
+          cut(tl, '#b-axlab', 1.7);
+          gsap.set(['#b-p0', '#b-p3', '#b-k1', '#b-k2'], { transformOrigin: '50% 50%' });
+          keys(tl, '#b-p0', { scale: [[1.75, 0], ['+0.45', 1, 'spring(0.4,0.6)']] });
+          keys(tl, '#b-p3', { scale: [[1.75 + react(1), 0], ['+0.45', 1, 'spring(0.4,0.6)']] });
+          trim(tl, '#b-curve', 1.85, 0.6, { end: [0, 1], ease: 'kit.land' });
+
+          // One null drives everything (pick-whip): influence goes 0 -> 33% (Easy Ease) -> 85%.
+          // The handles, the curve's shape and the readout are all functions of it.
+          const inf = track([[2.45, 0], [2.95, 0.333, 'kit.land'], [3.2, 0.333], [4.1, 0.85, 'kit.heavy']]);
+          cut(tl, '#b-handles', 2.45);
+          const curve = $('b-curve'), h1 = $('b-h1'), h2 = $('b-h2'), k1 = $('b-k1'), k2 = $('b-k2'), num = $('b-num');
+          drive(tl, 2.45, 4.1, (t) => {
+            const v = inf(t), c1x = X0 + v * W, c2x = X1 - v * W;
+            curve.setAttribute('d', 'M' + X0 + ' ' + YB + ' C' + c1x.toFixed(2) + ' ' + YB + ' ' + c2x.toFixed(2) + ' ' + YT + ' ' + X1 + ' ' + YT);
+            h1.setAttribute('x2', c1x.toFixed(2)); k1.setAttribute('cx', c1x.toFixed(2));
+            h2.setAttribute('x2', c2x.toFixed(2)); k2.setAttribute('cx', c2x.toFixed(2));
+            num.textContent = Math.round(v * 100) + '%';
+          });
+
+          // Lanes: labels cut on, rails draw, dots pop.
+          cut(tl, '#b-lab1', 4.55);
+          cut(tl, '#b-lab2', 4.55 + react(2));
+          trim(tl, '#b-line1', 4.5, 0.55, { end: [0, 1], ease: 'kit.land' });
+          trim(tl, '#b-line2', 4.5 + react(1), 0.55, { end: [0, 1], ease: 'kit.land' });
+          gsap.set(['#b-d1', '#b-d2'], { transformOrigin: '50% 50%' });
+          keys(tl, '#b-d1', { scale: [[4.75, 0], ['+0.45', 1, 'spring(0.4,0.65)']] });
+          keys(tl, '#b-d2', { scale: [[4.75 + react(1), 0], ['+0.45', 1, 'spring(0.4,0.65)']] });
+
+          // The race: same distance, same time. Linear vs the curve above (AE influence 85/85).
+          // Pixel motion blur comes from each dot's real speed, so only the fast frames smear.
+          const eased = influence(85, 85);
+          keys(tl, '#b-d1', { x: [[RACE[0], 0], [RACE[1], TRAVEL, 'linear']] }, { smear: { max: 14 } });
+          keys(tl, '#b-d2', { x: [[RACE[0], 0], [RACE[1], TRAVEL, eased]] }, { smear: { max: 30 } });
+
+          // Spacing chart: one tick per frame where each dot was, left behind as it passes.
+          const ticks = $('b-ticks'), frames = Math.round((RACE[1] - RACE[0]) * 30);
+          for (let f = 0; f <= frames; f++) {
+            const u = f / frames, at = RACE[0] + f / 30;
+            [[u, 1140, 'rgba(17,17,17,0.35)'], [eased(u), 1222, 'rgba(31,68,255,0.5)']].forEach(([p, y, c]) => {
+              const i = document.createElement('i');
+              i.style.left = (360 + p * TRAVEL - 1.5).toFixed(1) + 'px';
+              i.style.top = y - 12 + 'px';
+              i.style.background = c;
+              ticks.appendChild(i);
+              cut(tl, i, at);
+            });
+          }
+
+          finish(tl, 'explainer', 7.8);
+        }
+
+        const fonts = document.fonts ? Promise.all([
+          document.fonts.load('700 76px Inter'), document.fonts.load('400 32px Inter'), document.fonts.load('400 24px "JetBrains Mono"'),
+        ]) : Promise.resolve();
+        fonts.then(build, build);
+      })();
+    </script>
+  </div>
+</template>

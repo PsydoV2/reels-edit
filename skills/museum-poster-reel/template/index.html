@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=1080, height=1920">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+@font-face{font-family:MPGothic;src:url(assets/fonts/LeagueGothic.ttf)}
+@font-face{font-family:MPGrot;src:url(assets/fonts/InterTight-Variable.ttf);font-weight:100 900}
+@font-face{font-family:MPTimesB;src:url(assets/fonts/Tinos-Bold.ttf)}
+@font-face{font-family:MPTimesI;src:url(assets/fonts/Tinos-Italic.ttf)}
+@font-face{font-family:MPBrush;src:url(assets/fonts/KaushanScript-Regular.ttf)}
+:root{--ink:#17120f;--cream:#f3e7cf;--red:#b3121f;--redlit:#cf1b2e;--black:#0b0908}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#000;width:1080px;height:1920px;overflow:hidden}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--black)}
+.abs,.sc,#dark,#dark>div,#dust,#vig,#crim,#bloomflat,#fade,#grain,#grain>div,#vigp{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.sc{overflow:hidden;visibility:hidden}
+img{display:block}
+.obj{position:absolute}
+.obj .tilt{position:absolute;inset:0}
+.obj .tilt>img.main{position:absolute;inset:0;width:100%;height:100%}
+.obj .sweep{position:absolute;inset:0;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+  background:linear-gradient(102deg,rgba(255,240,200,0) 43%,rgba(255,246,220,.5) 50%,rgba(255,240,200,0) 57%) no-repeat;background-size:260% 100%;mix-blend-mode:plus-lighter}
+.obj .bl{position:absolute;mix-blend-mode:plus-lighter}
+.micro{position:absolute;font-family:MPGrot;font-weight:500;font-size:19px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.rules{position:absolute}
+.tri{position:absolute;width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-bottom:15px solid currentColor}
+
+/* ---------- the dark ground shared by scenes 1, 2 and 5 ---------- */
+#glowR{background:radial-gradient(ellipse 70% 46% at 50% 50%,rgba(140,14,26,.4),rgba(100,10,20,.17) 45%,rgba(0,0,0,0) 78%)}
+#glowW{background:radial-gradient(ellipse 72% 44% at 50% 40%,rgba(118,78,36,.44),rgba(70,44,20,.2) 48%,rgba(0,0,0,0) 80%),radial-gradient(ellipse 46% 16% at 86% 0%,rgba(190,40,90,.42),rgba(0,0,0,0) 100%)}
+.arc{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(150,12,24,0) 0,rgba(150,12,24,.05) 66%,rgba(196,22,40,.5) 90%,rgba(196,22,40,.2) 95%,rgba(190,20,36,0) 100%)}
+#vig{background:radial-gradient(ellipse 78% 62% at 50% 47%,rgba(0,0,0,0) 46%,rgba(0,0,0,.5) 80%,rgba(0,0,0,.86) 100%)}
+#dust i{position:absolute;left:0;top:0;border-radius:50%;background:radial-gradient(closest-side,rgba(255,226,170,.95),rgba(255,214,150,.35) 55%,rgba(255,214,150,0) 100%)}
+
+/* ---------- 1 ---------- */
+#s1c{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:540px 1080px}
+#floor1{position:absolute;left:190px;top:1300px;width:700px;height:200px;background:radial-gradient(closest-side,rgba(220,60,40,.34),rgba(200,40,30,0))}
+#h1{position:absolute;left:0;top:296px;width:1080px;text-align:center;font-family:MPGothic;font-size:172px;line-height:1;letter-spacing:.012em;color:var(--cream);white-space:nowrap;transform-origin:540px 780px}
+#h1 .w{display:inline-block;transform-origin:50% 60%} #h1 .r{color:var(--redlit)}
+#bar1w{position:absolute;left:0;top:492px;width:1080px;text-align:center;transform-origin:540px 600px}
+#bar1{display:inline-block;position:relative;height:84px;padding:0 34px 0 40px;border-radius:7px}
+#bar1bg{position:absolute;inset:0;border-radius:7px;background:linear-gradient(180deg,#b5131f,#7c0b14);box-shadow:0 0 44px rgba(190,20,36,.5),inset 0 1px 0 rgba(255,150,150,.35);transform-origin:0 50%}
+#bar1t{position:relative;font-family:MPGrot;font-weight:600;font-size:58px;line-height:84px;letter-spacing:.13em;color:#f8eeda;white-space:pre}
+#bar1t span{display:inline-block;border-right:5px solid transparent;padding-right:3px;margin-right:-8px}
+#env{position:absolute;left:-470px;top:1385px;width:1250px;transform-origin:30% 70%}
+
+/* ---------- 2 ---------- */
+#s2c{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:540px 760px}
+.chip{position:absolute;font-family:MPGrot;font-weight:500;font-size:36px;letter-spacing:.1em;color:#ece2cf;padding:15px 28px 14px;border-radius:10px;background:linear-gradient(180deg,rgba(58,52,48,.92),rgba(30,26,24,.92));border:1.5px solid rgba(255,255,255,.2);box-shadow:0 14px 34px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.14);white-space:nowrap}
+.shard{position:absolute;top:0;width:190px;height:640px;background:linear-gradient(165deg,#ff7a8c 0%,#f2456a 22%,#e8325a 55%,#c21d3c 100%)}
+#shL{left:0;top:660px;clip-path:polygon(0 9%,54% 0,40% 37%,70% 33%,36% 100%,0 91%)}
+#shR{left:890px;top:410px;clip-path:polygon(100% 6%,52% 0,66% 41%,34% 37%,72% 100%,100% 92%)}
+.shard::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(255,255,255,.38),rgba(255,255,255,0) 30%)}
+#ans{position:absolute;left:0;top:1128px;width:1080px;height:230px;transform-origin:540px 200px}
+#ans .sl{position:absolute;left:0;top:0;width:1080px;text-align:center;font-family:MPGrot;font-weight:800;font-size:196px;line-height:230px;letter-spacing:-.03em;color:#f6ecd8;white-space:nowrap}
+#sub2{position:absolute;left:0;top:1372px;width:1080px;text-align:center;font-family:MPGrot;font-weight:300;font-size:58px;line-height:1.1;letter-spacing:-.01em;color:#eadfca;white-space:nowrap}
+#sub2 span{display:inline-block}
+#orn{position:absolute;left:320px;top:1508px;width:440px;height:56px;transform-origin:50% 50%}
+
+/* ---------- 3 + 4: one paper world, one camera ---------- */
+#wb{position:absolute;left:-120px;top:-120px;width:1320px;height:2160px;overflow:hidden}
+#wz{position:absolute;left:120px;top:120px;width:1080px;height:1920px;transform-origin:611px 1056px}
+#world{position:absolute;left:0;top:0;width:10px;height:10px;transform-origin:0 0}
+#gap{position:absolute;left:150px;top:-3000px;width:1000px;height:9000px;background:#0b0908}
+#gapglow{position:absolute;left:300px;top:380px;width:600px;height:1160px;background:radial-gradient(closest-side,rgba(140,84,40,.5),rgba(80,40,20,.22) 55%,rgba(0,0,0,0))}
+.panel{position:absolute;top:-3000px;height:9000px;background:#f3e7cf url(assets/img/paper.jpg) repeat;background-size:1024px 1024px}
+#pL{left:-3000px;width:3450px;box-shadow:26px 0 70px 6px rgba(0,0,0,.6)}
+#pR{left:750px;width:6600px;box-shadow:-26px 0 70px 6px rgba(0,0,0,.6)}
+#pL::after,#pR::after{content:"";position:absolute;top:0;height:100%;width:220px}
+#pL::after{right:0;background:linear-gradient(270deg,rgba(74,52,30,.34),rgba(74,52,30,.1) 22%,rgba(255,255,255,.2) 46%,rgba(255,255,255,0))}
+#pR::after{left:0;background:linear-gradient(90deg,rgba(74,52,30,.34),rgba(74,52,30,.1) 22%,rgba(255,255,255,.2) 46%,rgba(255,255,255,0))}
+.caps{font-family:MPGothic;line-height:.98;white-space:nowrap;letter-spacing:.012em}
+.mask{display:inline-block;overflow:hidden;vertical-align:top;padding:0 6px 0 2px;margin-right:-4px}
+.mask>span{display:inline-block}
+#tL{position:absolute;left:-94px;top:716px;color:var(--ink)}
+#tL .caps{font-size:132px;display:block}
+#tR{position:absolute;left:818px;top:938px;color:var(--ink)}
+#tR .it{font-family:MPTimesI;font-size:112px;line-height:1.02;display:block;white-space:nowrap;margin-bottom:-4px}
+#tR .caps{font-size:118px;display:block}
+.q{display:block;fill:#10272e}
+#s4{position:absolute;width:1080px;height:1920px;transform-origin:540px 960px}
+#band{position:absolute;left:-520px;top:1030px;width:2100px;height:300px;background:rgba(255,253,247,.9);box-shadow:0 0 60px 34px rgba(255,253,247,.72)}
+#oshape{position:absolute;left:1000px;top:-260px;width:330px;height:1080px;border-radius:46% 0 0 58%/16% 0 0 26%;
+  background:repeating-linear-gradient(96deg,rgba(255,220,150,0) 0 15px,rgba(255,220,150,.16) 15px 19px),linear-gradient(180deg,#f2b552 0%,#ee6a26 30%,#cf2a1c 68%,#b3121f 100%);box-shadow:0 0 70px 26px rgba(232,84,31,.4)}
+#lilA{position:absolute;left:-96px;top:604px;width:560px}
+#lilB{position:absolute;left:470px;top:1352px;width:760px}
+#fsh{position:absolute;left:190px;top:822px;width:560px;height:656px;background:rgba(70,40,16,.5);box-shadow:34px 56px 80px 22px rgba(70,40,16,.46)}
+#fb{left:167px;top:800px;width:605px;height:700px}
+#lead4{position:absolute;left:0;top:378px;width:1080px;text-align:center;font-family:MPGrot;font-weight:400;font-size:60px;letter-spacing:-.015em;color:#2a1a10;white-space:nowrap;z-index:3}
+#lead4 span{display:inline-block}
+#cb{position:absolute;left:0;top:418px;width:1080px;text-align:center;font-family:MPTimesB;font-size:218px;line-height:1;letter-spacing:-.02em;color:var(--red);white-space:pre}
+#cb span{display:inline-block}
+#lab4{position:absolute;left:652px;top:664px;white-space:nowrap}
+#lab4 b{display:block;font-family:MPGothic;font-weight:400;font-size:42px;letter-spacing:.05em;color:var(--red);line-height:1}
+#lab4 p{font-family:MPTimesI;font-size:30px;line-height:1.16;color:#6d5f50;margin-top:8px}
+#vigp{background:radial-gradient(ellipse 80% 66% at 50% 48%,rgba(90,60,20,0) 52%,rgba(90,60,20,.2) 100%)}
+
+/* ---------- 5 ---------- */
+#glow5{position:absolute;left:0;top:0;width:1080px;height:1920px;background:radial-gradient(ellipse 60% 22% at 50% 30%,rgba(150,150,130,.2),rgba(0,0,0,0) 100%),radial-gradient(ellipse 80% 26% at 50% 100%,rgba(120,116,108,.3),rgba(0,0,0,0) 100%)}
+#billw{position:absolute;left:80px;top:350px;width:920px;height:396px;transform-origin:50% 50%}
+#bill{position:absolute;inset:0}
+#bill b{position:absolute;top:0;height:396px;width:21px;background:url(assets/img/dollar.jpg) no-repeat;background-size:920px 396px;transform-origin:50% 50%}
+#bill b i{position:absolute;inset:0}
+#t5{position:absolute;left:104px;top:996px;font-family:MPGrot;font-weight:600;font-size:198px;line-height:.99;letter-spacing:-.035em;color:var(--cream);white-space:nowrap}
+#t5 .ln{display:block} #t5 span{display:inline-block}
+#red5{position:absolute;left:0;top:824px;width:1080px;text-align:center;font-family:MPTimesB;color:var(--redlit);white-space:nowrap;line-height:1}
+#red5 .l1{display:block;font-size:158px;letter-spacing:.02em} #red5 .l2{display:block;font-size:296px;letter-spacing:.01em;margin-top:-10px}
+#red5 span{display:inline-block}
+
+/* ---------- 6 ---------- */
+#s6{background:#f3e7cf url(assets/img/paper.jpg) repeat;background-size:1024px 1024px}
+#s6c{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:540px 930px;color:var(--ink)}
+#fr6{position:absolute;left:62px;top:150px;width:956px;height:1620px;border:1.5px solid rgba(23,18,15,.5)}
+#fr6b{position:absolute;left:74px;top:162px;width:932px;height:1596px;border:1px solid rgba(23,18,15,.22)}
+#q6{position:absolute;left:108px;top:580px;width:160px;height:132px}
+#p6{position:absolute;left:106px;top:744px;font-family:MPGrot;font-weight:500;font-size:110px;line-height:1.14;letter-spacing:-.03em;white-space:nowrap}
+#p6 .ln{display:block} #p6 .w{display:inline-block}
+#p6 .hl{position:relative;display:inline-block;padding:0 14px 0 12px;margin-left:-4px}
+#p6 .hlc{position:absolute;left:0;right:0;top:10px;bottom:6px;background:#141210;color:var(--cream);padding:0 14px 0 12px;overflow:hidden}
+#p6 .hlc>span{position:relative;top:-10px;display:block;line-height:1.14}
+#uw{display:inline-block;font-family:MPBrush;font-size:156px;letter-spacing:0;color:var(--red);line-height:1.1;padding:6px 30px 16px 6px;margin:2px 0 0 -6px}
+
+/* ---------- over everything ---------- */
+#bloom{position:absolute;left:0;top:0;width:800px;height:800px;margin:-400px 0 0 -400px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,250,236,1) 0,rgba(255,248,230,.96) 30%,rgba(255,246,226,.5) 62%,rgba(255,246,226,0) 100%)}
+#bloomflat{background:#fbf2de}
+#grain>div{background-repeat:repeat;background-size:512px 512px;mix-blend-mode:overlay;opacity:0}
+#fade{background:#000}
+#pre{position:absolute;left:0;top:0;width:2px;height:2px;overflow:hidden;opacity:.01}
+#pre img{width:2px;height:2px}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="14.8" data-width="1080" data-height="1920">
+<svg width="0" height="0" style="position:absolute"><defs>
+  <filter id="mb" x="-4%" y="-4%" width="108%" height="108%" color-interpolation-filters="sRGB"><feGaussianBlur id="mbg" stdDeviation="0 0"/></filter>
+  <linearGradient id="gold" gradientUnits="userSpaceOnUse" x1="0" x2="440" y1="0" y2="0"><stop offset="0" stop-color="#6d4b16"/><stop offset=".28" stop-color="#d9b25c"/><stop offset=".5" stop-color="#fff0b8"/><stop offset=".72" stop-color="#c99a45"/><stop offset="1" stop-color="#6d4b16"/></linearGradient>
+</defs></svg>
+
+<div id="dark" data-layout-ignore><div id="glowR"></div><div id="glowW"></div></div>
+
+<!-- 1: you don't need more orders -->
+<div class="sc" id="s1" data-layout-allow-overflow data-layout-allow-overlap data-layout-allow-occlusion><div id="s1c">
+  <div class="arc" id="a1" style="left:-430px;top:640px;width:1180px;height:1180px"></div>
+  <div class="arc" id="a2" style="left:400px;top:560px;width:1080px;height:1080px"></div>
+  <div class="arc" id="a3" style="left:-260px;top:1240px;width:1600px;height:1600px"></div>
+  <div id="floor1"></div>
+  <div class="obj" id="mag" style="left:257px;top:640px;width:566px;height:738px;transform-origin:50% 66%"><div class="tilt">
+    <img class="main" src="assets/img/magnet.webp" alt=""><div class="sweep" style="-webkit-mask-image:url(assets/img/magnet.webp);mask-image:url(assets/img/magnet.webp)"></div>
+    <img class="bl" src="assets/img/magnet_bloom.webp" data-w="997" data-h="1300" alt=""></div></div>
+  <div id="h1"><span class="w">YOU</span> <span class="w">DON'T</span> <span class="w r">NEED</span></div>
+  <div id="bar1w"><div id="bar1"><div id="bar1bg"></div><span id="bar1t">MORE ORDERS</span></div></div>
+  <img id="env" src="assets/img/envelopes_blur.webp" alt="">
+</div></div>
+
+<!-- 2: you need to return the calls you already got -->
+<div class="sc" id="s2" data-layout-allow-overflow data-layout-allow-overlap data-layout-allow-occlusion><div id="s2c">
+  <div class="chip" id="c1" data-layout-allow-occlusion style="left:100px;top:482px">CALLS</div>
+  <div class="chip" id="c3" style="left:150px;top:948px">NOTES</div>
+  <div class="obj" id="tel" style="left:257px;top:430px;width:566px;height:640px;transform-origin:50% 55%"><div class="tilt">
+    <img class="main" src="assets/img/telephone.webp" alt=""><div class="sweep" style="-webkit-mask-image:url(assets/img/telephone.webp);mask-image:url(assets/img/telephone.webp)"></div>
+    <img class="bl" src="assets/img/telephone_bloom.webp" data-w="1150" data-h="1300" alt=""></div></div>
+  <div class="chip" id="c2" style="left:742px;top:742px">TEXTS</div>
+  <div id="ans"></div>
+  <div id="sub2"><span>the</span> <span>calls</span> <span>you</span> <span>already</span> <span>got</span></div>
+  <svg id="orn" viewBox="0 0 440 56"><g fill="none" stroke="url(#gold)" stroke-width="3" stroke-linecap="round">
+    <path d="M6 28H168"/><path d="M272 28H434"/>
+    <path d="M168 28c14 0 18-14 30-14s14 10 8 16-16 2-14-6"/><path d="M272 28c-14 0-18-14-30-14s-14 10-8 16 16 2 14-6"/>
+    <path d="M168 28c14 0 18 14 30 14s14-10 8-16"/><path d="M272 28c-14 0-18 14-30 14s-14-10-8-16"/>
+    <path d="M40 28c8-8 20-8 28 0M40 28c8 8 20 8 28 0M372 28c8-8 20-8 28 0M372 28c8 8 20 8 28 0"/></g>
+    <path d="M220 12l12 16-12 16-12-16z" fill="url(#gold)"/><circle cx="6" cy="28" r="4" fill="#d9b25c"/><circle cx="434" cy="28" r="4" fill="#d9b25c"/></svg>
+</div>
+  <div class="shard" id="shL"></div><div class="shard" id="shR"></div>
+</div>
+
+<!-- 3 + 4: every day you wait, they find someone new / so be the one to ring back -->
+<div class="sc" id="w34" data-layout-allow-overflow data-layout-allow-overlap data-layout-allow-occlusion><div id="wb"><div id="wz"><div id="world">
+  <div id="gap"></div><div id="gapglow"></div>
+  <div class="obj" id="hg" style="left:428px;top:586px;width:344px;height:747px;transform-origin:50% 50%"><div class="tilt">
+    <img class="main" src="assets/img/hourglass.webp" alt=""><div class="sweep" style="-webkit-mask-image:url(assets/img/hourglass.webp);mask-image:url(assets/img/hourglass.webp)"></div>
+    <img class="bl" src="assets/img/hourglass_bloom.webp" data-w="691" data-h="1500" alt=""></div></div>
+  <div class="panel" id="pL"></div><div class="panel" id="pR"></div>
+  <div id="tL">
+    <svg class="q" id="qL" width="104" height="86" viewBox="0 0 132 108"><path d="M30 108C10 108 0 92 0 70 0 34 20 10 52 0l6 15C40 23 32 36 32 50c16 0 28 12 28 28 0 17-13 30-30 30z"/><path d="M102 108c-20 0-30-16-30-38 0-36 20-60 52-70l6 15c-18 8-26 21-26 35 16 0 28 12 28 28 0 17-13 30-30 30z"/></svg>
+    <span class="caps" style="color:var(--red);margin-top:18px"><span class="mask"><span id="w_every">EVERY</span></span> <span class="mask"><span id="w_hour">DAY</span></span></span>
+    <span class="caps"><span class="mask"><span id="w_you">YOU</span></span> <span class="mask"><span id="w_wait">WAIT</span></span></span>
+  </div>
+  <div id="tR">
+    <span class="it"><span class="mask" style="padding-bottom:22px;margin-bottom:-22px"><span id="w_they">they</span></span> <span class="mask" style="padding-bottom:22px;margin-bottom:-22px"><span id="w_call">find</span></span></span>
+    <span class="caps" style="color:var(--red)"><span class="mask"><span id="w_some">SOMEONE</span></span> <span class="mask"><span id="w_else">NEW</span></span></span>
+  </div>
+  <!-- poster marks on the paper: numbers, rules and triangles only -->
+  <div class="micro" data-layout-ignore id="m3a" style="left:-100px;top:330px;color:rgba(23,18,15,.62)">No. 03</div>
+  <div class="rules" data-n="4" data-w="150" data-seed="11" style="left:-100px;top:366px;color:rgba(23,18,15,.5)"></div>
+  <div class="rules" data-n="6" data-w="120" data-seed="12" style="left:-96px;top:1470px;color:rgba(23,18,15,.42)"></div>
+  <div class="tri" style="left:120px;top:1474px;color:rgba(23,18,15,.5)"></div><div class="tri" style="left:150px;top:1474px;color:rgba(179,18,31,.75)"></div>
+  <div class="micro" data-layout-ignore style="left:1010px;top:330px;color:rgba(23,18,15,.62)">Plate III</div>
+  <div class="rules" data-n="5" data-w="170" data-seed="13" style="left:1010px;top:366px;color:rgba(23,18,15,.46)"></div>
+  <div class="tri" style="left:1010px;top:1330px;color:rgba(23,18,15,.5)"></div><div class="tri" style="left:1040px;top:1330px;color:rgba(23,18,15,.5)"></div><div class="tri" style="left:1070px;top:1330px;color:rgba(179,18,31,.75)"></div>
+  <div class="rules" data-n="5" data-w="140" data-seed="14" style="left:1010px;top:1480px;color:rgba(23,18,15,.42)"></div>
+
+  <div id="s4">
+    <div id="band"></div><div id="oshape"></div>
+    <div class="micro" data-layout-ignore style="left:414px;top:288px;color:rgba(23,18,15,.5)">No. 04 &nbsp;·&nbsp; Plate IV</div>
+    <img id="lilA" src="assets/img/lilies_soft.webp" alt="">
+    <div id="fsh"></div>
+    <div class="obj" id="fb" style="transform-origin:50% 50%"><div class="tilt">
+      <img class="main" src="assets/img/framed-bust.webp" alt=""><div class="sweep" style="-webkit-mask-image:url(assets/img/framed-bust.webp);mask-image:url(assets/img/framed-bust.webp)"></div>
+      <img class="bl" src="assets/img/framed-bust_bloom.webp" data-w="1296" data-h="1500" alt=""></div></div>
+    <div id="cb">ring back</div>
+    <div id="lead4"><span>So</span> <span>be</span> <span>the</span> <span>one</span> <span>to</span></div>
+    <div id="lab4"><b>RING BACK FIRST</b><p>Every day you wait,<br>they find someone new.</p></div>
+    <img id="lilB" src="assets/img/lilies_blur.webp" alt="">
+  </div>
+</div></div></div><div id="vigp" data-layout-ignore></div></div>
+
+<div id="crim" data-layout-ignore></div>
+
+<!-- 5: and turn that ring into a sale -->
+<div class="sc" id="s5" data-layout-allow-overflow data-layout-allow-overlap data-layout-allow-occlusion>
+  <div id="glow5"></div>
+  <div class="micro" data-layout-ignore id="m5" style="left:0;top:286px;width:1080px;text-align:center;color:rgba(243,231,207,.36)">No. 05 &nbsp;▲&nbsp; Plate V</div>
+  <div id="billw"><div id="bill"></div></div>
+  <div id="red5"><span class="l1"><span>INTO</span> <span>A</span></span><span class="l2"><span>SALE</span></span></div>
+  <div id="t5"><span class="ln"><span>turn</span> <span>that</span></span><span class="ln"><span>ring.</span></span></div>
+</div>
+
+<div id="dust" data-layout-ignore></div>
+<div id="vig" data-layout-ignore></div>
+
+<!-- 6: because the first shop to answer usually wins -->
+<div class="sc" id="s6" data-layout-allow-overflow data-layout-allow-overlap data-layout-allow-occlusion><div id="s6c">
+  <div id="fr6"></div><div id="fr6b"></div>
+  <div class="micro" data-layout-ignore style="left:108px;top:196px;color:rgba(23,18,15,.6)">No. 06</div>
+  <div class="tri" style="left:372px;top:198px;color:rgba(179,18,31,.8)"></div>
+  <div class="micro" data-layout-ignore style="left:506px;top:196px;color:rgba(23,18,15,.6)">Plate VI</div>
+  <div class="micro" data-layout-ignore style="left:836px;top:196px;color:rgba(23,18,15,.6)">Fig. 6</div>
+  <div class="rules" data-n="1" data-w="864" data-seed="1" style="left:108px;top:236px;color:rgba(23,18,15,.5)"></div>
+  <div class="micro" data-layout-ignore style="left:108px;top:1502px;color:rgba(23,18,15,.74);font-family:MPTimesI;text-transform:none;letter-spacing:.01em;font-size:30px;border-bottom:1.5px solid rgba(23,18,15,.6);padding-bottom:3px">The first shop to answer</div>
+  <div class="rules" data-n="6" data-w="150" data-seed="21" style="left:520px;top:1500px;color:rgba(23,18,15,.42)"></div>
+  <div class="rules" data-n="4" data-w="110" data-seed="22" style="left:720px;top:1500px;color:rgba(23,18,15,.42)"></div>
+  <div class="tri" style="left:108px;top:1648px;color:rgba(23,18,15,.55)"></div><div class="tri" style="left:138px;top:1648px;color:rgba(23,18,15,.55)"></div><div class="tri" style="left:168px;top:1648px;color:rgba(179,18,31,.8)"></div>
+  <div class="rules" data-n="1" data-w="864" data-seed="2" style="left:108px;top:1700px;color:rgba(23,18,15,.5)"></div>
+  <svg class="q" id="q6" viewBox="0 0 132 108"><path d="M30 108C10 108 0 92 0 70 0 34 20 10 52 0l6 15C40 23 32 36 32 50c16 0 28 12 28 28 0 17-13 30-30 30z"/><path d="M102 108c-20 0-30-16-30-38 0-36 20-60 52-70l6 15c-18 8-26 21-26 35 16 0 28 12 28 28 0 17-13 30-30 30z"/></svg>
+  <div id="p6">
+    <span class="ln"><span class="w">Because</span> <span class="w">the</span> <span class="w">first</span></span>
+    <span class="ln"><span class="w">shop</span> <span class="hl"><span class="w">to</span> <span class="w">answer</span><span class="hlc" id="hlc" data-layout-ignore><span>to answer</span></span></span></span>
+    <span class="ln"><span id="uw">usually wins.</span></span>
+  </div>
+</div></div>
+
+<div id="bloomflat" data-layout-ignore></div><div id="bloom" data-layout-ignore></div>
+<div id="grain" data-layout-ignore></div>
+<div id="fade" data-layout-ignore></div>
+<div id="pre" aria-hidden="true"><img src="assets/img/paper.jpg" alt=""><img src="assets/img/dollar.jpg" alt=""><img src="assets/img/grain0.png" alt=""><img src="assets/img/grain1.png" alt=""><img src="assets/img/grain2.png" alt=""><img src="assets/img/grain3.png" alt=""><img src="assets/img/grain4.png" alt=""><img src="assets/img/grain5.png" alt=""></div>
+
+<!--AUDIO--><!--/AUDIO-->
+</div>
+<script>
+(function () {
+"use strict";
+const $root = document.getElementById("root");
+// Everything on screen is a pure function of timeline time t: no timers, no unseeded random, nothing that plays by itself.
+const END = +$root.dataset.duration, SUB = 1 / 120, PI = Math.PI;
+const $ = (s) => document.querySelector(s), $$ = (s) => Array.from(document.querySelectorAll(s));
+const cl = (x, a, b) => Math.min(b === undefined ? 1 : b, Math.max(a === undefined ? 0 : a, x));
+const seg = (t, a, b) => cl((t - a) / (b - a)), lerp = (a, b, p) => a + (b - a) * p;
+const eo = (p) => 1 - Math.pow(1 - p, 3), eo4 = (p) => 1 - Math.pow(1 - p, 4), ei = (p) => p * p * p, ei2 = (p) => p * p, sm = (p) => p * p * (3 - 2 * p);
+// one camera move: leaves on a fast exponential, fastest at c, settles on a slower one. It never stops dead.
+const step = (t, c, settle, leave) => { const X = settle / (settle + leave), d = t - c; return d < 0 ? X * Math.exp(leave * d) : 1 - (1 - X) * Math.exp(-settle * d); };
+function rng(a) { return () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let x = Math.imul(a ^ (a >>> 15), 1 | a); x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x; return ((x ^ (x >>> 14)) >>> 0) / 4294967296; }; }
+const st = (e) => e.style, f2 = (x) => x.toFixed(2);
+const show = (e, on) => { const v = on ? "visible" : "hidden"; if (e.style.visibility !== v) e.style.visibility = v; };
+const blur = (e, px, extra) => { e.style.filter = px > 0.25 ? `blur(${f2(px)}px)${extra || ""}` : (extra ? extra.trim() : "none"); };
+
+// ---------- build the repeated bits ----------
+$$(".bl").forEach((b) => { const w = +b.dataset.w, h = +b.dataset.h, p = 132; b.style.left = (-p / w * 100) + "%"; b.style.top = (-p / h * 100) + "%"; b.style.width = ((w + 2 * p) / w * 100) + "%"; b.style.height = ((h + 2 * p) / h * 100) + "%"; });
+$$(".rules").forEach((el) => { const R = rng(+el.dataset.seed), w = +el.dataset.w, n = +el.dataset.n; for (let i = 0; i < n; i++) { const d = document.createElement("i"); d.style.cssText = `display:block;height:2px;margin:0 0 7px;background:currentColor;width:${n === 1 ? w : Math.round((0.4 + 0.6 * R()) * w)}px`; el.appendChild(d); } });
+function letters(el) { const t = el.textContent; el.textContent = ""; return Array.from(t).map((c) => { const s = document.createElement("span"); s.textContent = c; s.style.whiteSpace = "pre"; el.appendChild(s); return s; }); }
+// grain: six stills, one per finished frame
+const GR = []; for (let i = 0; i < 6; i++) { const d = document.createElement("div"); d.style.backgroundImage = `url(assets/img/grain${i}.png)`; $("#grain").appendChild(d); GR.push(d); }
+// dust motes
+const DR = rng(77), DUST = [];
+for (let i = 0; i < 44; i++) { const big = i < 9, e = document.createElement("i"), s = big ? 26 + 44 * DR() : 3 + 7 * DR(); e.style.width = e.style.height = s + "px"; $("#dust").appendChild(e);
+  DUST.push({ e, x: DR() * 1080, y: DR() * 1920, vx: (DR() - 0.5) * 16, vy: 8 + 22 * DR(), ph: DR() * 6.28, w: 0.5 + DR(), a: big ? 0.05 + 0.07 * DR() : 0.25 + 0.55 * DR(), s }); }
+// the dollar: vertical strips on a travelling wave
+const NB = 46, BW = 920 / NB, BILL = [];
+for (let i = 0; i < NB; i++) { const b = document.createElement("b"), sh = document.createElement("i"); b.style.left = (i * BW) + "px"; b.style.backgroundPosition = `${-i * BW}px 0`; b.appendChild(sh); $("#bill").appendChild(b); BILL.push({ b, sh, x: (i + 0.5) * BW }); }
+// the big word of scene 2: four horizontal slices of the same word
+const SL = []; for (let i = 0; i < 4; i++) { const d = document.createElement("div"); d.className = "sl"; d.textContent = "return"; d.style.clipPath = `inset(${i * 25 - (i ? 0.4 : 0)}% 0 ${75 - i * 25 - (i < 3 ? 0.4 : 0)}% 0)`; $("#ans").appendChild(d); SL.push(d); }
+const BARL = letters($("#bar1t")), CBL = letters($("#cb"));
+$("#s4").style.left = "1900px"; $("#s4").style.top = "600px"; $("#s4").style.transform = "rotate(9deg)";      // scene 4 lies further along the same paper, turned 9 degrees (CX4 - 540, CY4 - 960, PHI)
+
+// ---------- elements ----------
+const S1 = $("#s1"), S2 = $("#s2"), W34 = $("#w34"), S5 = $("#s5"), S6 = $("#s6");
+const E = {}; ["glowR", "glowW", "s1c", "mag", "h1", "bar1w", "bar1bg", "env", "a1", "a2", "a3", "floor1", "s2c", "tel", "c1", "c2", "c3", "shL", "shR", "ans", "orn", "wb", "wz", "world", "hg", "pL", "pR", "qL", "s4", "fb", "fsh", "lilA", "lilB", "band", "oshape", "lead4", "lab4", "crim", "billw", "t5", "red5", "glow5", "m5", "dust", "vig", "s6c", "q6", "hlc", "uw", "bloom", "bloomflat", "fade", "vigp", "mbg"].forEach((k) => (E[k] = document.getElementById(k)));
+const H1W = $$("#h1 .w"), SUBW = $$("#sub2 span"), LEADW = $$("#lead4 span"), T5W = $$("#t5 .ln > span"), R5W = $$("#red5 .l1 > span, #red5 .l2 > span"), P6W = $$("#p6 .w");
+const tilt = (id) => E[id].querySelector(".tilt"), sweep = (id) => E[id].querySelector(".sweep"), bl = (id) => E[id].querySelector(".bl");
+// a gold object is never still: a slow 3D sway, a breathing bloom, and one pass of light
+function gold(id, t, ph, ry0, ry1, sw0, sw1) {
+  const ry = lerp(ry0, ry1, sm(seg(t, sw0 - 0.8, sw1 + 1.2))) + 1.6 * Math.sin(0.9 * t + ph), rx = 2.2 * Math.sin(0.7 * t + ph * 1.7), y = 5 * Math.sin(1.1 * t + ph);
+  st(tilt(id)).transform = `perspective(1500px) translateY(${f2(y)}px) rotateY(${f2(ry)}deg) rotateX(${f2(rx)}deg)`;
+  const s = seg(t, sw0, sw1); st(sweep(id)).backgroundPosition = `${f2(108 - 116 * sm(s))}% 0`;
+  st(bl(id)).opacity = f2(0.42 + 0.12 * Math.sin(1.7 * t + ph) + 0.22 * Math.sin(PI * s));
+}
+// a word that rises out of a mask on the word it is said
+function rise(id, t, w, d) { const q = eo4(seg(t, w - 0.05, w - 0.05 + (d || 0.5))); st(document.getElementById(id)).transform = `translateY(${f2(108 * (1 - q))}%)`; }
+
+// ---------- the voice: when each spoken word starts, in seconds (tools/make.py writes this line from times.json) ----------
+const V = {};/*TIMES*/
+// the five changes, each tied to the words around it
+const T12 = V.you2 - 0.28, T23 = V.every - 0.42, PAN = V.they - 0.08, T34 = V.so - 0.26, T45 = V.turn - 0.22, T56 = V.because - 0.18;
+const CX4 = 2440, CY4 = 1560, PHI = 9;
+
+// ================= 1 =================
+function scene1(t) {
+  const on = t < T12 + 0.3; show(S1, on); if (!on) return;
+  const P = (u) => ei(seg(u, T12 - 0.32, T12 + 0.14)), p = P(t), dp = P(t + SUB) - p;     // the push through the magnet's arch (dp: its speed per master frame, for the smear)
+  const ms = 1 + 8 * p, hs = 1 + 1.9 * p, mblur = Math.max(22 * p, 4 * dp / ms * Math.min(540 / ms, 280)), hblur = Math.max(16 * p, 565 * dp / hs);
+  const pull = 1 + 0.2 * (1 - eo4(seg(t, -0.2, 1.15))) + 0.014 * t;               // opens close on the gold and pulls back
+  st(E.s1c).transform = `scale(${pull.toFixed(4)})`;
+  st(E.mag).transform = `translateY(${f2(-70 * p)}px) scale(${(1 + 8 * p).toFixed(4)})`; st(E.mag).opacity = f2(1 - seg(p, 0.28, 0.8)); blur(E.mag, mblur);
+  gold("mag", t, 0.4, -13, 9, 0.35, 1.45);
+  st(E.floor1).opacity = f2(1 - seg(p, 0, 0.4));
+  [E.a1, E.a2, E.a3].forEach((a, i) => { st(a).transform = `translate(${f2((i - 1) * 60 * p + 6 * Math.sin(0.5 * t + i))}px,${f2(8 * Math.sin(0.4 * t + 2 * i) + 240 * p * (i === 2 ? 1 : -0.3))}px) scale(${(1 + 0.02 * t + 1.6 * p).toFixed(4)})`; st(a).opacity = f2(0.9 * (1 - seg(p, 0.03, 0.4))); });
+  // headline: each word lands out of a blur on the word
+  const ws = [V.you - 0.22, V.dont, V.need];
+  H1W.forEach((w, i) => { const q = seg(t, ws[i] - 0.05, ws[i] + 0.34), e = eo4(q); st(w).opacity = f2(sm(seg(q, 0, 0.55))); st(w).transform = `translateY(${f2(26 * (1 - e))}px) scale(${(1.2 - 0.2 * e).toFixed(4)})`; blur(w, 15 * (1 - e)); });
+  st(E.h1).transform = `translateY(${f2(-560 * p)}px) scale(${(1 + 1.9 * p).toFixed(4)})`; st(E.h1).opacity = f2(1 - seg(p, 0.05, 0.5)); blur(E.h1, hblur);
+  // the red bar wipes in, then types
+  st(E.bar1bg).transform = `scaleX(${eo4(seg(t, V.more - 0.18, V.more + 0.16)).toFixed(4)})`;
+  const times = [0, 1, 2, 3].map((i) => V.more + 0.05 * i).concat([V.more + 0.2]).concat([0, 1, 2, 3, 4, 5].map((i) => V.orders + 0.052 * i));
+  let last = -1; BARL.forEach((s, i) => { const o = t >= times[i] ? 1 : 0; if (o) last = i; st(s).opacity = o; });
+  BARL.forEach((s, i) => { st(s).borderRightColor = i === last && t < V.orders + 0.62 ? "rgba(248,238,218,.9)" : "transparent"; });
+  st(E.bar1w).transform = `translateY(${f2(-470 * p)}px) scale(${(1 + 1.9 * p).toFixed(4)})`; st(E.bar1w).opacity = f2(1 - seg(p, 0.05, 0.5)); blur(E.bar1w, hblur);
+  // foreground pile: nearest the lens, so it leaves first and fastest
+  const pe = ei2(seg(t, T12 - 0.36, T12 + 0.0));
+  st(E.env).transform = `translate(${f2(-14 * t - 760 * pe)}px,${f2(5 * Math.sin(0.8 * t) + 700 * pe + 60 * (1 - eo4(seg(t, -0.2, 1.1))))}px) scale(${(1 + 0.012 * t + 1.5 * pe).toFixed(4)}) rotate(${f2(-2 + 0.6 * t)}deg)`;
+  st(E.env).opacity = f2(1 - seg(pe, 0.45, 0.95));
+}
+
+// ================= 2 =================
+function scene2(t) {
+  const on = t > T12 - 0.14 && t < T23 + 0.04; show(S2, on); if (!on) return;
+  const a = seg(t, T12 - 0.1, T12 + 0.62), e = eo4(a), out = ei2(seg(t, T23 - 0.36, T23 + 0.04));
+  st(E.s2c).transform = `scale(${(1 + 0.011 * (t - T12) + 0.1 * out).toFixed(4)})`;
+  // the telephone comes up out of the dark: small and soft, then sharp
+  st(E.tel).transform = `translateY(${f2(70 * (1 - e))}px) scale(${lerp(0.46, 1, e).toFixed(4)})`; st(E.tel).opacity = f2(sm(seg(a, 0.02, 0.5)));
+  blur(E.tel, 24 * Math.pow(1 - e, 1.4), ` brightness(${f2(lerp(0.35, 1, sm(seg(a, 0.05, 0.7))) + 0.5 * out)})`);
+  gold("tel", t, 1.3, 9, -8, T12 + 0.63, T12 + 1.68);
+  [["c1", T12 + 0.28, -46, 0.9], ["c2", T12 + 0.44, 46, 2.1], ["c3", T12 + 0.6, -46, 3.4]].forEach(([id, t0, dx, ph]) => { const q = eo4(seg(t, t0, t0 + 0.55));
+    st(E[id]).opacity = f2(sm(seg(t, t0, t0 + 0.3))); st(E[id]).transform = `translate(${f2(dx * (1 - q) + 5 * Math.sin(0.9 * t + ph))}px,${f2(7 * Math.sin(1.2 * t + ph))}px)`; });
+  const sl = eo4(seg(t, T12 + 0.1, T12 + 0.78)), sr = eo4(seg(t, T12 + 0.2, T12 + 0.88));
+  st(E.shL).transform = `translate(${f2(-210 * (1 - sl) - 60 * out)}px,${f2(8 * Math.sin(0.8 * t))}px)`; st(E.shR).transform = `translate(${f2(210 * (1 - sr) + 60 * out)}px,${f2(-8 * Math.sin(0.8 * t + 1))}px)`;
+  // the big word: four slices slide together, and the lean settles upright
+  SL.forEach((d, i) => { const t0 = V.ret - 0.07 + 0.04 * i, q = eo4(seg(t, t0, t0 + 0.52)); st(d).transform = `translateX(${f2((i % 2 ? 1 : -1) * (200 - 30 * i) * (1 - q))}px)`; st(d).opacity = f2(sm(seg(t, t0, t0 + 0.16))); });
+  st(E.ans).transform = `skewX(${f2(-15 * (1 - eo(seg(t, V.ret + 0.08, V.ret + 0.85))))}deg) scale(${(1.05 - 0.05 * eo(seg(t, V.ret, V.ret + 0.8))).toFixed(4)})`;
+  const sw = [V.theA, V.calls, V.youB, V.already, V.got];
+  SUBW.forEach((w, i) => { const q = eo(seg(t, sw[i] - 0.05, sw[i] + 0.32)); st(w).opacity = f2(0.92 * q); st(w).transform = `translateY(${f2(16 * (1 - q))}px)`; blur(w, 6 * (1 - q)); });
+  const oq = eo4(seg(t, T12 + 0.58, T12 + 1.38)); st(E.orn).opacity = f2(oq); st(E.orn).transform = `scaleX(${lerp(0.5, 1, oq).toFixed(4)})`;
+}
+
+// ================= 3 + 4: the paper world =================
+function cam(t) {
+  const p1 = step(t, PAN, 9, 16), p2 = step(t, T34, 6.2, 12.5), drift = 13 * (t - T23 - 0.7);
+  return { cx: 330 + 600 * p1 + (CX4 - 930) * p2 + drift * (1 - p2) + 6 * (t - T34 - 0.78) * p2, cy: 960 + (CY4 - 960) * p2, rot: PHI * p2,
+    z: (1 + 0.1 * (1 - eo(seg(t, T23, T23 + 0.9)))) * (1 - 0.5 * p2 * (1 - p2)) * (1 + 0.006 * (t - T23 - 0.5)), p1, p2 };
+}
+function world(t) {
+  const on = t > T23 - 0.03 && t < T45 + 0.26; show(W34, on); if (!on) return;
+  const c = cam(t), c2 = cam(t + SUB);
+  st(E.world).transform = `translate(540px,960px) scale(${c.z.toFixed(5)}) rotate(${(-c.rot).toFixed(4)}deg) translate(${(-c.cx).toFixed(2)}px,${(-c.cy).toFixed(2)}px)`;
+  const PZ = (u) => ei(seg(u, T45 - 0.26, T45 + 0.22)), pz = PZ(t), zs = ((1 + 6.5 * PZ(t + SUB)) / (1 + 6.5 * pz) - 1) * 230;
+  const vx = Math.abs(c2.cx - c.cx) * c.z * 0.5 + zs, vy = Math.abs(c2.cy - c.cy) * c.z * 0.5 + Math.abs(c2.rot - c.rot) * 9 + zs * 1.4;       // smear the gaps between master frames
+  if (vx + vy > 1.5) { E.mbg.setAttribute("stdDeviation", f2(vx) + " " + f2(vy)); st(E.wb).filter = "url(#mb)"; } else st(E.wb).filter = "none";
+  // the push into the painting's crimson
+  st(E.wz).transform = `scale(${(1 + 6.5 * pz).toFixed(4)})`;
+  // 3: the panels close on the hourglass as the bloom clears
+  const op = 1 - eo4(seg(t, T23 - 0.02, T23 + 0.85));
+  st(E.pL).transform = `translateX(${f2(-250 * op)}px)`; st(E.pR).transform = `translateX(${f2(250 * op)}px)`;
+  st(E.hg).transform = `translate(${f2((c.cx - 600) * 0.035)}px,${f2(6 * Math.sin(0.9 * t))}px) scale(${(1.1 - 0.1 * eo(seg(t, T23, T23 + 1.2)) + 0.012 * (t - T23 - 0.5)).toFixed(4)})`;
+  gold("hg", t, 2.2, -7, 7, T23 + 0.5, PAN + 0.2);
+  $("#tL").style.opacity = f2(1 - sm(seg(t, PAN - 0.02, PAN + 0.14)));          // the left lines leave with the slide, so no half letter sits at the frame edge after it
+  const ql = eo4(seg(t, V.every - 0.2, V.every + 0.3)); st(E.qL).opacity = f2(ql); st(E.qL).transform = `translateY(${f2(18 * (1 - ql))}px) scale(${lerp(0.8, 1, ql).toFixed(4)})`;
+  rise("w_every", t, V.every); rise("w_hour", t, V.day); rise("w_you", t, V.youC); rise("w_wait", t, V.wait);
+  rise("w_they", t, V.they); rise("w_call", t, V.find); rise("w_some", t, V.someone); rise("w_else", t, V.new_);
+  // 4: layers land at their own depth
+  const far = 1 - c.p2, L = eo4(seg(t, T34 - 0.1, T34 + 0.9));
+  st(E.band).transform = `translate(${f2(-120 * far)}px,${f2(40 * far)}px) rotate(-17deg)`;
+  st(E.band).opacity = f2(sm(seg(t, T34 - 0.34, T34 + 0.06)));                 // the band stays out of the scene-3 framing
+  st(E.oshape).transform = `translate(${f2(160 * far + 3 * Math.sin(0.8 * t))}px,${f2(-60 * far)}px) rotate(${f2(6 + 1.2 * Math.sin(0.6 * t))}deg)`;
+  const fx = 150 * far, fy = 70 * far, fr = 11 + 9 * far + 0.5 * Math.sin(0.9 * t);
+  st(E.fb).transform = `translate(${f2(fx)}px,${f2(fy)}px) rotate(${f2(fr)}deg) scale(${(1 + 0.008 * (t - T34 - 0.18)).toFixed(4)})`; st(E.fsh).transform = `translate(${f2(fx)}px,${f2(fy)}px) rotate(${f2(fr)}deg)`;
+  gold("fb", t, 3.1, -5, 5, T34 + 0.33, T34 + 1.33);
+  st(E.lilA).transform = `translate(${f2(-90 * far + 4 * Math.sin(0.7 * t))}px,${f2(-50 * far + 3 * Math.sin(0.9 * t))}px) rotate(${f2(-24 + 6 * far + 0.8 * Math.sin(0.8 * t))}deg)`;
+  st(E.lilB).transform = `translate(${f2(420 * far + 8 * Math.sin(0.6 * t + 1) + 500 * pz)}px,${f2(300 * far + 5 * Math.sin(0.8 * t) + 400 * pz)}px) rotate(${f2(28 + 1.2 * Math.sin(0.7 * t))}deg) scale(${(1 + 0.02 * (t - T34 - 0.18)).toFixed(4)})`;
+  const lw = [V.so, V.be, V.theB, V.oneA, V.to];
+  LEADW.forEach((w, i) => { const q = eo(seg(t, lw[i] - 0.06, lw[i] + 0.28)); st(w).opacity = f2(q); st(w).transform = `translateY(${f2(14 * (1 - q))}px)`; });
+  // "ring back" types in letter by letter on the two words
+  const ct = [0, 1, 2, 3].map((i) => V.ring - 0.02 + 0.042 * i).concat([V.back - 0.03]).concat([0, 1, 2, 3].map((i) => V.back - 0.02 + 0.045 * i));
+  CBL.forEach((s, i) => { const q = eo4(seg(t, ct[i], ct[i] + 0.2)); st(s).opacity = f2(seg(t, ct[i], ct[i] + 0.05)); st(s).transform = `translateY(${f2(22 * (1 - q))}px)`; });
+  const lq = eo(seg(t, T34 + 0.3, T34 + 0.9)); st(E.lab4).opacity = f2(lq); st(E.lab4).transform = `translateX(${f2(24 * (1 - lq))}px)`;
+  st(E.vigp).opacity = f2(1 - pz);
+}
+
+// ================= 5 =================
+function scene5(t) {
+  const on = t > T45 - 0.12 && t < T56 + 0.04; show(S5, on);
+  // the crimson of the painting fills the frame, then goes to black
+  const co = sm(seg(t, T45 - 0.16, T45 + 0.16)), k = sm(seg(t, T45 + 0.1, T45 + 0.5));
+  st(E.crim).opacity = t < T56 + 0.04 ? f2(co) : 0; st(E.crim).backgroundColor = `rgb(${Math.round(lerp(64, 11, k))},${Math.round(lerp(18, 9, k))},${Math.round(lerp(14, 8, k))})`;
+  if (!on) return;
+  const a = seg(t, T45 + 0.02, T45 + 0.78), e = eo4(a), out = ei2(seg(t, T56 - 0.3, T56 + 0.04));
+  st(E.glow5).opacity = f2(sm(seg(t, T45 + 0.2, T45 + 0.9))); st(E.m5).opacity = f2(sm(seg(t, T45 + 0.5, T45 + 1.1)));
+  st(E.billw).transform = `perspective(1400px) translateY(${f2(60 * (1 - e) + 6 * Math.sin(0.9 * t))}px) scale(${(lerp(0.46, 0.93, e) + 0.012 * (t - T45) + 0.08 * out).toFixed(4)}) rotateX(${f2(8 + 2 * Math.sin(0.7 * t))}deg) rotateZ(${f2(-5 + 0.8 * Math.sin(0.5 * t))}deg)`;
+  st(E.billw).opacity = f2(sm(seg(a, 0.02, 0.45))); blur(E.billw, 20 * Math.pow(1 - e, 1.4));
+  BILL.forEach((o) => { const x = o.x, ph1 = 2 * PI * x / 640 - 2.7 * t, ph2 = 2 * PI * x / 290 - 4.3 * t + 1, y = 30 * Math.sin(ph1) + 9 * Math.sin(ph2), sl = 30 * (2 * PI / 640) * Math.cos(ph1) + 9 * (2 * PI / 290) * Math.cos(ph2);
+    st(o.b).transform = `translateY(${f2(y)}px) skewY(${f2(Math.atan(sl) * 180 / PI)}deg) scaleY(${(1 - 0.06 * sl * sl).toFixed(4)})`;
+    const s = -sl * 1.55; st(o.sh).backgroundColor = s > 0 ? `rgba(255,252,240,${f2(Math.min(0.34, s * 0.6))})` : `rgba(0,0,0,${f2(Math.min(0.62, -s * 1.15))})`; });
+  // the cream line lands word by word from below
+  const tw = [V.turn, V.that, V.ringB], soft = sm(seg(t, V.into - 0.1, V.into + 0.7));
+  T5W.forEach((w, i) => { const q = eo4(seg(t, tw[i] - 0.07, tw[i] + 0.42)); st(w).opacity = f2(sm(seg(t, tw[i] - 0.07, tw[i] + 0.12))); st(w).transform = `translateY(${f2(120 * (1 - q))}px)`; blur(w, 10 * (1 - q)); });
+  st(E.t5).opacity = f2(1 - 0.7 * soft); blur(E.t5, 13 * soft); st(E.t5).transform = `translateY(${f2(30 * soft)}px) scale(${(1 - 0.03 * soft + 0.006 * (t - T45)).toFixed(4)})`;
+  // INTO A SALE rises behind it
+  const rw = [V.into, V.a, V.sale];
+  R5W.forEach((w, i) => { const q = eo4(seg(t, rw[i] - 0.08, rw[i] + 0.5)); st(w).opacity = f2(sm(seg(t, rw[i] - 0.08, rw[i] + 0.16))); st(w).transform = `translateY(${f2((i === 2 ? 150 : 100) * (1 - q))}px)`; blur(w, 8 * (1 - q)); });
+  st(E.red5).transform = `scale(${(1 + 0.012 * (t - V.into) + 0.1 * out).toFixed(4)})`;
+}
+
+// ================= 6 =================
+function scene6(t) {
+  const on = t > T56 - 0.03; show(S6, on); if (!on) return;
+  st(E.s6c).transform = `scale(${(1.07 - 0.07 * eo(seg(t, T56, T56 + 1.1)) + 0.0045 * (t - T56)).toFixed(5)})`;
+  const qq = eo4(seg(t, V.because - 0.22, V.because + 0.3)); st(E.q6).opacity = f2(qq); st(E.q6).transform = `translateY(${f2(20 * (1 - qq))}px)`;
+  const pw = [V.because, V.theC, V.firstB, V.shop, V.toB, V.answer];
+  P6W.forEach((w, i) => { const q = eo(seg(t, pw[i] - 0.06, pw[i] + 0.3)), ink = sm(seg(t, pw[i] + 0.02, pw[i] + 0.4)); st(w).opacity = f2(q * lerp(0.42, 1, ink)); st(w).transform = `translateY(${f2(16 * (1 - q))}px)`; });
+  st(E.hlc).clipPath = `inset(0 ${f2(100 * (1 - eo(seg(t, V.toB - 0.02, V.answer + 0.42))))}% 0 0)`;
+  const wr = seg(t, V.usually - 0.03, V.usually + 0.34) * 0.585 + seg(t, V.wins - 0.02, V.wins + 0.36) * 0.415;         // the brush writes on, word by word
+  st(E.uw).clipPath = `inset(-10% ${f2(100 * (1 - wr) - 1)}% -10% -2%)`; st(E.uw).transform = `rotate(-3deg) translateY(${f2(6 * (1 - sm(wr)))}px)`;
+}
+
+// ---------- light, grain, dust ----------
+function bloom(t) {
+  let o = 0, f = 0, s = 0, x = 540, y = 760;
+  [[T23, 540, 760], [T56, 540, 1120]].forEach(([c, bx, by]) => { if (t > c - 0.36 && t < c + 0.5) { const g = ei2(seg(t, c - 0.34, c)), fd = 1 - sm(seg(t, c + 0.02, c + 0.46)); x = bx; y = by; s = 0.12 + 7.2 * g;
+    o = t < c ? sm(seg(g, 0, 0.22)) : fd; f = t < c ? seg(g, 0.5, 1) : fd; } });
+  st(E.bloom).opacity = f2(o); st(E.bloomflat).opacity = f2(f);
+  if (o > 0) st(E.bloom).transform = `translate(${x}px,${y}px) scale(${s.toFixed(4)})`;
+}
+function common(t) {
+  const n = Math.floor(t * 30 + 0.001), g = n % 6; GR.forEach((d, i) => { st(d).opacity = i === g ? 0.5 : 0; if (i === g) st(d).backgroundPosition = `${(n * 197) % 512}px ${(n * 331) % 512}px`; });
+  const d12 = 1 - sm(seg(t, T23 - 0.34, T23 - 0.04)), d5 = seg(t, T45 - 0.05, T45 + 0.2) * (1 - seg(t, T56 - 0.02, T56 + 0.04)), dk = Math.max(t < T23 + 0.05 ? d12 : 0, d5);
+  st(E.glowR).opacity = f2(1 - sm(seg(t, T12 - 0.3, T12 + 0.1))); st(E.glowW).opacity = f2(sm(seg(t, T12 - 0.12, T12 + 0.55)) * d12);
+  st(E.vig).opacity = f2(dk); st(E.dust).opacity = f2(dk * (0.8 - 0.3 * seg(t, T45, T45 + 0.4)));
+  if (dk > 0) DUST.forEach((m) => { const x = (((m.x + m.vx * t + 26 * Math.sin(0.35 * t + m.ph)) % 1080) + 1080) % 1080, y = (((m.y - m.vy * t) % 1920) + 1920) % 1920;
+    st(m.e).transform = `translate(${f2(x - m.s / 2)}px,${f2(y - m.s / 2)}px)`; st(m.e).opacity = f2(m.a * (0.55 + 0.45 * Math.sin(m.w * t + m.ph * 2))); });
+  st(E.fade).opacity = f2(sm(seg(t, END - 0.44, END - 0.03)));
+}
+function frame(t) { scene1(t); scene2(t); world(t); scene5(t); scene6(t); bloom(t); common(t); }
+
+const tl = gsap.timeline({ paused: true }), o = { _p: 0 };
+Object.defineProperty(o, "p", { get() { return this._p; }, set(v) { this._p = v; frame(v * END); } });
+frame(0); tl.fromTo(o, { p: 0 }, { p: 1, duration: END, ease: "none", immediateRender: false }, 0); tl.set({}, {}, END);
+window.__timelines = window.__timelines || {}; window.__timelines["main"] = tl;
+})();
+</script></body></html>

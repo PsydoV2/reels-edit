@@ -1,0 +1,193 @@
+<template>
+  <style>
+    /* CLEAN EXPLAINER ENGINE: grey-page explainer. The narration builds word by word under one floating object at a
+       time. docs/style.md has the look, docs/kit.md every function. Scene files are pasted in at SCENES, in name order. */
+    #root { position: absolute; inset: 0; overflow: hidden; background: #e5e5e5; }
+    #f-all { position: absolute; inset: 0; overflow: hidden; color: var(--ink); font-family: "{{FONT_TEXT}}", sans-serif; --ink: #2b2b2b; --ground: #e5e5e5; }
+    #f-all div, #f-all span, #f-all i, #f-all b, #f-all u { box-sizing: border-box; }
+    .abs { position: absolute; }
+
+    /* ===== GROUND ===== */
+    #bg { position: absolute; inset: 0; background: var(--ground); }
+    #dots { position: absolute; inset: -60px; opacity: 0; background-image: radial-gradient(circle, #cdcdcd 2.4px, transparent 2.9px); background-size: 56px 56px; }
+    .ring { position: absolute; border-radius: 50%; border: 64px solid #dcdcdc; border-color: #dcdcdc #dcdcdc transparent transparent; opacity: 0; }
+    #wm { position: absolute; left: 0; width: {{W}}px; top: 1606px; text-align: center; font-weight: 800; font-size: 66px; letter-spacing: -0.03em; color: #c9c9c9; white-space: nowrap; }
+
+    .pl { position: absolute; left: 0; top: 0; width: {{W}}px; height: {{H}}px; overflow: hidden; opacity: 0; }
+    .pl video, .pl img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+    .sc { position: absolute; inset: 0; display: none; }
+
+    /* ===== TYPE: the narration is the type ===== */
+    #f-nar { position: absolute; inset: 0; }
+    .ph { position: absolute; inset: 0; display: none; }
+    .nw { position: absolute; left: 0; top: 0; transform-origin: 0 0; white-space: pre; font-weight: 500; line-height: 1; letter-spacing: -0.018em; color: #2b2b2b; opacity: 0; }
+    .nw.b, .nw.B { font-weight: 700; letter-spacing: -0.025em; }
+    .nw.i { font-style: italic; }
+    .nw.box, .nw.obox { font-weight: 700; color: #fff; padding: 0.04em 0.17em 0.1em; border-radius: 6px; letter-spacing: -0.02em; }
+    .nw.box { background: #2d2d2d; box-shadow: 8px 12px 22px rgba(0, 0, 0, 0.22); }
+    .nw.obox { background: #f26a1b; box-shadow: 8px 12px 22px rgba(242, 106, 27, 0.3); }
+    .bul { position: absolute; left: 0; top: 0; transform-origin: 50% 50%; opacity: 0; }
+    .mono { font-family: "JetBrains Mono", monospace; letter-spacing: 0; }
+
+    /* ===== SURFACES ===== */
+    svg.ic { position: absolute; overflow: visible; }
+    svg.ic path, svg.ic line, svg.ic polyline { fill: none; stroke: #1e1e1e; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+    .win-bar { position: absolute; left: 0; top: 0; right: 0; display: flex; align-items: center; gap: 10px; padding: 0 20px; }
+    .dotw { width: 15px; height: 15px; border-radius: 50%; }
+    #pt { display: none; }
+  </style>
+
+  <div id="root" data-composition-id="film" data-width="{{W}}" data-height="{{H}}">
+    <div id="f-all">
+      <div id="bg"><div id="dots"></div><div class="ring" id="ring1"></div><div class="ring" id="ring2"></div></div>
+      <div id="f-plates" class="abs" style="inset: 0">
+<!--PLATES-->
+      </div>
+      <div id="f-scenes" class="abs" style="inset: 0"></div>
+      <div id="wm"></div>
+      <div id="f-nar"></div>
+      <div id="pt"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      /*__DATA__*/
+      const $ = (s) => document.querySelector(s);
+      const NS = "http://www.w3.org/2000/svg", VW = SIZE[0], VH = SIZE[1];
+
+      function build() {
+        const rootTl = gsap.timeline({ paused: true });
+        const tl = gsap.timeline();
+        rootTl.add(tl, 0);
+        const W = WORDS.map((q) => q[1]), WE = WORDS.map((q) => q[2]), TX = WORDS.map((q) => q[0]);
+        const ticks = [];                    /* per-frame work: ticks.push((T) => ...). GSAP's onUpdate does not fire when the renderer seeks. */
+        const mk = (parent, cls = "abs", css = "", html = "") => { const e = document.createElement("div"); e.className = cls; e.style.cssText = css; e.innerHTML = html; parent.appendChild(e); return e; };
+        const svg = (parent, x, y, w, h, inner) => { const s = document.createElementNS(NS, "svg"); s.setAttribute("class", "ic"); s.setAttribute("width", w); s.setAttribute("height", h); s.setAttribute("viewBox", `0 0 ${w} ${h}`); s.style.left = x + "px"; s.style.top = y + "px"; s.innerHTML = inner; parent.appendChild(s); return s; };
+        const hash = (n) => { let q = Math.imul((n | 0) ^ 0x9e3779b9, 0x85ebca6b); q ^= q >>> 13; q = Math.imul(q, 0xc2b2ae35); q ^= q >>> 16; return (q >>> 0) / 4294967296; };
+        const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+        const P0 = (t) => Math.max(0, t);
+        const lerp = (a, b, u) => a + (b - a) * u;
+
+        /* ---------- event log: sounds, clips and stills the tools read back (tools/events.py) ---------- */
+        const EV = { sfx: [], plates: [], stills: 0, stillScenes: [], scenes: [], said: [] };
+        /* sfx(t, kind, gain): place a sound by hand. kind: pop up whoosh swish ding shutter marker scribble tick impact riser type */
+        const sfx = (t, kind, gain = 0) => EV.sfx.push([+Math.max(0, t).toFixed(3), kind, gain, 1]);
+        const autoSfx = (t, kind, gain = 0, extra) => EV.sfx.push([+Math.max(0, t).toFixed(3), kind, gain, 0].concat(extra || []));
+        $("#wm").textContent = HANDLE || "";
+
+        /* ---------- scenes ---------- */
+        const SC = {}; let CUR = null;
+        /* scene(id, t0, t1, o): a full-frame layer shown from t0 to t1. A scene change gets a soft whoosh (o.sfx: false for none). */
+        function scene(id, t0, t1, o = {}) { const e = mk($("#f-scenes"), "sc"); SC[id] = e; tl.set(e, { display: "block" }, P0(t0)); if (t1 != null) tl.set(e, { display: "none" }, t1);
+          CUR = { id, t0: P0(t0), t1: t1 != null ? t1 : DUR }; EV.scenes.push([id, CUR.t0, CUR.t1]);
+          if (t0 > 0.05 && o.sfx !== false) autoSfx(t0 - 0.02, o.sfx || "whoosh", o.gain || 0);
+          return e; }
+
+        /* ===== MOVES ===== */
+        /* pop: scales up from small with a springy overshoot. rise / sink: travels in from below / above. out: shrinks, blurs and fades. */
+        /* every move takes o.sfx: false (silent), or a kind ("ding", "shutter"...) in place of its default sound, and o.gain in dB */
+        function pop(el, t, o = {}) { if (o.sfx !== false) autoSfx(t, o.sfx || "pop", o.gain || 0); gsap.set(el, { opacity: 0, scale: o.from != null ? o.from : 0.35 }); tl.to(el, { opacity: 1, duration: 0.14, ease: "none" }, P0(t)); tl.to(el, { scale: o.to || 1, duration: o.d || 0.6, ease: o.ease || "back.out(1.9)" }, P0(t)); return el; }
+        function rise(el, t, o = {}) { if (o.sfx !== false) autoSfx(t, o.sfx || "up", o.gain || 0); gsap.set(el, { opacity: 0, y: o.y != null ? o.y : 110 }); tl.to(el, { opacity: 1, duration: 0.22, ease: "none" }, P0(t)); tl.to(el, { y: 0, duration: o.d || 0.7, ease: o.ease || "expo.out" }, P0(t)); return el; }
+        function out(el, t, o = {}) { const v = { opacity: 0, scale: o.scale != null ? o.scale : 0.86, filter: `blur(${o.blur != null ? o.blur : 16}px)`, duration: o.d || 0.3, ease: "power2.in" }; if (o.y != null) v.y = "+=" + o.y; if (o.x != null) v.x = "+=" + o.x; tl.to(el, v, t); }
+        const drift = (el, t0, t1, from = 1, to = 1.035) => tl.fromTo(el, { scale: from }, { scale: to, duration: Math.max(0.1, t1 - t0), ease: "none", immediateRender: false }, P0(t0));
+        const spin = (el, t0, t1, deg) => tl.fromTo(el, { rotation: 0 }, { rotation: deg, duration: Math.max(0.1, t1 - t0), ease: "none", immediateRender: false }, P0(t0));
+        function stroke(p, t, d = 0.6, ease = "power2.inOut") { const L = (p.getTotalLength ? p.getTotalLength() : 600) + 1; p._L = L; gsap.set(p, { opacity: 0, attr: { "stroke-dasharray": L, "stroke-dashoffset": L } }); tl.set(p, { opacity: 1 }, P0(t)); tl.to(p, { attr: { "stroke-dashoffset": 0 }, duration: d, ease }, P0(t)); return p; }
+        function typeInto(el, text, t0, dur, o = {}) { if (o.sfx !== false) autoSfx(t0, "type", o.gain || 0, [dur, text.length]); const out2 = []; [...text].forEach((ch, i, a) => { const s = document.createElement("span"); s.textContent = ch; s.style.whiteSpace = "pre"; if (o.fixed) s.style.opacity = 0; else s.style.display = "none"; el.appendChild(s); out2.push(s); tl.set(s, o.fixed ? { opacity: 1 } : { display: "inline" }, P0(t0 + (dur * i) / a.length)); }); return out2; }
+
+        /* ===== TYPE: say(lines, o) =====
+           lines: [[item, ...], ...], one array per line. item: word index | [index, classes] | [index, classes, "text"].
+           classes: b (bold, 1.2x), B (bold, 1.42x), s (0.8x), i (italic), box (white on dark), obox (white on orange).
+           o: { cy (block centre), fs (base size), x (left edge: makes a list), bullet: "x" | "spark" | "arrow", maxW, out (leave time) }.
+           Each word arrives on its start small and grey, grows into place and darkens; the line re-centres as it grows. */
+        const PH = [], NAR = $("#f-nar");
+        const mcx = document.createElement("canvas").getContext("2d");
+        const wt = (c) => (/\b(b|B|box|obox)\b/.test(c) ? 700 : 500);
+        const mult = (c) => (/\bB\b/.test(c) ? 1.42 : /\b(b|box|obox)\b/.test(c) ? 1.2 : /\bs\b/.test(c) ? 0.8 : 1);
+        const measure = (txt, c, fs) => { mcx.font = `${/\bi\b/.test(c) ? "italic " : ""}${wt(c)} ${fs}px "{{FONT_TEXT}}"`; return mcx.measureText(txt).width - (/\b(b|B|box|obox)\b/.test(c) ? 0.025 : 0.018) * fs * txt.length + (/box/.test(c) ? 0.34 * fs : 0); };
+        const BUL = {
+          x: (s) => `<svg width="${s}" height="${s}" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#2b2b2b"/><path d="M13 13L27 27M27 13L13 27" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/></svg>`,
+          spark: (s) => `<svg width="${s}" height="${s}" viewBox="0 0 40 40"><path d="M20 1C21.5 13 27 18.5 39 20C27 21.5 21.5 27 20 39C18.5 27 13 21.5 1 20C13 18.5 18.5 13 20 1Z" fill="#2b2b2b"/></svg>`,
+          arrow: (s) => `<svg width="${s}" height="${s}" viewBox="0 0 40 40"><path d="M5 20H33M22 9L33 20L22 31" stroke="#2b2b2b" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+        };
+        function say(lines, o = {}) {
+          const ph = { lines: [], o, el: mk(NAR, "ph"), cy: o.cy || 1400, list: o.x != null };
+          let fs = o.fs || 72;
+          const rows = lines.map((L) => L.map((it) => { const idx = Array.isArray(it) ? it[0] : it, c = Array.isArray(it) ? it[1] || "" : "";
+            let txt = Array.isArray(it) && it[2] != null ? it[2] : TX[idx].replace(/[.,!]+$/, ""); return { idx, c, txt }; }));
+          rows.forEach((r) => r.forEach((q) => EV.said.push(q.idx)));      /* tools/events.py warns about script words no say() shows */
+          const maxW = o.maxW || (ph.list ? VW - o.x - 70 : 950);
+          const lineW = (r, f) => r.reduce((a, q, k) => a + measure(q.txt, q.c, f * mult(q.c)) + (k ? 0.27 * f : 0), 0);
+          const widest = Math.max(...rows.map((r) => lineW(r, fs)));
+          if (widest > maxW) fs = Math.floor((fs * maxW) / widest);
+          ph.fs = fs;
+          rows.forEach((r) => { const line = { words: [], lh: 0 };
+            r.forEach((q) => { const f = fs * mult(q.c), s = document.createElement("span"); s.className = "nw " + q.c; s.textContent = q.txt; s.style.fontSize = f + "px"; ph.el.appendChild(s);
+              line.words.push({ s, idx: q.idx, f, w: measure(q.txt, q.c, f), t: W[q.idx] - 0.07, box: /box/.test(q.c) }); line.lh = Math.max(line.lh, f * 1.13); });
+            if (ph.list && o.bullet) { const b = mk(ph.el, "bul", "", BUL[o.bullet](Math.round(fs * 0.62))); line.bul = b; }
+            ph.lines.push(line); });
+          ph.first = ph.lines[0].words[0].idx; ph.last = ph.lines[ph.lines.length - 1].words.slice(-1)[0].idx;
+          ph.out = o.out != null ? o.out : null;
+          PH.push(ph); return ph;
+        }
+        const eOut = (u) => 1 - Math.pow(1 - u, 3);
+        const eBack = (u) => { const c = 1.25; return 1 + (c + 1) * Math.pow(u - 1, 3) + c * Math.pow(u - 1, 2); };
+        function layoutPhrase(ph, T) {
+          const t0 = W[ph.first] - 0.12, d = 0.18;
+          if (T < t0 || T > ph.out + d + 0.04) { if (ph.vis) { ph.el.style.display = "none"; ph.vis = false; } return; }
+          if (!ph.vis) { ph.el.style.display = "block"; ph.vis = true; }
+          const st = ph.lines.map((L) => L.words.map((w) => { const u = clamp((T - w.t) / 0.34); return { e: eBack(u), g: eOut(clamp((T - w.t) / 0.5)), on: T >= w.t }; }));
+          const lineE = st.map((s, i) => (s[0].on ? eOut(clamp((T - ph.lines[i].words[0].t) / 0.3)) : 0));
+          let blockH = 0; ph.lines.forEach((L, i) => (blockH += L.lh * lineE[i]));
+          let y = ph.cy - blockH / 2;
+          ph.lines.forEach((L, i) => {
+            const S = st[i]; let lw = 0;
+            L.words.forEach((w, k) => { if (!S[k].on) return; const sc = 0.55 + 0.45 * S[k].e; lw += w.w * sc + (k ? 0.27 * ph.fs * clamp(S[k].e) : 0); });
+            let x = ph.list ? ph.o.x : VW / 2 - lw / 2;
+            const base = y + L.lh * 0.84;
+            if (L.bul) { const bs = ph.fs * 0.62, be = S[0].on ? S[0].e : 0; L.bul.style.transform = `translate(${ph.o.x - bs - 26}px,${base - ph.fs * 0.36 - bs / 2}px) scale(${0.3 + 0.7 * be}) rotate(${(1 - be) * -90}deg)`; L.bul.style.opacity = clamp(be * 2.5); }
+            L.words.forEach((w, k) => {
+              const s = S[k]; if (!s.on) { w.s.style.opacity = 0; return; }
+              const sc = 0.55 + 0.45 * s.e, top = base - 0.8 * w.f * sc + (1 - clamp(s.e)) * 16;
+              w.s.style.transform = `translate(${x.toFixed(1)}px,${top.toFixed(1)}px) scale(${sc.toFixed(4)})`;
+              w.s.style.opacity = clamp(s.e * 2.4).toFixed(3);
+              if (!w.box) { const c = Math.round(lerp(176, 43, s.g)); w.s.style.color = `rgb(${c},${c},${c})`; }
+              x += w.w * sc + 0.27 * ph.fs * clamp(k + 1 < L.words.length && S[k + 1].on ? S[k + 1].e : 0);
+            });
+            y += L.lh * lineE[i];
+          });
+          const k = clamp((T - ph.out) / d);
+          ph.el.style.opacity = (1 - k).toFixed(3); ph.el.style.filter = k > 0 ? `blur(${(k * 12).toFixed(1)}px)` : ""; ph.el.style.transform = k > 0 ? `translateY(${(-k * 34).toFixed(1)}px)` : "";
+        }
+
+        /* ---------- footage: plate("id") → the wrapper around that clip (declared in src/plates.json) ---------- */
+        const plate = (id) => $("#w-" + id);
+        const put = (el, x, y, w, h, r = 0) => gsap.set(el, { left: x, top: y, width: w, height: h, borderRadius: r });
+
+        /* ===== GROUND over time: ground(t, dots, rings) fades the dot grid and the pale ring arcs in or out ===== */
+        const ground = (t, dots, rings, d = 0.6) => { tl.to("#dots", { opacity: dots, duration: d, ease: "none" }, P0(t)); tl.to([".ring"], { opacity: rings, duration: d, ease: "none" }, P0(t)); };
+        gsap.set("#ring1", { left: -760, top: 880, width: 1500, height: 1500 }); gsap.set("#ring2", { left: 420, top: -1050, width: 1400, height: 1400 });
+        tl.fromTo("#ring1", { rotation: 0 }, { rotation: 70, duration: DUR, ease: "none", immediateRender: false }, 0);
+        tl.fromTo("#ring2", { rotation: 0 }, { rotation: -60, duration: DUR, ease: "none", immediateRender: false }, 0);
+        tl.fromTo("#dots", { y: 0 }, { y: 56 * 3, duration: DUR, ease: "none", immediateRender: false }, 0);
+
+        /*__SCENES__*/
+
+        /* each phrase leaves as the next one starts (never before its own last word is said) */
+        PH.forEach((ph, i) => { if (ph.out != null) return; const nx = PH[i + 1]; ph.out = nx ? Math.max(WE[ph.last] + 0.02, W[nx.first] - 0.18) : DUR + 1; });
+        ticks.push((T) => { for (const ph of PH) layoutPhrase(ph, T); });
+
+        const clock = { _t: 0 };
+        Object.defineProperty(clock, "t", { get() { return this._t; }, set(v) { this._t = v; for (const f of ticks) f(v); } });
+        rootTl.to(clock, { t: DUR, duration: DUR, ease: "none" }, 0);
+        for (const f of ticks) f(0);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["film"] = rootTl;
+        console.warn("CLEAN_EXPLAINER_EVENTS:" + JSON.stringify(EV));   /* read by tools/events.py; harmless in a render */
+      }
+
+      const ready = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+      Promise.all([ready, document.fonts.load('500 60px "{{FONT_TEXT}}"'), document.fonts.load('600 60px "{{FONT_TEXT}}"'), document.fonts.load('700 60px "{{FONT_TEXT}}"'), document.fonts.load('800 60px "{{FONT_TEXT}}"'), document.fonts.load('italic 500 60px "{{FONT_TEXT}}"'), document.fonts.load('500 30px "JetBrains Mono"')]).then(build, build);
+    })();
+  </script>
+</template>

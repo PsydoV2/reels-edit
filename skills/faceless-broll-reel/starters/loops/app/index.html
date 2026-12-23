@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=720, height=1280" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script src="assets/ae-motion.js"></script>
+    <style>
+      @font-face { font-family: 'Inter Tight'; src: url('assets/fonts/InterTight-Variable.ttf'); font-weight: 100 900; }
+      @font-face { font-family: 'Inter'; src: url('assets/fonts/Inter-Variable.ttf'); font-weight: 100 900; }
+      @font-face { font-family: 'DM Mono'; src: url('assets/fonts/DMMono-Medium.ttf'); font-weight: 500; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 720px; height: 1280px; overflow: hidden; background: #F3EFE7; }
+      #root { position: relative; width: 720px; height: 1280px; overflow: hidden;
+        background: radial-gradient(110% 70% at 30% 18%, #FBF6EF 0%, #F3EFE7 48%, #E7DCCF 100%); }
+      #head { position: absolute; left: 52px; top: 96px; font: 500 70px/1.02 'Inter Tight', sans-serif; letter-spacing: -0.045em; color: #0E0F12; }
+      #head .ln { display: block; white-space: nowrap; }
+      #h1, #h2 { display: inline-block; visibility: hidden; opacity: 0; }
+      #h2 b { font-weight: 800; }
+      .bar { position: relative; display: inline-block; font-weight: 800; color: #fff; padding: 0 .16em .07em; margin-right: .08em; transform: rotate(-2deg); }
+      .bar i { position: absolute; inset: .06em 0 0; background: #0E0F12; border-radius: .18em; transform-origin: 0 50%; transform: scaleX(0); box-shadow: 0 14px 30px rgba(0,0,0,.2); }
+      .bar span { position: relative; }
+      #vp { position: absolute; inset: 0; }
+      #world { position: absolute; left: 0; top: 0; width: 720px; height: 1280px; }
+      .layer { position: absolute; left: 0; top: 0; width: 720px; height: 1280px; }
+      #phone { position: absolute; left: 192px; top: 330px; width: 336px; height: 700px; border-radius: 58px; background: #111214;
+        box-shadow: 0 60px 90px -30px rgba(40,25,10,.45), 0 18px 40px rgba(40,25,10,.18), inset 0 0 0 2px #2a2c31; }
+      #screen { position: absolute; inset: 11px; border-radius: 48px; overflow: hidden; background: #F7F5F2; }
+      #island { position: absolute; left: 50%; top: 11px; width: 104px; height: 30px; margin-left: -52px; border-radius: 16px; background: #050506; z-index: 5; }
+      #status { position: absolute; left: 30px; right: 26px; top: 16px; display: flex; justify-content: space-between; font: 600 15px 'Inter', sans-serif; color: #0E0F12; }
+      #app { position: absolute; left: 18px; right: 18px; top: 62px; }
+      #today { font: 800 34px/1 'Inter Tight', sans-serif; letter-spacing: -0.04em; color: #0E0F12; }
+      #date { margin-top: 6px; font: 500 15px 'Inter', sans-serif; color: #5F636B; }
+      #stat { margin-top: 16px; padding: 14px 16px; border-radius: 18px; background: #0E0F12; color: #fff; display: flex; align-items: baseline; gap: 10px; }
+      #n2 { display: none; }
+      #num { font: 800 44px/1 'Inter Tight', sans-serif; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; min-width: 54px; text-align: right; }
+      #stat small { font: 500 15px 'Inter', sans-serif; color: rgba(255,255,255,.66); }
+      #list { position: relative; margin-top: 14px; height: 420px; }
+      .card { position: absolute; left: 0; right: 0; height: 78px; border-radius: 16px; background: #fff; display: flex; align-items: center; gap: 12px; padding: 0 14px;
+        box-shadow: 0 1px 0 rgba(0,0,0,.04), 0 6px 18px rgba(30,20,10,.07); }
+      .card .tm { font: 500 14px 'DM Mono', monospace; color: #0E0F12; width: 50px; }
+      .card .tx b { display: block; font: 700 16px/1.2 'Inter', sans-serif; letter-spacing: -0.02em; color: #0E0F12; }
+      .card .tx s { display: block; text-decoration: none; margin-top: 2px; font: 500 13px 'Inter', sans-serif; color: #5F636B; }
+      .card.new { box-shadow: inset 4px 0 0 #ff6a1f, 0 10px 26px rgba(255,106,31,.18); }
+      .card.new .tm { color: #C4520F; }
+      #c1 { top: 0; } #c2 { top: 88px; } #c3 { top: 176px; } #c4 { top: 264px; }
+      #cn { top: 0; visibility: hidden; opacity: 0; }
+      #c1, #c2, #c3, #c4 { visibility: hidden; opacity: 0; }
+      #banner { position: absolute; left: 10px; right: 10px; top: 10px; height: 74px; border-radius: 22px; z-index: 6;
+        background: rgba(30,31,36,.92); display: flex; align-items: center; gap: 12px; padding: 0 14px; color: #fff; visibility: hidden; opacity: 0;
+        box-shadow: 0 12px 30px rgba(0,0,0,.25); }
+      #banner .ic { width: 42px; height: 42px; border-radius: 11px; background: #fff; display: grid; place-items: center; }
+      #banner .ic img { width: 28px; height: 28px; }
+      #banner b { display: block; font: 700 15px 'Inter', sans-serif; }
+      #banner s { display: block; text-decoration: none; font: 500 14px 'Inter', sans-serif; color: rgba(255,255,255,.72); margin-top: 2px; }
+      .chip { position: absolute; height: 74px; padding: 0 22px 0 14px; border-radius: 22px; display: flex; align-items: center; gap: 12px;
+        background: rgba(255,255,255,.96); box-shadow: inset 0 0 0 1px rgba(255,255,255,.9), 0 24px 50px -12px rgba(40,25,10,.35), 0 6px 14px rgba(40,25,10,.1);
+        font: 700 20px 'Inter', sans-serif; letter-spacing: -0.02em; color: #0E0F12; white-space: nowrap; visibility: hidden; opacity: 0; }
+      .chip .ic { width: 46px; height: 46px; border-radius: 13px; background: #fff; display: grid; place-items: center; box-shadow: 0 2px 6px rgba(0,0,0,.08); }
+      .chip .ic img { width: 30px; height: 30px; }
+      #chipA { left: 318px; top: 548px; }
+      #chipB { left: 150px; top: 820px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="8" data-width="720" data-height="1280" data-fps="30">
+      <div id="vp">
+        <div id="world">
+          <div class="layer" data-z="0">
+            <div id="phone">
+              <div id="island"></div>
+              <div id="screen">
+                <div id="status"><span>9:41</span><span>●●● ◼</span></div>
+                <div id="app">
+                  <div id="today">Today</div>
+                  <div id="date">Friday, May 8</div>
+                  <div id="stat"><span id="num"><span id="n1">0</span><span id="n2">14</span></span><small>bookings this week</small></div>
+                  <div id="list">
+                    <div id="cards">
+                      <div id="c1" class="card"><span class="tm">9:00</span><span class="tx"><b>Cake tasting</b><s>Ana</s></span></div>
+                      <div id="c2" class="card"><span class="tm">11:30</span><span class="tx"><b>Bread class</b><s>Theo</s></span></div>
+                      <div id="c3" class="card"><span class="tm">2:00</span><span class="tx"><b>Order review</b><s>Mina</s></span></div>
+                      <div id="c4" class="card"><span class="tm">4:15</span><span class="tx"><b>Window display</b><s>Joel</s></span></div>
+                    </div>
+                    <div id="cn" class="card new"><span class="tm">Sat 10</span><span class="tx"><b>Birthday cake</b><s>Ruth · booked online</s></span></div>
+                  </div>
+                </div>
+                <div id="banner"><span class="ic"><img src="assets/logos/googlecalendar.svg" /></span><span><b>New booking</b><s>Ruth · Sat 10:00 AM</s></span></div>
+              </div>
+            </div>
+          </div>
+          <div class="layer" data-z="-240">
+            <div id="chipA" class="chip"><span class="ic"><img src="assets/logos/googlecalendar.svg" /></span>Added to calendar</div>
+            <div id="chipB" class="chip"><span class="ic"><img src="assets/logos/gmail.svg" /></span>Confirmation sent</div>
+          </div>
+        </div>
+      </div>
+      <div id="head">
+        <span class="ln"><span id="h1">A calendar that</span></span>
+        <span class="ln"><span id="h2"><span class="bar"><i id="hb"></i><span>fills</span></span> itself.</span></span>
+      </div>
+    </div>
+    <script>
+      (function () {
+        function build() {
+          const { keys, camera3d, highlight, cut, odometer, react, settle, finish } = AE;
+          const tl = gsap.timeline({ paused: true });
+
+          camera3d(tl, {
+            viewport: '#vp', world: '#world', perspective: 1800,
+            keys: [
+              { t: 0, target: [360, 650, 0], fw: 1000, rx: 24, ry: -30 },
+              { t: 1.5, target: [360, 612, 0], fw: 625, rx: 7, ry: -9, stop: true },
+              { t: 4.6, target: [360, 612, 0], fw: 605, rx: 4, ry: 10 },
+              { t: 7.0, target: [360, 640, 0], fw: 700, rx: 10, ry: 22 },
+            ],
+            handheld: { amp: 2.5, rot: 0.08 }, until: 8,
+          });
+
+          // The phone rises out of the floor and lands.
+          keys(tl, '#phone', { y: [[0, 1150], [1.05, 0, 'kit.land'], [6.6, 0], [7.2, 1200, 'kit.leave']],
+            rotation: [[0, 9], [1.2, 0, 'kit.heavy'], [6.6, 0], [7.2, -6, 'kit.leave']] }, { smear: { max: 30 } });
+
+          // Headline: two lines rise, the dark bar wipes under "fills".
+          keys(tl, '#h1', { y: [[0.4, 40], [1.0, 0, 'kit.land']], opacity: [[0.4, 0], [0.62, 1, 'ae.easy']] });
+          tl.set(['#h1', '#h2'], { visibility: 'visible' }, 0.4);
+          keys(tl, '#h2', { y: [[0.55, 40], [1.15, 0, 'kit.land']], opacity: [[0.55, 0], [0.77, 1, 'ae.easy']] });
+          highlight(tl, '#hb', 0.82, { from: 'left' });
+
+          // The day's bookings pop in at uneven offsets; the week counter spins up.
+          ['#c1', '#c2', '#c3', '#c4'].forEach((s, i) => {
+            const t = 1.0 + react(i + 1, 1.4);
+            tl.set(s, { visibility: 'visible' }, t);
+            keys(tl, s, { y: [[t, 26], [t + 0.45, 0, 'kit.land']], opacity: [[t, 0], [t + 0.18, 1, 'ae.easy']], scale: [[t, 0.96], [t + 0.5, 1, 'spring(0.42,0.7)']] });
+          });
+          odometer(tl, '#n1', { from: 0, to: 14, at: 1.1, duration: 1.0, ease: 'kit.glide' });
+
+          // A booking comes in: the banner drops, then folds into the list as a new card.
+          tl.set('#banner', { visibility: 'visible' }, 2.25);
+          keys(tl, '#banner', { y: [[2.25, -110], [2.75, 0, 'spring(0.5,0.62)'], [3.15, 0], [3.5, -120, 'kit.leave']],
+            opacity: [[2.25, 0], [2.4, 1, 'ae.easy'], [3.3, 1], [3.5, 0, 'kit.leave']] }, { smear: { max: 18 } });
+          keys(tl, '#cards', { y: [[3.2, 0], [3.7, 88, 'kit.whip']] });
+          tl.set('#cn', { visibility: 'visible' }, 3.32);
+          keys(tl, '#cn', { scale: [[3.32, 0.86], [3.9, 1, 'spring(0.45,0.6)']], opacity: [[3.32, 0], [3.5, 1, 'ae.easy']], y: [[3.32, -30], [3.85, 0, 'kit.land']] });
+          tl.set('#n1', { display: 'none' }, 3.45); tl.set('#n2', { display: 'inline-block' }, 3.45);
+          odometer(tl, '#n2', { from: 14, to: 15, at: 3.45, duration: 0.5, ease: 'kit.land' });
+
+          // The follow-ups fly out of the phone into the space in front of it.
+          // ... and fold back in for the loop.
+          [['#chipA', 3.75, -170, 6.35, -150], ['#chipB', 4.05, 170, 6.25, 150]].forEach(([s, t, dx, u, ox]) => {
+            tl.set(s, { visibility: 'visible' }, t);
+            keys(tl, s, {
+              x: [[t, dx], [t + 0.7, 0, 'kit.land'], [u, 0], [u + 0.4, ox, 'kit.leave']],
+              scale: [[t, 0.55], [t + 0.75, 1, 'spring(0.5,0.68)'], [u, 1], [u + 0.4, 0.6, 'kit.leave']],
+              opacity: [[t, 0], [t + 0.2, 1, 'ae.easy'], [u + 0.15, 1], [u + 0.4, 0, 'kit.leave']],
+            }, { smear: { max: 20 } });
+          });
+
+          // Out (for the loop): the headline lifts off.
+          keys(tl, '#head', { y: [[6.75, 0], [7.15, -50, 'kit.leave']], opacity: [[6.75, 1], [7.1, 0, 'kit.leave']] });
+
+          finish(tl, 'main', 8);
+          window.__timelines = window.__timelines || {};
+          window.__timelines['main'] = tl;
+        }
+        const fonts = document.fonts ? Promise.all([
+          document.fonts.load("500 70px 'Inter Tight'"), document.fonts.load("800 70px 'Inter Tight'"), document.fonts.load("700 16px 'Inter'"),
+          document.fonts.load("500 14px 'DM Mono'"),
+        ]) : Promise.resolve();
+        fonts.then(build, build);
+      })();
+    </script>
+  </body>
+</html>

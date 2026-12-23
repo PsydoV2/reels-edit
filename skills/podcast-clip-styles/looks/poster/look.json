@@ -1,0 +1,67 @@
+{
+ "name": "poster",
+ "idea": "A street poster: black-and-white footage, newsprint and black, tall condensed capitals, one orange.",
+ "grounds": {
+  "paper": {
+   "color": "#E9E1CF",
+   "center": "#F1EADB",
+   "patches": [
+    7,
+    0.16
+   ],
+   "weave": 0.5,
+   "grain": 0.4,
+   "scratches": 10,
+   "vignette": 0.16,
+   "ink": "#0B0B0B",
+   "light": true
+  },
+  "night": {
+   "color": "#0A0A0A",
+   "patches": [
+    5,
+    0.1
+   ],
+   "scratches": 14,
+   "grain": 0.6,
+   "vignette": 0.3,
+   "ink": "#000000"
+  }
+ },
+ "footage": {
+  "mono": true,
+  "contrast": 1.16,
+  "brightness": -0.02,
+  "shade": [
+   "right",
+   0.5,
+   0.66
+  ]
+ },
+ "reel": {
+  "bg": "#0A0A0A",
+  "ink": "#EFE8D8",
+  "sub": "#8a8d94",
+  "accent": "#FF5A1F"
+ },
+ "colors": {
+  "accent": "#FF5A1F",
+  "ink": "#0B0B0B",
+  "pale": "#EFE8D8"
+ },
+ "type": {
+  "lead": {
+   "family": "IBM Plex Mono",
+   "weight": 500,
+   "note": "uppercase, about 0.74x the size you would give Inter Tight"
+  },
+  "hero": {
+   "family": "League Gothic",
+   "note": "uppercase; condensed, so it can run about 1.05x the size of a serif and still fit"
+  },
+  "mark": {
+   "note": "a fat flat orange swipe: pencil stroke 20 px with no wobble filter"
+  }
+ },
+ "css": ".lead{font-family:'IBM Plex Mono';font-weight:500;letter-spacing:.01em;text-transform:uppercase}\n.hero{font-family:'League Gothic';font-weight:400;letter-spacing:.005em;text-transform:uppercase}\n.pencil{stroke-width:20px;filter:none;opacity:.92}"
+}

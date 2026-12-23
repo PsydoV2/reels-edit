@@ -1,0 +1,19 @@
+{
+ "title": "Example - cake orders",
+ "voice": "",
+ "names": "Counter Studio.",
+ "gap": 0.12,
+ "lines": [
+  ["You can finally teach Counter how you work,", 0.05],
+  ["It's called recipes,", 0.22],
+  ["A recipe is saved instructions and files,", 0.08],
+  ["and Counter follows it in Mail, Notes, Slides, Files and Chat.", 0.4],
+  ["Open Counter Studio, click Recipes, then Create.", 0.22],
+  ["Describe the job: answer cake orders like we would.", 0.15],
+  ["Counter writes the instructions, and you tweak them.", 0.4],
+  ["Test it, then click Turn on.", 0.25],
+  ["In Mail, open Counter and tag your recipe.", 0.45],
+  ["The reply sounds like you wrote it, with your prices.", 0.3]
+ ],
+ "music": {"file": "SHARED/kit/music/bed-steady.wav", "from": 0, "lufs": -26}
+}

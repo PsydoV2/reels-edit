@@ -1,0 +1,39 @@
+{
+ "about": "Times are seconds on the clip, cuts and burns are frame numbers at 29.97 fps. Words are invented; rewrite them from words.txt.",
+ "open": {"images": ["hourglass.jpg", "billboard.jpg", "phone.jpg"], "out": 1.86},
+ "lockups": [
+  {"small": "Before I bake", "big": "Bread", "t_small": 0.05, "t_big": 0.64, "out": 1.96, "place": "left"},
+  {"small": "I check these", "big": "Three", "t_small": 2.16, "t_big": 2.72, "out": 3.64, "place": "left"},
+  {"small": "doesn't even have to do with", "big": "Kneading", "t_small": 4.64, "t_big": 5.84, "out": 6.36, "place": "left"},
+  {"small": "Now the", "big": "First", "t_small": 6.62, "t_big": 6.8, "out": 8.48, "place": "left"},
+  {"small": "A battered recipe", "big": "Notebook", "t_small": 10.16, "t_big": 11.04, "out": 12.06, "place": "left"},
+  {"small": "starters that", "big": "Double", "t_small": 12.16, "t_big": 12.88, "out": 14.04, "place": "left"},
+  {"small": "within an", "big": "Hour", "t_small": 14.16, "t_big": 14.64, "out": 15.08, "place": "left"},
+  {"small": "times", "big": "Seven", "t_small": 15.68, "t_big": 15.28, "out": null, "place": "right"}
+ ],
+ "side": [
+  {"text": "weekday", "in": 1.52, "out": 1.96},
+  {"text": "things first", "in": 2.96, "out": 3.64},
+  {"text": "the first one", "in": 4.08, "out": 5.7},
+  {"text": "says that", "in": 11.52, "out": 12.06},
+  {"text": "more likely", "in": 16.0, "out": null}
+ ],
+ "chips": [
+  {"kind": "ticker", "text": "First thing that I'll look at", "in": 7.12, "out": 8.5, "x": null, "y": 300},
+  {"kind": "chip", "text": "Own size", "in": 13.52, "out": 15.0, "x": 708, "y": 960},
+  {"kind": "pill", "text": "Lift that loaf", "in": 16.88, "out": null, "x": null, "y": 300}
+ ],
+ "card": {"image": "phone.jpg", "in": 8.6, "out_frame": 303, "note": "Starter", "note_when": "now", "before": "its", "t_before": 8.64, "big": "Speed", "t_big": 8.88, "after": "to rise", "t_after": 9.28},
+ "bars": {"in": 12.2, "out": 14.92},
+ "graph": {"in": 15.2},
+ "confetti": 15.3,
+ "burns": [
+  {"clip": "burn-33", "frame": 194},
+  {"clip": "burn-02", "frame": 303}
+ ],
+ "camera": [
+  {"from": 0, "to_frame": 194, "s0": 1.0, "s1": 1.035},
+  {"from_frame": 194, "to_frame": 303, "s0": 1.075, "s1": 1.105},
+  {"from_frame": 303, "to": null, "s0": 1.0, "s1": 1.04}
+ ]
+}

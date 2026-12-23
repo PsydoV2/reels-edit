@@ -1,0 +1,13 @@
+{
+ "title": "5 Fixes for Better Coffee at Home",
+ "name": "5 fixes for better coffee at home",
+ "clips": {"coffee-1": "~/footage/coffee-1.mov", "coffee-2": "~/footage/coffee-2.mov"},
+ "items": [
+  {"label": "Whole beans", "take": ["coffee-1", 2.0, 6.2]},
+  {"label": "A kitchen scale", "take": ["coffee-1", 9.4, 14.0]},
+  {"label": "A fresh filter", "take": ["coffee-1", 18.1, 22.4]},
+  {"label": "Cooler water", "take": ["coffee-2", 1.2, 5.6]},
+  {"label": "A slow pour", "take": ["coffee-2", 8.0, 12.8]}
+ ],
+ "speed": 1.08
+}

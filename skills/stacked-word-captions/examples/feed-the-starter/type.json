@@ -1,0 +1,53 @@
+{
+ "a": [
+  {"one": "Most"},
+  {"one": "home"},
+  {"one": "bakers"},
+  {"one": "reach for"},
+  {"one": "a sourdough"},
+  {"one": "or"},
+  {"stack": [["a", "rye"], "recipe."]}
+ ],
+ "b": [
+  {"stack": [["They", "mix"], ["it", "all,"], ["then", "hope"], ["it", "rises."]], "size": 100, "lead": 0.67}
+ ],
+ "c": [
+  {"one": "That"},
+  {"one": "part"},
+  {"one": "of it"},
+  {"one": "is"},
+  {"hero": "luck.", "out": "strobe"}
+ ],
+ "d": [
+  {"one": "You", "ink": "diff", "y": 1270},
+  {"one": "keep a", "ink": "diff", "y": 1270},
+  {"one": "warm spot,", "ink": "diff", "y": 1270},
+  {"stack": [["you", "give"], ["it", "time"], ["to", "grow."]], "from": "above", "ink": "diff", "out": "strobe", "size": 84, "y": 1292}
+ ],
+ "e": [
+  {"one": "As"},
+  {"one": "you"},
+  {"one": "feed"},
+  {"one": "your"},
+  {"one": "starter"},
+  {"stack": [["just", "like"], ["you", "would"], "a", "puppy,"], "lay": "stagger", "size": 100}
+ ],
+ "f": [
+  {"one": "It"},
+  {"one": "starts"},
+  {"one": "to show"},
+  {"one": "you"},
+  {"one": "its"},
+  {"one": "moods,"},
+  {"one": "it"},
+  {"one": "starts"},
+  {"one": "to be"},
+  {"one": "predictable"},
+  {"one": "and"},
+  {"one": "tells"},
+  {"one": "you"},
+  {"one": "everything"},
+  {"one": "that"},
+  {"stack": [["you", "can"], "bake."]}
+ ]
+}

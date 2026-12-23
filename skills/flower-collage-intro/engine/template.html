@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+/* ===== flower-collage-intro kit (engine/kit.css): the three worlds, type, props, burns. Scene-specific CSS goes below it. ===== */
+__KIT_CSS__
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="__END__" data-width="1920" data-height="1080">
+
+<!-- ============ STARTER SCENES: replace the words, times and props; keep the three scene shapes ============ -->
+
+<!-- S1  footage: the speaker is centred, the line lands either side of the head -->
+<div id="s1" class="scene" data-layout-allow-overflow data-layout-allow-overlap data-layout-allow-occlusion><div class="in" id="s1in">
+  <div class="camw"><div class="cam camS1"><video id="s1v" class="clip full" src="assets/v/foot.mp4" muted playsinline data-start="0" data-duration="2.34" data-media-start="0" data-track-index="2"></video></div></div>
+  <div class="vig"></div>
+  <div class="abs sans wht tsh" id="s1a" style="right:1138px;top:142px;font-size:78px"><span class="w">First</span> <span class="w">few</span></div>
+  <div class="abs serif gC glowC" id="s1k" style="right:1130px;top:188px;font-size:260px">words</div>
+  <div class="abs sans wht tsh" id="s1b" style="left:1140px;top:142px;font-size:78px"><span class="w">of</span> <span class="w">the</span></div>
+  <div class="abs serif gC glowC" id="s1k2" style="left:1128px;top:226px;font-size:196px">hook</div>
+  <div class="fl glowF" id="s1st" style="left:1716px;top:44px;width:150px"><img src="assets/img/star_a_rim.png" alt=""></div>
+  <div class="sq" id="s1q1" style="left:300px;top:560px"></div><div class="sq" id="s1q2" style="left:1650px;top:520px;width:16px;height:16px"></div>
+</div></div>
+
+<!-- S2  light collage, stop motion: text left, the sticker cutout right -->
+<div id="s2" class="scene" data-layout-allow-overflow data-layout-allow-overlap data-layout-allow-occlusion><div class="in" id="s2in">
+  <div class="in" id="s2bg"><div class="bgL"></div><div class="dotsL"></div><div class="dotsL2"></div></div><div class="paper pstep"></div>
+  <div class="fl" id="s2br" style="left:1060px;top:20px;width:920px"><div class="boil"><img src="assets/img/branch_a.png" alt=""></div></div>
+  <div class="abs sans ink" id="s2l1" style="left:128px;top:300px;font-size:112px"><span class="w">the</span> <span class="w">plain</span> <span class="w">words</span></div>
+  <div class="abs serif gT" id="s2l2" style="left:118px;top:406px;font-size:196px"><span class="w" id="s2k1">key</span> <span class="w" id="s2k2">phrase</span></div>
+  <div class="abs fadeL" id="s2cut" style="left:960px;top:70px;width:1062px;height:1021px"><div class="boilc" style="width:1062px;height:1021px">
+   <video id="s2v" class="clip cutv" style="width:1062px;height:1021px" src="assets/v/cut_bw.webm" muted playsinline data-start="2.00" data-duration="__S2DUR__" data-media-start="2.00" data-track-index="4"></video></div>
+  </div>
+  <div class="fl" id="s2sp" style="left:880px;top:770px;width:330px"><div class="boil"><img src="assets/img/sprig.png" alt=""></div></div>
+  <div class="fl" id="s2s1" style="left:800px;top:70px;width:170px"><div class="boil"><img src="assets/img/star_a.png" alt=""></div></div>
+  <div class="fl" id="s2s2" style="left:1690px;top:740px;width:200px"><div class="boil"><img src="assets/img/star_b.png" alt=""></div></div>
+</div></div>
+
+<!-- S3  dark graphic scene: a plain line, then the big serif word, then a flower -->
+<div id="s3" class="scene" data-layout-allow-overflow data-layout-allow-overlap data-layout-allow-occlusion>
+ <div class="bgD"></div><div class="dotsD"></div><div class="hz" id="s3hz"><div class="glow"></div><div class="dome"></div></div><div class="edgeD"></div>
+ <div class="in" id="s3in">
+  <div class="abs sans wht" id="s3l1" style="left:0;width:1920px;text-align:center;top:330px;font-size:80px;font-weight:400"><span class="w">and</span> <span class="w">the</span> <span class="w">line</span> <span class="w">ends</span> <span class="w">on</span></div>
+  <div class="abs" id="s3kw" style="left:0;width:1920px;top:400px;text-align:center"><div class="serif gC glowC" id="s3k" style="display:inline-block;position:relative;font-size:270px">one idea.</div></div>
+  <div class="fl glowF" id="s3fl" style="left:190px;top:640px;width:230px"><img src="assets/img/star_a_rim.png" alt=""></div>
+  <div class="sq" id="s3q1" style="left:420px;top:250px"></div><div class="sq" id="s3q2" style="left:1500px;top:330px;width:16px;height:16px"></div>
+ </div>
+</div>
+
+<!-- ============ fixed layers: transition blur filters, film burns, sound ============ -->
+<div id="fx" class="clip" data-start="0" data-duration="__END__" data-track-index="9">
+  <svg width="0" height="0" style="position:absolute"><defs>
+   <filter id="fbx" x="-15%" y="-5%" width="130%" height="110%" color-interpolation-filters="sRGB"><feGaussianBlur id="fbxg" stdDeviation="0 0"/></filter>
+   <filter id="fby" x="-5%" y="-15%" width="110%" height="130%" color-interpolation-filters="sRGB"><feGaussianBlur id="fbyg" stdDeviation="0 0"/></filter>
+  </defs></svg>
+</div>
+__BURN_OPEN__
+__BURN_CUT__
+__BURN_CLOSE__
+
+<audio id="vo" class="clip" src="assets/audio/voice.wav" data-start="0" data-duration="__VOICE__" data-track-index="20" data-volume="1"></audio>
+__MUSIC__
+<audio id="fx00" class="clip" src="assets/audio/swish1.wav" data-start="0.000" data-duration="0.67" data-track-index="24" data-volume="0.24"></audio>
+<audio id="fx01" class="clip" src="assets/audio/whoosh_soft.wav" data-start="1.850" data-duration="0.90" data-track-index="22" data-volume="0.30"></audio>
+<audio id="fx02" class="clip" src="assets/audio/whoosh1.wav" data-start="__WHOOSH_CUT__" data-duration="0.90" data-track-index="22" data-volume="0.36"></audio>
+<audio id="fx09" class="clip" src="assets/audio/riser1.wav" data-start="__RISER__" data-duration="0.88" data-track-index="22" data-volume="0.26"></audio>
+</div>
+
+<script>
+(function () {
+  const tl = gsap.timeline({ paused: true });
+  const END = __END__, FR = 1001 / 30000, STEP = 3 * FR, $ = (s) => document.querySelector(s), $$ = (s) => Array.from(document.querySelectorAll(s));
+  let cur = tl;                                 // the helpers below add to `cur` (the main timeline, or a stop-motion scene)
+
+  // ===== flower-collage-intro kit (engine/kit.js) =====
+__KIT_JS__
+
+  // ===================== THE FILM (starter: replace it) =====================
+  const FACE = [1280, 600];                     // the face in foot.mp4's 2560x1440 space (prep.py writes the real one)
+  const P12 = 2.0, T23 = __CUTFRAME__ * FR + 0.0005;   // a push at 2.0 s, a burn cut on frame __CUTFRAME__
+
+  win(1, 0, P12 + 0.34); win(2, P12, T23); win(3, T23, null);
+  push(1, 2, P12, 0.34, "y", 1);
+  burnCut(2, 3, T23);
+  tl.fromTo("#s1in", { scale: 1.08 }, { scale: 1, duration: 0.6, ease: "expo.out" }, 0);             // opens on a burn's peak
+  tl.fromTo("#s3in", { scale: 1 }, { scale: 1.06, duration: 0.42, ease: "power2.in" }, END - 0.45);  // builds into the closing burn
+  __TAILS__
+
+  // ---- S1 (smooth) ----
+  tl.fromTo(".camS1", cam(FACE[0], FACE[1], 960, 436, 1.22), Object.assign({ duration: P12 + 0.34, ease: "none" }, cam(FACE[0], FACE[1], 960, 436, 1.31)), 0);
+  lands("#s1a", [0.05, 0.30]); write("#s1k", 0.55, 0.2);
+  lands("#s1b", [1.00, 1.18]); write("#s1k2", 1.35, 0.26);
+  grow("#s1st", 0.7, { r: -50, d: 0.45 }); drift("#s1st", 1.15, P12 + 0.34, { rotation: 0 }, { rotation: 12 });
+  ["#s1q1", "#s1q2"].forEach((q, i) => { tl.fromTo(q, { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(2)" }, 0.5 + i * 0.14); drift(q, 0.7 + i * 0.14, P12 + 0.34, { y: 0 }, { y: -20 }); });
+
+  // ---- S2 (stop motion: everything inside runs on threes) ----
+  stepped("#s2", P12, T23, () => {
+    drift("#s2bg", P12, T23, { scale: 1 }, { scale: 1.05 });
+    drift("#s2cut", P12, T23, { x: 30, scale: 1, transformOrigin: "50% 100%" }, { x: 0, scale: 1.04 });
+    cur.fromTo("#s2br", { opacity: 0, scale: 0.8, rotation: -14, transformOrigin: "100% 0%" }, { opacity: 1, scale: 1, rotation: -7, duration: 0.5, ease: "back.out(1.4)" }, P12 + 0.16);
+    $$("#s2l1 .w").forEach((el, i) => pop(el, P12 + 0.3 + i * 0.16));
+    write("#s2k1", P12 + 0.9, 0.2); write("#s2k2", P12 + 1.1, 0.24);
+    grow("#s2sp", P12 + 0.4, { r: 40, d: 0.4 }); grow("#s2s1", P12 + 0.3, { d: 0.4 }); grow("#s2s2", P12 + 0.6, { r: 50, d: 0.4 });
+  });
+
+  // ---- S3 (smooth) ----
+  $$("#s3l1 .w").forEach((el, i) => land(el, T23 + 0.15 + i * 0.14, { y: 22 }));
+  write("#s3k", T23 + 0.95, 0.3);
+  tl.fromTo("#s3kw", { scale: 0.94, transformOrigin: "50% 60%" }, { scale: 1.02, duration: 0.9, ease: "power1.out" }, T23 + 0.95);
+  tl.fromTo("#s3hz", { y: 120 }, { y: 0, duration: 1.0, ease: "power2.out" }, T23);
+  grow("#s3fl", T23 + 0.5, { r: -70, d: 0.6 }); drift("#s3fl", T23 + 1.1, END, { rotation: 0 }, { rotation: 16 });
+  ["#s3q1", "#s3q2"].forEach((q, i) => { tl.fromTo(q, { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(2)" }, T23 + 0.3 + i * 0.14); drift(q, T23 + 0.5 + i * 0.14, END, { y: 0 }, { y: -26 }); });
+
+  tl.set({}, {}, END);
+  window.__timelines = window.__timelines || {};
+  window.__timelines["main"] = tl;
+  tl.seek(0);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+ "title": "kitchen-binder",
+ "name": "What is a kitchen binder",
+ "clip": "~/footage/binder.mov",
+ "takes": [[1.2, 10.2], [12.0, 25.42], [27.0, 29.27]],
+ "mic": [],
+ "jumps": [7.641],
+ "names_said": ""
+}

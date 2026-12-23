@@ -1,0 +1,19 @@
+This whole video was written by Claude as code.
+No After Effects, no editor, no timeline.
+The tool behind it is called HyperFrames, and it's free and open source.
+Here's how it works.
+Claude writes the whole animation as a web page.
+Every word, every card, every icon, and exactly when it moves.
+Then HyperFrames opens that page in a browser,
+and captures it frame by frame into a real video file.
+Think of it like a flipbook.
+Claude draws every page, and HyperFrames flips through thirty of them every second.
+The voice is AI, and every word you see is timed to the moment it's spoken.
+Now here's the part that makes it different.
+Because the whole video is code, every change is one sentence.
+Make it faster. Change the colors. Swap the music.
+Claude rewrites the code and renders it again in minutes.
+It does have one limit.
+Claude can't watch what it made, so you still judge the final cut.
+But the hours of keyframing are gone.
+Comment FRAMES, and I'll send you the short guide I used to make this.

@@ -1,0 +1,11 @@
+*.mp4
+*.mov
+*.wav
+*.raw
+audio
+stt2
+cutdiff
+grid
+render
+.DS_Store
+ocr

@@ -1,0 +1,73 @@
+{
+ "name": "riso-print",
+ "idea": "A two-ink risograph look. Cream paper with pink halftone, a flat blue ink world, footage printed in blue. Words in Inter Tight with a slightly off-register pink shadow, keywords stamped huge in Bebas Neue pink with a blue offset. The camera drops down and right like pages pulled off a press; the paper jitters at 15 fps.",
+ "grounds": {
+  "paper": {
+   "color": "#F1E9D8",
+   "center": "#F6F0E3",
+   "halftone": [
+    24,
+    0.55,
+    "#FF48B0"
+   ],
+   "weave": 0.5,
+   "grain": 0.55,
+   "scratches": 2,
+   "vignette": 0.05,
+   "ink": "#1d4fa8",
+   "light": true
+  },
+  "blue": {
+   "color": "#1d4fa8",
+   "center": "#2457b5",
+   "halftone": [
+    28,
+    0.28,
+    "#FF48B0"
+   ],
+   "grain": 0.6,
+   "vignette": 0.12,
+   "ink": "#0e2a63"
+  }
+ },
+ "footage": {
+  "tint": [
+   "#2a5cc0",
+   0.8
+  ],
+  "contrast": 1.3,
+  "brightness": 0.02,
+  "saturation": 1
+ },
+ "colors": {
+  "accent": "#FF48B0",
+  "on_dark": "#F4ECDC",
+  "on_light": "#1d4fa8",
+  "box_dark": "#FF48B0",
+  "box_light": "#1d4fa8",
+  "plate": "#1d4fa8",
+  "tile": "#F4ECDC",
+  "tile_ink": "#1d4fa8"
+ },
+ "type": {
+  "sans": {
+   "family": "Inter Tight",
+   "file": "InterTight-Variable.ttf",
+   "weight": 600
+  },
+  "display": {
+   "family": "Bebas Neue",
+   "file": "BebasNeue-Regular.ttf"
+  },
+  "accent": {
+   "family": "Bebas Neue",
+   "file": "BebasNeue-Regular.ttf"
+  }
+ },
+ "reel": {
+  "bg": "#1d4fa8",
+  "ink": "#F4ECDC",
+  "sub": "#a9c0ea",
+  "accent": "#FF48B0"
+ }
+}

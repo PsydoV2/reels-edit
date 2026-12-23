@@ -1,0 +1,8 @@
+renders/
+.hyperframes/
+node_modules/
+.DS_Store
+work/*.wav
+work/*.mp3
+work/tr-*/
+assets/audio/src/

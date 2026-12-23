@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+/* BAKE: the face in each plate and the cutout's shape. Written by tools/bake.py, do not edit by hand. */
+:root { --c-fx: 540.0px; --c-fy: 1224.0px; --c-fw: 463.0px; --w-fx: 540.0px; --w-fy: 1322.0px; --cut-ar: 1.0400; --cut-fx: 0.4500; --cut-fy: 0.3000; --cut-ff: 0.2330; }
+/* /BAKE */
+__KIT_CSS__
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="__END__" data-width="1080" data-height="1920">
+<svg width="0" height="0" style="position:absolute"><filter id="fbx" x="-15%" y="-5%" width="130%" height="110%" color-interpolation-filters="sRGB"><feGaussianBlur id="fbxg" stdDeviation="0 0"/></filter></svg>
+
+<!-- Every scene lives inside #stage (the swipe's sideways blur sits on it). STARTER: five scenes with placeholder words.
+     Replace the words with words the speaker says, the times with their times from words.txt, and add or drop scenes. -->
+<div id="stage" style="position:absolute;left:0;top:0;width:1080px;height:1920px" data-layout-allow-overflow>
+<!-- S1  close-up: a tracker box round the head, a small line and one huge word above it -->
+<div id="s1" class="scene" data-layout-allow-overflow data-layout-allow-overlap><div class="in" id="s1in">
+  <div class="cam" id="s1cam" style="transform-origin:50% 58%">
+    <video id="s1v" class="clip" src="assets/v/close.mp4" muted playsinline data-start="0" data-duration="__S1D__" data-media-start="0" data-track-index="2"></video>
+    <div class="fbox auto" id="s1box"><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="abs sm tsh" id="s1a" style="left:176px;top:318px;font-size:66px"><span class="w">The </span><span class="w">small </span><span class="w">line</span></div>
+  <div class="bar" id="s1bar" style="left:160px;top:538px;width:610px;height:150px"></div>
+  <div class="abs g tsh" id="s1k" style="left:166px;top:392px;font-size:360px">big</div>
+</div></div>
+
+<!-- S2  wide (the real frame, wall stretched upward): caps build out of squares on the wall, then a light streak lands a second line beside the speaker -->
+<div id="s2" class="scene" data-layout-allow-overflow data-layout-allow-overlap><div class="in" id="s2in">
+  <div class="cam" id="s2cam" style="transform-origin:50% 64%">
+    <video id="s2v" class="clip" src="assets/v/wide.mp4" muted playsinline data-start="__S2S__" data-duration="__S2D__" data-media-start="__S2S__" data-track-index="2"></video>
+    <div class="abs sm tsh" id="s2a" style="left:150px;top:560px;font-size:70px"><span class="w">on </span><span class="w">the</span></div>
+    <div class="abs caps" id="s2k" style="left:144px;top:632px;width:800px;height:240px;font-size:272px;color:var(--ac);text-shadow:0 8px 40px rgba(0,0,0,.5)">WALL</div>
+    <div class="msq" id="s2m1" style="left:130px;top:650px;width:44px;height:44px"></div>
+    <div class="msq" id="s2m2" style="left:300px;top:720px;width:60px;height:60px"></div>
+    <div class="msq" id="s2m3" style="left:470px;top:640px;width:38px;height:38px"></div>
+    <div class="msq" id="s2m4" style="left:610px;top:760px;width:54px;height:54px"></div>
+    <div class="msq" id="s2m5" style="left:780px;top:668px;width:46px;height:46px"></div>
+    <div class="msq" id="s2m6" style="left:900px;top:740px;width:40px;height:40px"></div>
+    <div class="msq" id="s2m7" style="left:220px;top:810px;width:34px;height:34px"></div>
+    <div class="msq" id="s2m8" style="left:700px;top:610px;width:30px;height:30px"></div>
+    <div class="spark" id="s2p1" style="left:230px;top:930px"></div>
+    <div class="spark" id="s2p2" style="left:520px;top:950px"></div>
+    <div class="spark" id="s2p3" style="left:830px;top:920px"></div>
+    <svg class="dd" id="s2svg" style="left:0;top:0" width="1080" height="1920" viewBox="0 0 1080 1920">
+      <path id="s2st1" d="M-40 980 C 160 860, 300 1010, 470 930 S 900 760, 960 900 S 830 1080, 770 1040" fill="none" stroke="#ff8a1f" stroke-width="46" stroke-linecap="round" style="filter:blur(16px)"/>
+      <path id="s2st2" d="M-40 980 C 160 860, 300 1010, 470 930 S 900 760, 960 900 S 830 1080, 770 1040" fill="none" stroke="#fff3c4" stroke-width="11" stroke-linecap="round" style="filter:blur(1.5px)"/>
+    </svg>
+    <div class="abs sm glowtx" id="s2c" style="left:650px;top:1000px;font-size:76px;line-height:.98"><span class="w">lands </span><span class="w">right</span><br><span class="w" style="font-weight:700">here</span></div>
+  </div>
+</div></div>
+
+<!-- S3  cross collage on grey paper: duotone tiles of the speaker's own frame, the cutout in the middle, the key word across the chest and one script word -->
+<div id="s3" class="scene lt" data-layout-allow-overflow data-layout-allow-overlap>
+ <div class="bgP"></div>
+ <div class="in" id="s3in"><div class="in" id="s3z" style="transform-origin:540px 960px">
+  <div class="speck" id="s3d1" style="left:232px;top:402px;width:9px;height:9px"></div>
+  <div class="speck" id="s3d2" style="left:842px;top:352px;width:6px;height:6px"></div>
+  <div class="speck" id="s3d3" style="left:930px;top:612px;width:8px;height:8px"></div>
+  <div class="speck" id="s3d4" style="left:96px;top:870px;width:5px;height:5px"></div>
+  <div class="speck" id="s3d5" style="left:986px;top:1100px;width:10px;height:10px"></div>
+  <div class="speck" id="s3d6" style="left:150px;top:1330px;width:7px;height:7px"></div>
+  <div class="speck" id="s3d7" style="left:770px;top:1480px;width:6px;height:6px"></div>
+  <div class="speck" id="s3d8" style="left:420px;top:330px;width:5px;height:5px"></div>
+  <div class="abs" id="s3sh" style="left:250px;top:1378px;width:580px;height:60px;border-radius:50%;background:rgba(0,0,0,.35);filter:blur(26px)"></div>
+  <div class="tile" id="s3tA" style="left:385px;top:470px;width:310px;height:330px"><img src="assets/img/tA.jpg" alt=""><div class="n" id="s3n1" style="left:14px;top:8px">1</div></div>
+  <div class="tile" id="s3tB" style="left:150px;top:720px;width:330px;height:260px"><img src="assets/img/tB.jpg" alt=""></div>
+  <div class="tile" id="s3tC" style="left:600px;top:690px;width:330px;height:270px"><img src="assets/img/tC.jpg" alt=""></div>
+  <div class="cutw" id="s3cut" style="--fx:541px;--fy:796px;--fw:177px">
+    <video id="s3v" class="clip" src="assets/v/cut_col.webm" muted playsinline data-start="__S3S__" data-duration="__S3D__" data-media-start="__S3S__" data-track-index="3"></video>
+  </div>
+  <div class="tile" id="s3tF" style="left:370px;top:1180px;width:340px;height:220px"><img src="assets/img/tF.jpg" alt=""></div>
+  <div class="tile" id="s3tE" style="left:130px;top:980px;width:340px;height:280px"><img src="assets/img/tE.jpg" alt=""><div class="n" id="s3n2" style="left:14px;bottom:6px">2</div></div>
+  <div class="tile" id="s3tD" style="left:610px;top:960px;width:340px;height:290px"><img src="assets/img/tD.jpg" alt=""><div class="n" id="s3n3" style="right:14px;bottom:6px">3</div></div>
+  <div class="abs sm tsh" id="s3a" style="left:236px;top:936px;font-size:58px"><span class="w">a </span><span class="w">line </span><span class="w">about</span></div>
+  <div class="abs g tsh" id="s3k" style="left:222px;top:966px;font-size:300px">three</div>
+  <div class="abs script" id="s3s" style="left:262px;top:1172px;font-size:158px;text-shadow:0 4px 22px rgba(0,0,0,.45)">script word</div>
+ </div></div>
+</div>
+
+<!-- S4  scrapbook board: the speaker sits large and centred, the headline shrinks to a tag, a notebook page, polaroid, stopwatch and alerts sit round the head -->
+<div id="s4" class="scene lt" data-layout-allow-overflow data-layout-allow-overlap>
+ <div class="bgP"></div><div class="rays"></div>
+ <div class="in" id="s4in"><div class="in" id="s4cam" style="transform-origin:540px 900px">
+  <div class="speck" style="left:236px;top:560px;width:8px;height:8px"></div>
+  <div class="speck" style="left:420px;top:742px;width:6px;height:6px"></div>
+  <div class="speck" style="left:930px;top:905px;width:9px;height:9px"></div>
+  <div class="speck" style="left:612px;top:612px;width:5px;height:5px"></div>
+  <div class="abs" id="s4hd" style="left:0;top:0;width:1080px;height:600px;transform-origin:150px 300px">
+   <svg class="dd" id="s4brw" style="left:96px;top:404px" width="560" height="170" viewBox="0 0 560 170"><path id="s4br" d="M14 96 C 120 70, 240 110, 330 84 S 480 70, 546 92" pathLength="1" fill="none" stroke="#ff8a3a" stroke-width="92" stroke-linecap="round" opacity=".9"/></svg>
+   <div class="abs caps" id="s4h0" style="left:118px;top:300px;font-size:84px;color:var(--ink)"><span class="w">HERE </span><span class="w">IS</span></div>
+   <div class="abs caps" id="s4h1" style="left:114px;top:376px;font-size:184px;color:var(--ink)"><span class="w">THE </span><span class="w">BIG </span><span class="w">IDEA</span></div>
+  </div>
+
+  <div class="tile" id="s4ph" style="left:786px;top:268px;width:214px;height:170px"><img src="assets/img/tB.jpg" alt=""></div>
+  <div class="note" id="s4note" style="left:452px;top:296px;width:534px;height:566px">
+    <div class="ttl" style="font-size:54px"><span class="w">The </span><br><span class="w">source </span><span class="w">named</span></div>
+    <div class="ln hand" id="s4l0" style="top:206px;color:#c2530f"><span class="w">said </span><span class="w">that</span></div>
+    <div class="ln hand" id="s4l1" style="top:276px"><span class="chk"><svg viewBox="0 0 46 46"><path id="s4c1" d="M8 26 L20 38 L42 6" pathLength="1" fill="none" stroke="#ff6a1f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="w">first </span><span class="w">point</span></div>
+    <div class="ln hand" id="s4l2" style="top:346px"><span class="chk"><svg viewBox="0 0 46 46"><path id="s4c2" d="M8 26 L20 38 L42 6" pathLength="1" fill="none" stroke="#ff6a1f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="w">second </span><span class="w">point </span></div>
+    <div class="ln hand" id="s4l3" style="top:416px;left:88px"><span class="w">runs </span><span class="w">on</span></div>
+    <div class="ln hand" id="s4l4" style="top:486px"><span class="chk"><svg viewBox="0 0 46 46"><path id="s4c3" d="M8 26 L20 38 L42 6" pathLength="1" fill="none" stroke="#ff6a1f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="w">the </span><span class="w">last </span><span class="w">one</span></div>
+    <svg class="dd" style="left:86px;top:542px" width="390" height="20" viewBox="0 0 390 20"><path id="s4ul" d="M4 10 C 90 2, 230 16, 386 6" pathLength="1" fill="none" stroke="#ff6a1f" stroke-width="8" stroke-linecap="round"/></svg>
+    <div class="tape" id="s4tp2" style="left:190px;top:-20px"></div>
+  </div>
+
+  <div class="abs" id="s4polw" style="left:104px;top:590px;transform-origin:0 0">
+   <div class="pol" id="s4pol" style="left:0;top:0">
+    <img src="assets/img/polaroid.jpg" alt="">
+    <div class="cap hand" id="s4cap">a caption</div>
+    <div class="tape" id="s4tp1" style="left:96px;top:-22px"></div>
+   </div>
+  </div>
+
+  <svg class="dd" id="s4sw" style="left:138px;top:884px" width="210" height="240" viewBox="0 0 210 240">
+    <rect x="88" y="6" width="34" height="26" rx="6" fill="#15110e"/>
+    <path d="M160 52 l22 -20" stroke="#15110e" stroke-width="12" stroke-linecap="round"/>
+    <circle cx="105" cy="132" r="86" fill="#fdfcf9" stroke="#15110e" stroke-width="12"/>
+    <path id="s4arc" d="M105 62 A70 70 0 1 1 104.9 62" fill="none" stroke="#ffb27a" stroke-width="18" opacity=".85"/>
+    <path d="M105 60 v14 M105 190 v14 M33 132 h14 M163 132 h14" stroke="#15110e" stroke-width="7" stroke-linecap="round"/>
+    <g id="s4hand"><path d="M105 132 L105 72" stroke="#ff6a1f" stroke-width="11" stroke-linecap="round"/></g>
+    <circle cx="105" cy="132" r="11" fill="#15110e"/>
+  </svg>
+  <svg class="dd" style="left:70px;top:840px" width="120" height="120" viewBox="0 0 120 120"><path id="s4dd1" d="M60 14 L60 40 M22 30 L40 50 M98 30 L80 50" pathLength="1" fill="none" stroke="#ff6a1f" stroke-width="8" stroke-linecap="round"/></svg>
+
+  <div class="noti" id="s4n3" data-layout-ignore style="left:694px;top:960px"><div class="ic"><svg width="32" height="32" viewBox="0 0 32 32"><path d="M16 4 a9 9 0 0 1 9 9 v6 l3 5 H4 l3 -5 v-6 a9 9 0 0 1 9 -9 z M12 27 a4 4 0 0 0 8 0" fill="#fff"/></svg></div><div><div class="t1">An alert</div><div class="t2">just now</div></div></div>
+  <div class="noti" id="s4n2" data-layout-ignore style="left:694px;top:934px"><div class="ic"><svg width="32" height="32" viewBox="0 0 32 32"><path d="M16 4 a9 9 0 0 1 9 9 v6 l3 5 H4 l3 -5 v-6 a9 9 0 0 1 9 -9 z M12 27 a4 4 0 0 0 8 0" fill="#fff"/></svg></div><div><div class="t1">An alert</div><div class="t2">just now</div></div></div>
+  <div class="noti" id="s4noti" style="left:694px;top:908px"><div class="ic"><svg width="32" height="32" viewBox="0 0 32 32"><path d="M16 4 a9 9 0 0 1 9 9 v6 l3 5 H4 l3 -5 v-6 a9 9 0 0 1 9 -9 z M12 27 a4 4 0 0 0 8 0" fill="#fff"/></svg></div><div><div class="t1">An alert</div><div class="t2">just now</div></div></div>
+
+  <div class="cutw" id="s4cut" style="--fx:490px;--fy:1141px;--fw:275px">
+    <video id="s4v" class="clip" src="assets/v/cut_col.webm" muted playsinline data-start="__S4S__" data-duration="__S4D__" data-media-start="__S4S__" data-track-index="3"></video>
+  </div>
+ </div></div>
+</div>
+
+<!-- S5  close-up, two word blocks: a number lockup with a pill, then a text swipe to the closing line in caps -->
+<div id="s5" class="scene" data-layout-allow-overflow data-layout-allow-overlap><div class="in" id="s5in">
+  <div class="cam" id="s5cam" style="transform-origin:50% 58%">
+    <video id="s5v" class="clip" src="assets/v/close.mp4" muted playsinline data-start="__S5S__" data-duration="__S5D__" data-media-start="__S5S__" data-track-index="2"></video>
+  </div>
+  <div class="abs" id="s5t" style="left:0;top:0;width:1080px;height:760px">
+    <div class="abs sm tsh" id="s5a" style="left:176px;top:296px;font-size:66px"><span class="w">are</span></div>
+    <div class="abs g tsh" id="s5k" style="left:162px;top:356px;font-size:262px"><span class="w" id="s5num">7 </span><span class="w">times</span></div>
+    <div class="abs sm" id="s5p" style="left:330px;top:584px;font-size:72px"><span class="pill red"><span class="bg" id="s5pbg"></span><span class="w">the </span><span class="w">pill</span></span></div>
+  </div>
+  <div class="abs" id="s5u" style="left:0;top:0;width:1080px;height:760px">
+    <div class="abs sm tsh" id="s5ua" style="left:128px;top:290px;font-size:66px"><span class="w">the </span><span class="w">last</span></div>
+    <div class="abs caps tsh" id="s5uk" style="left:124px;top:372px;font-size:246px;color:#fff"><span class="w">LINE </span><span class="w">HERE</span></div>
+  </div>
+</div></div>
+
+</div>
+
+<!-- film burns, screen-blended, white peak on the cut. Tags and script lines from tools/burn.py -->
+__BURNS__
+
+<!-- sound -->
+<audio id="vo" class="clip" src="assets/audio/voice.wav" data-start="0" data-duration="__VOICE__" data-track-index="20" data-volume="1"></audio>
+__MUSIC__
+__SFX__
+</div>
+
+<script>
+(function () {
+  const tl = gsap.timeline({ paused: true });
+__KIT_JS__
+
+  // =================== the film ===================
+  const END = __END__;
+  // scene cuts, each on a frame edge. Where the clip jump-cuts (jumps.txt), put a scene cut on that frame.
+  const C1 = fr(__C1F__), C2 = fr(__C2F__), C3 = fr(__C3F__), C4 = fr(__C4F__);
+  const P5 = C4 + 1.25;                                   // the line change inside the last shot
+
+  // when each scene is on screen (a swiping side is widened by H) and how it changes: swipe, burn, swipe, burn
+  win(1, 0, C1 + H); win(2, C1 - H, C2); win(3, C2, C3 + H); win(4, C3 - H, C4); win(5, C4, null);
+  swipe(1, 2, C1); swipe(3, 4, C3);
+__BURNJS__
+
+  // =================== S1  close-up, tracker box ===================
+  push("#s1cam", 0, C1 + H, 1.05);
+  tl.fromTo("#s1box", { opacity: 0, scale: 1.28 }, { opacity: 1, scale: 1, duration: 0.2, ease: "power3.out" }, 0.03);
+  [0.36, 0.58, 0.8].forEach((t, i) => tl.to("#s1box", { x: [10, -6, 4][i], y: [-6, 4, -2][i], duration: 0.05, ease: "none" }, t));   // the tracker re-locks
+  bls("#s1a", [0.03, 0.39, 0.51]);                        // one time per word: the moment the speaker says it
+  bl("#s1k", 0.63, { b: 26, y: 34, d: 0.24 });
+  pill("#s1bar", 0.74);
+
+  // =================== S2  wide, words on the wall ===================
+  push("#s2cam", C1 - H, C2, 1.05);
+  bls("#s2a", [C1 + 0.01, C1 + 0.17], { d: 0.2 });
+  pixelReveal("#s2k", C1 + 0.33, 0.3, { w: 800, h: 240, cell: 40, seed: 11 });
+  mosaic(["#s2m1", "#s2m2", "#s2m3", "#s2m4", "#s2m5", "#s2m6", "#s2m7", "#s2m8"], C1 + 0.24);
+  sparks(["#s2p1", "#s2p2", "#s2p3"], C1 + 0.52);
+  streak(["#s2st1", "#s2st2"], C1 + 0.95, 0.46);
+  $$("#s2c .w").forEach((el, i) => glowIn(el, C1 + [1.34, 1.52, 1.64][i]));
+
+  // =================== S3  cross collage ===================
+  push("#s3z", C2, C3 + H, 1.2, 1.14);
+  tilesIn([["#s3tA", 0, -46], ["#s3tB", -54, -10], ["#s3tC", 54, -16], ["#s3tD", 50, 30], ["#s3tE", -50, 34], ["#s3tF", 0, 52]], C2);
+  tl.fromTo("#s3cut", { y: 40 }, { y: 0, duration: 0.6, ease: "power3.out" }, C2);
+  specks(["#s3d1", "#s3d2", "#s3d3", "#s3d4", "#s3d5", "#s3d6", "#s3d7", "#s3d8"], C2, C3);
+  bls("#s3a", [C2 + 0.03, C2 + 0.14, C2 + 0.38], { d: 0.2 });
+  slam("#s3k", C2 + 0.83);
+  writeOn("#s3s", C2 + 1.0, 0.34);
+  stamp("#s3n1", C2 + 0.83); stamp("#s3n2", C2 + 1.0); stamp("#s3n3", C2 + 1.17);
+
+  // =================== S4  scrapbook board ===================
+  push("#s4cam", C3 - H, C4, 1.04);                       // one slow push for the whole scene; the speaker never leaves frame
+  bls("#s4h0", [C3 + 0.16, C3 + 0.36], { c: INK, c0: AC, d: 0.22 });
+  bls("#s4h1", [C3 + 0.66, C3 + 0.96, C3 + 1.26], { c: INK, c0: AC, b: 24, d: 0.24 });
+  draw("#s4br", C3 + 0.69, 0.3);
+  gsap.set("#s4pol", { transformOrigin: "50% 40%" }); gsap.set("#s4polw", { scale: 0.8 }); card("#s4pol", C3 + 0.26, -7);
+  gsap.set("#s4tp1", { rotation: -4 }); gsap.set("#s4tp2", { rotation: 3 });
+  tl.fromTo("#s4sw", { opacity: 0, scale: 0.4, rotation: -30 }, { opacity: 1, scale: 1, rotation: -8, duration: 0.34, ease: "back.out(1.6)" }, C3 + 0.66);
+  draw("#s4dd1", C3 + 0.89, 0.24);
+  sweep(4, C3 + 0.69, C4 - 1.0, 150); sweep(4, C4 - 1.0, C4, 360, 150, "power2.inOut");   // the hand runs out the rest of the time on the speaker's last line
+  alertIn("#s4noti", C3 + 1.26, 3);
+  // the headline steps back to a tag in the corner and the notebook page takes the space
+  tl.to("#s4hd", { scale: 0.35, duration: 0.56, ease: "power2.inOut" }, C3 + 1.51);
+  tl.to("#s4polw", { y: -128, duration: 0.56, ease: "power2.inOut" }, C3 + 1.51);
+  gsap.set("#s4ph", { rotation: 6 }); tl.fromTo("#s4ph", { opacity: 0, y: 60, scale: 0.8 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "power3.out" }, C3 + 2.01);
+  gsap.set("#s4note", { transformOrigin: "50% 30%" }); card("#s4note", C3 + 1.75, 2.5, { dr: 10, d: 0.42 });
+  bls("#s4note .ttl", [C3 + 2.05, C3 + 2.3, C3 + 2.5], { c: INK, c0: AC, d: 0.2, y: 12 });
+  bls("#s4l0", [C3 + 2.7, C3 + 2.85], { c: "#c2530f", c0: AC2, d: 0.18, y: 10 });
+  bls("#s4l1", [C3 + 3.0, C3 + 3.15], { c: INK, c0: AC, d: 0.18, y: 10 });
+  bls("#s4l2", [C3 + 3.35, C3 + 3.5], { c: INK, c0: AC, d: 0.18, y: 10 });
+  bls("#s4l3", [C3 + 3.65, C3 + 3.8], { c: INK, c0: AC, d: 0.18, y: 10 });
+  bls("#s4l4", [C3 + 3.95, C3 + 4.05, C3 + 4.15], { c: INK, c0: AC, d: 0.18, y: 10 });
+  ["#s4l1", "#s4l2", "#s4l4"].forEach((q, i) => tl.fromTo(q + " .chk", { opacity: 0 }, { opacity: 1, duration: 0.1, ease: "none" }, C3 + [3.0, 3.35, 3.95][i]));
+  draw("#s4c1", C3 + 3.15, 0.16); draw("#s4c2", C3 + 3.8, 0.16); draw("#s4c3", C3 + 4.2, 0.14); draw("#s4ul", C3 + 4.15, 0.2);
+  // two more alerts stack up behind the first
+  tl.fromTo("#s4n2", { opacity: 0, scale: 0.7, y: -30, rotation: 3 }, { opacity: 1, scale: 0.93, y: 0, rotation: 3, duration: 0.34, ease: "power3.out" }, C3 + 3.65);
+  tl.fromTo("#s4n3", { opacity: 0, scale: 0.66, y: -30, rotation: 3 }, { opacity: 1, scale: 0.86, y: 0, rotation: 3, duration: 0.34, ease: "power3.out" }, C3 + 3.8);
+  bump("#s4noti", C3 + 3.65); bump("#s4noti", C3 + 3.8);
+  breathe(["#s4sw", "#s4polw", "#s4ph"], C3, C4);
+  // if the clip jump-cuts inside this scene and that frame cannot be a scene cut: jumpSlide("#s4cut", fr(302));
+
+  // =================== S5  close-up, two word blocks ===================
+  push("#s5cam", C4, END, 1.06);
+  bl("#s5a .w", C4 + 0.03, { d: 0.2 });
+  digit("#s5num", C4 + 0.3);
+  bl($$("#s5k .w")[1], C4 + 0.5, { b: 24, d: 0.24 });
+  pill("#s5pbg", C4 + 0.75); bls("#s5p", [C4 + 0.78, C4 + 0.95], { c0: "#ffffff", d: 0.18, y: 14 });
+  tswipe("#s5t", "#s5u", P5);
+  bls("#s5ua", [P5 + 0.01, P5 + 0.19], { d: 0.18 });
+  bls("#s5uk", [P5 + 0.37, P5 + 0.6], { b: 26, y: 30, d: 0.24 });
+
+  tl.set({}, {}, END);
+  window.__timelines = window.__timelines || {};
+  window.__timelines["main"] = tl;
+  tl.seek(0);
+})();
+</script>
+</body>
+</html>

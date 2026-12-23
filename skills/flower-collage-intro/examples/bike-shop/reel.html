@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+@font-face { font-family: "Instrument Serif"; font-style: italic; font-weight: 400; src: url("assets/fonts/InstrumentSerif-Italic.ttf") format("truetype"); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #080c1a; }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Poppins", sans-serif; -webkit-font-smoothing: antialiased; background: #080c1a; }
+.abs { position: absolute; }
+/* top: the cream and orange paper world from the edit, fading into navy */
+#sky { position: absolute; left: -40px; right: -40px; top: -40px; height: 1170px; background:
+  radial-gradient(60% 46% at 0% 0%, rgba(255,140,64,.62), transparent 72%),
+  radial-gradient(56% 44% at 100% 6%, rgba(255,128,52,.58), transparent 72%),
+  linear-gradient(180deg, #fff3e6 0%, #ffffff 16%, #ffe3cc 34%, #ffb27a 56%, #c2561a 78%, #3a1a10 100%);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 52%, transparent 96%); mask-image: linear-gradient(180deg, #000 0%, #000 52%, transparent 96%); }
+#dots { position: absolute; left: -40px; right: -40px; top: -40px; height: 900px; background-image: radial-gradient(circle, rgba(196,110,48,.34) 0 3px, transparent 3.8px); background-size: 30px 30px;
+  -webkit-mask-image: radial-gradient(90% 70% at 50% 10%, #000 20%, transparent 82%); mask-image: radial-gradient(90% 70% at 50% 10%, #000 20%, transparent 82%); }
+#codew { position: absolute; left: 0; right: 0; top: 910px; bottom: 0; overflow: hidden; opacity: .5;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%); mask-image: linear-gradient(180deg, transparent 0%, #000 22%); }
+#code { position: absolute; left: 0; top: 0; width: 1080px; filter: blur(2.5px); }
+.ln { position: relative; height: 34px; }
+.ln i { position: absolute; top: 9px; height: 15px; border-radius: 4px; display: block; }
+#scan { position: absolute; left: 0; right: 0; top: 870px; bottom: 0; background: repeating-linear-gradient(180deg, rgba(8,12,26,0) 0 5px, rgba(8,12,26,.55) 5px 8px); }
+#shade { position: absolute; left: 0; right: 0; top: 1060px; height: 600px; background: radial-gradient(70% 60% at 50% 50%, rgba(8,12,26,.82), rgba(8,12,26,0) 100%); }
+.box { position: absolute; border-radius: 38px; overflow: hidden; background: #080c1a; }
+.box video { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; object-fit: cover; }
+.ring { position: absolute; border-radius: 42px; border: 4px solid #fff; box-shadow: 0 0 0 1px rgba(255,255,255,.5), 0 0 46px 6px rgba(255,150,84,.75), inset 0 0 26px rgba(255,170,110,.35); }
+.pill { position: absolute; display: flex; align-items: center; justify-content: center; border-radius: 60px; font-weight: 500; letter-spacing: -0.03em; color: #17110d; white-space: nowrap; }
+#pa { left: 134px; top: 276px; width: 264px; height: 70px; font-size: 43px; background: linear-gradient(180deg, #ffc294, #ff7d33); box-shadow: 0 0 34px rgba(255,125,51,.8); }
+#pb { left: 304px; top: 1062px; width: 204px; height: 56px; font-size: 34px; background: #fff; box-shadow: 0 10px 26px -8px rgba(0,0,0,.6); }
+.t { position: absolute; left: 0; width: 1080px; text-align: center; color: #fff; white-space: nowrap; }
+.t1 { top: 1134px; font-size: 64px; font-weight: 300; letter-spacing: -0.035em; }
+.t2 { top: 1180px; font-size: 150px; font-weight: 700; letter-spacing: -0.05em; line-height: 1.4; }
+.t2 span { display: inline-block; background: linear-gradient(180deg, #ffe0c7 0%, #ffa466 46%, #ff6a1f 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 26px rgba(255,106,31,.45)); padding: 0 .05em; }
+/* below y 1150 the like/comment buttons sit at x 920+: the sub line is 700 wide, centred, and wraps in two balanced lines */
+.t3 { top: 1386px; left: 190px; width: 700px; white-space: normal; text-wrap: balance; font-size: 56px; font-weight: 400; letter-spacing: -0.035em; line-height: 1.3; text-shadow: 0 2px 16px rgba(4,6,13,.8); }
+.t3 em { font-family: "Instrument Serif", serif; font-style: italic; font-size: 72px; letter-spacing: -0.02em; color: #ff9a56; line-height: 1; white-space: nowrap; }
+.t3 .emo { font-size: 58px; letter-spacing: 0; text-shadow: none; }
+.fl { position: absolute; } .fl img { display: block; width: 100%; height: auto; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="18.62" data-width="1080" data-height="1920">
+  <div id="sky" data-layout-allow-overflow></div><div id="dots" data-layout-allow-overflow></div>
+  <div id="codew"><div id="code">
+<div class="ln"><i style="left:172px;width:228px;background:#c084fc"></i><i style="left:416px;width:103px;background:#7c8cff"></i></div>
+<div class="ln"><i style="left:128px;width:125px;background:#5fd0c5"></i><i style="left:269px;width:52px;background:#7c8cff"></i><i style="left:337px;width:59px;background:#7c8cff"></i><i style="left:412px;width:207px;background:#ff7d33"></i></div>
+<div class="ln"><i style="left:128px;width:219px;background:#ff7d33"></i><i style="left:363px;width:209px;background:#ffb27a"></i><i style="left:588px;width:220px;background:#7c8cff"></i></div>
+<div class="ln"></div>
+<div class="ln"><i style="left:128px;width:105px;background:#ffb27a"></i><i style="left:249px;width:206px;background:#8d9bb5"></i><i style="left:471px;width:146px;background:#c084fc"></i><i style="left:633px;width:46px;background:#e9e3da"></i><i style="left:695px;width:74px;background:#ffd166"></i><i style="left:785px;width:115px;background:#5fd0c5"></i></div>
+<div class="ln"><i style="left:128px;width:268px;background:#ffb27a"></i><i style="left:412px;width:181px;background:#7c8cff"></i><i style="left:609px;width:162px;background:#ffb27a"></i><i style="left:787px;width:151px;background:#e9e3da"></i><i style="left:954px;width:79px;background:#7c8cff"></i></div>
+<div class="ln"><i style="left:40px;width:138px;background:#e9e3da"></i><i style="left:194px;width:117px;background:#c084fc"></i><i style="left:327px;width:219px;background:#8d9bb5"></i><i style="left:562px;width:152px;background:#ffd166"></i><i style="left:730px;width:240px;background:#ffb27a"></i></div>
+<div class="ln"></div>
+<div class="ln"><i style="left:40px;width:119px;background:#ffd166"></i><i style="left:175px;width:48px;background:#ff7d33"></i><i style="left:239px;width:144px;background:#8d9bb5"></i><i style="left:399px;width:106px;background:#ff7d33"></i><i style="left:521px;width:210px;background:#7c8cff"></i></div>
+<div class="ln"><i style="left:40px;width:168px;background:#7c8cff"></i><i style="left:224px;width:98px;background:#ff7d33"></i></div>
+<div class="ln"><i style="left:128px;width:241px;background:#ff7d33"></i><i style="left:385px;width:200px;background:#ff7d33"></i><i style="left:601px;width:77px;background:#c084fc"></i><i style="left:694px;width:150px;background:#ffd166"></i></div>
+<div class="ln"><i style="left:84px;width:187px;background:#8d9bb5"></i><i style="left:287px;width:211px;background:#5fd0c5"></i></div>
+<div class="ln"><i style="left:172px;width:124px;background:#8d9bb5"></i><i style="left:312px;width:224px;background:#ffd166"></i><i style="left:552px;width:136px;background:#5fd0c5"></i><i style="left:704px;width:70px;background:#ffd166"></i></div>
+<div class="ln"></div>
+<div class="ln"><i style="left:172px;width:216px;background:#ffd166"></i><i style="left:404px;width:249px;background:#ff7d33"></i></div>
+<div class="ln"><i style="left:172px;width:265px;background:#ffd166"></i><i style="left:453px;width:250px;background:#5fd0c5"></i><i style="left:719px;width:114px;background:#7c8cff"></i><i style="left:849px;width:162px;background:#7c8cff"></i></div>
+<div class="ln"><i style="left:128px;width:79px;background:#e9e3da"></i><i style="left:223px;width:235px;background:#7c8cff"></i></div>
+<div class="ln"></div>
+<div class="ln"><i style="left:172px;width:228px;background:#7c8cff"></i><i style="left:416px;width:110px;background:#e9e3da"></i><i style="left:542px;width:44px;background:#e9e3da"></i></div>
+<div class="ln"><i style="left:40px;width:268px;background:#c084fc"></i><i style="left:324px;width:257px;background:#ff7d33"></i><i style="left:597px;width:255px;background:#ff7d33"></i><i style="left:868px;width:40px;background:#8d9bb5"></i></div>
+<div class="ln"><i style="left:40px;width:241px;background:#ffd166"></i><i style="left:297px;width:140px;background:#ff7d33"></i><i style="left:453px;width:188px;background:#8d9bb5"></i></div>
+<div class="ln"></div>
+<div class="ln"><i style="left:40px;width:164px;background:#e9e3da"></i><i style="left:220px;width:190px;background:#ff7d33"></i></div>
+<div class="ln"></div>
+<div class="ln"><i style="left:128px;width:268px;background:#ffb27a"></i><i style="left:412px;width:115px;background:#ff7d33"></i><i style="left:543px;width:253px;background:#e9e3da"></i></div>
+<div class="ln"><i style="left:40px;width:228px;background:#ffd166"></i><i style="left:284px;width:266px;background:#7c8cff"></i><i style="left:566px;width:112px;background:#c084fc"></i><i style="left:694px;width:165px;background:#ffd166"></i></div>
+<div class="ln"><i style="left:128px;width:206px;background:#c084fc"></i><i style="left:350px;width:244px;background:#ffb27a"></i></div>
+<div class="ln"><i style="left:172px;width:106px;background:#5fd0c5"></i><i style="left:294px;width:79px;background:#ff7d33"></i><i style="left:389px;width:95px;background:#ffb27a"></i><i style="left:500px;width:97px;background:#ffd166"></i><i style="left:613px;width:174px;background:#e9e3da"></i></div>
+<div class="ln"><i style="left:128px;width:42px;background:#ffd166"></i><i style="left:186px;width:213px;background:#ff7d33"></i><i style="left:415px;width:130px;background:#c084fc"></i></div>
+<div class="ln"><i style="left:172px;width:71px;background:#ff7d33"></i><i style="left:259px;width:79px;background:#e9e3da"></i><i style="left:354px;width:137px;background:#c084fc"></i></div>
+<div class="ln"><i style="left:172px;width:90px;background:#5fd0c5"></i><i style="left:278px;width:107px;background:#ffb27a"></i></div>
+<div class="ln"><i style="left:128px;width:127px;background:#ff7d33"></i><i style="left:271px;width:138px;background:#ffb27a"></i><i style="left:425px;width:83px;background:#e9e3da"></i></div>
+<div class="ln"><i style="left:172px;width:138px;background:#7c8cff"></i><i style="left:326px;width:72px;background:#8d9bb5"></i><i style="left:414px;width:109px;background:#8d9bb5"></i></div>
+<div class="ln"><i style="left:128px;width:264px;background:#ffd166"></i><i style="left:408px;width:198px;background:#5fd0c5"></i><i style="left:622px;width:126px;background:#7c8cff"></i></div>
+<div class="ln"><i style="left:172px;width:74px;background:#8d9bb5"></i><i style="left:262px;width:255px;background:#ffb27a"></i><i style="left:533px;width:105px;background:#8d9bb5"></i></div>
+<div class="ln"><i style="left:128px;width:224px;background:#e9e3da"></i><i style="left:368px;width:75px;background:#5fd0c5"></i><i style="left:459px;width:238px;background:#7c8cff"></i></div>
+<div class="ln"><i style="left:84px;width:159px;background:#7c8cff"></i><i style="left:259px;width:229px;background:#8d9bb5"></i></div>
+<div class="ln"><i style="left:172px;width:135px;background:#5fd0c5"></i><i style="left:323px;width:231px;background:#ffd166"></i><i style="left:570px;width:160px;background:#5fd0c5"></i><i style="left:746px;width:248px;background:#ffb27a"></i></div>
+<div class="ln"><i style="left:172px;width:194px;background:#e9e3da"></i><i style="left:382px;width:144px;background:#c084fc"></i><i style="left:542px;width:70px;background:#e9e3da"></i></div>
+<div class="ln"><i style="left:40px;width:68px;background:#ffd166"></i><i style="left:124px;width:78px;background:#5fd0c5"></i><i style="left:218px;width:255px;background:#c084fc"></i></div>
+<div class="ln"><i style="left:84px;width:42px;background:#ffb27a"></i><i style="left:142px;width:97px;background:#e9e3da"></i></div>
+<div class="ln"><i style="left:128px;width:181px;background:#5fd0c5"></i><i style="left:325px;width:168px;background:#7c8cff"></i><i style="left:509px;width:174px;background:#ffb27a"></i><i style="left:699px;width:167px;background:#8d9bb5"></i></div>
+<div class="ln"><i style="left:84px;width:226px;background:#ff7d33"></i><i style="left:326px;width:113px;background:#8d9bb5"></i><i style="left:455px;width:188px;background:#ffb27a"></i><i style="left:659px;width:206px;background:#c084fc"></i></div>
+<div class="ln"></div>
+<div class="ln"><i style="left:172px;width:262px;background:#ffd166"></i><i style="left:450px;width:122px;background:#ffd166"></i><i style="left:588px;width:92px;background:#8d9bb5"></i><i style="left:696px;width:87px;background:#e9e3da"></i></div>
+<div class="ln"><i style="left:172px;width:139px;background:#5fd0c5"></i><i style="left:327px;width:94px;background:#e9e3da"></i><i style="left:437px;width:229px;background:#c084fc"></i><i style="left:682px;width:233px;background:#5fd0c5"></i></div>
+<div class="ln"><i style="left:128px;width:152px;background:#5fd0c5"></i><i style="left:296px;width:204px;background:#e9e3da"></i><i style="left:516px;width:139px;background:#ffd166"></i><i style="left:671px;width:209px;background:#ff7d33"></i></div>
+<div class="ln"><i style="left:128px;width:188px;background:#ffd166"></i><i style="left:332px;width:197px;background:#ff7d33"></i><i style="left:545px;width:91px;background:#ffb27a"></i><i style="left:652px;width:64px;background:#c084fc"></i><i style="left:732px;width:175px;background:#e9e3da"></i></div>
+<div class="ln"><i style="left:84px;width:216px;background:#ffb27a"></i><i style="left:316px;width:102px;background:#5fd0c5"></i><i style="left:434px;width:65px;background:#c084fc"></i><i style="left:515px;width:164px;background:#5fd0c5"></i><i style="left:695px;width:58px;background:#e9e3da"></i></div>
+<div class="ln"><i style="left:172px;width:51px;background:#ffd166"></i><i style="left:239px;width:143px;background:#ffd166"></i></div>
+<div class="ln"></div>
+<div class="ln"><i style="left:40px;width:119px;background:#5fd0c5"></i><i style="left:175px;width:69px;background:#5fd0c5"></i></div>
+<div class="ln"><i style="left:40px;width:126px;background:#ff7d33"></i><i style="left:182px;width:74px;background:#c084fc"></i><i style="left:272px;width:59px;background:#7c8cff"></i><i style="left:347px;width:97px;background:#ffb27a"></i><i style="left:460px;width:97px;background:#5fd0c5"></i></div>
+<div class="ln"><i style="left:172px;width:130px;background:#5fd0c5"></i><i style="left:318px;width:71px;background:#5fd0c5"></i><i style="left:405px;width:206px;background:#7c8cff"></i></div>
+<div class="ln"><i style="left:40px;width:218px;background:#8d9bb5"></i><i style="left:274px;width:131px;background:#ffb27a"></i><i style="left:421px;width:182px;background:#8d9bb5"></i><i style="left:619px;width:155px;background:#ffd166"></i><i style="left:790px;width:109px;background:#ffd166"></i></div>
+<div class="ln"><i style="left:40px;width:60px;background:#ffd166"></i><i style="left:116px;width:78px;background:#5fd0c5"></i><i style="left:210px;width:108px;background:#e9e3da"></i><i style="left:334px;width:84px;background:#7c8cff"></i></div>
+<div class="ln"><i style="left:172px;width:149px;background:#7c8cff"></i><i style="left:337px;width:106px;background:#8d9bb5"></i><i style="left:459px;width:95px;background:#ffb27a"></i><i style="left:570px;width:120px;background:#ffb27a"></i><i style="left:706px;width:212px;background:#5fd0c5"></i></div>
+<div class="ln"><i style="left:40px;width:168px;background:#c084fc"></i><i style="left:224px;width:202px;background:#ffb27a"></i><i style="left:442px;width:186px;background:#c084fc"></i><i style="left:644px;width:237px;background:#8d9bb5"></i></div>
+<div class="ln"><i style="left:40px;width:122px;background:#e9e3da"></i><i style="left:178px;width:82px;background:#7c8cff"></i><i style="left:276px;width:192px;background:#e9e3da"></i><i style="left:484px;width:77px;background:#7c8cff"></i></div>
+<div class="ln"><i style="left:40px;width:109px;background:#ffb27a"></i><i style="left:165px;width:262px;background:#ffb27a"></i><i style="left:443px;width:166px;background:#e9e3da"></i></div>
+<div class="ln"><i style="left:84px;width:165px;background:#ffd166"></i><i style="left:265px;width:191px;background:#5fd0c5"></i><i style="left:472px;width:83px;background:#ff7d33"></i><i style="left:571px;width:67px;background:#ffd166"></i></div>
+<div class="ln"><i style="left:172px;width:227px;background:#7c8cff"></i><i style="left:415px;width:259px;background:#c084fc"></i><i style="left:690px;width:42px;background:#ff7d33"></i><i style="left:748px;width:53px;background:#5fd0c5"></i></div>
+<div class="ln"><i style="left:84px;width:192px;background:#8d9bb5"></i><i style="left:292px;width:163px;background:#8d9bb5"></i><i style="left:471px;width:75px;background:#e9e3da"></i><i style="left:562px;width:152px;background:#5fd0c5"></i><i style="left:730px;width:54px;background:#7c8cff"></i><i style="left:800px;width:230px;background:#c084fc"></i></div>
+<div class="ln"><i style="left:84px;width:231px;background:#e9e3da"></i><i style="left:331px;width:105px;background:#8d9bb5"></i><i style="left:452px;width:105px;background:#e9e3da"></i><i style="left:573px;width:247px;background:#7c8cff"></i><i style="left:836px;width:59px;background:#5fd0c5"></i></div>
+  </div></div>
+  <div id="scan"></div><div id="shade"></div>
+  <div class="fl" id="f1" style="left:880px;top:84px;width:120px"><img src="assets/star_a.png" alt=""></div>
+  <div class="fl" id="f2" style="left:610px;top:874px;width:84px"><img src="assets/star_b.png" alt=""></div>
+
+  <div class="abs" id="ga" style="left:0;top:0;width:1080px;height:1920px">
+   <div class="box" style="left:100px;top:310px;width:880px;height:495px" data-layout-allow-overflow><video id="va" class="clip" src="assets/after.mp4" muted playsinline data-start="0" data-duration="18.610" data-media-start="0" data-track-index="2"></video></div>
+   <div class="ring" style="left:96px;top:306px;width:888px;height:503px"></div>
+   <div class="pill" id="pa">After</div>
+  </div>
+  <div class="abs" id="gb" style="left:0;top:0;width:1080px;height:1920px">
+   <div class="box" style="left:100px;top:843px;width:440px;height:248px;border-radius:28px" data-layout-allow-overflow><video id="vb" class="clip" src="assets/before.mp4" muted playsinline data-start="0" data-duration="18.610" data-media-start="0" data-track-index="3"></video></div>
+   <div class="ring" style="left:96px;top:839px;width:448px;height:256px;border-radius:32px;box-shadow:0 0 0 1px rgba(255,255,255,.5), 0 0 30px 2px rgba(255,255,255,.35)"></div>
+   <div class="pill" id="pb">Before</div>
+  </div>
+
+  <div class="t t1" id="a1" data-layout-allow-occlusion data-layout-allow-overlap>Watch</div>
+  <div class="t t2" id="a2" data-layout-allow-occlusion data-layout-allow-overlap><span>one clip</span></div>
+  <div class="t t3" id="a3" data-layout-allow-occlusion data-layout-allow-overlap>into a <em>paper</em> collage <span class="emo">🌼</span></div>
+  <div class="t t1" id="b1" style="opacity:0" data-layout-allow-occlusion data-layout-allow-overlap>Made with</div>
+  <div class="t t2" id="b2" style="opacity:0" data-layout-allow-occlusion data-layout-allow-overlap><span>code</span></div>
+  <div class="t t3" id="b3" style="opacity:0" data-layout-allow-occlusion data-layout-allow-overlap>and one<br><em>short recording</em></div>
+
+  <audio id="au" class="clip" src="assets/audio.wav" data-start="0" data-duration="18.610" data-track-index="20" data-volume="1"></audio>
+</div>
+<script>
+(function () {
+  const tl = gsap.timeline({ paused: true }), END = 18.62;
+  tl.fromTo("#code", { y: 0 }, { y: -420, duration: END, ease: "none" }, 0);          // the code scrolls slowly
+  tl.fromTo("#dots", { y: 0 }, { y: -30, duration: END, ease: "none" }, 0);
+  // everything is on screen from frame one (the first frame is the cover); the frames only settle
+  tl.fromTo("#ga", { scale: 1.04, transformOrigin: "540px 557px" }, { scale: 1, duration: 0.6, ease: "expo.out" }, 0);
+  tl.fromTo("#gb", { scale: 1.04, transformOrigin: "320px 967px" }, { scale: 1, duration: 0.6, ease: "expo.out" }, 0.06);
+  tl.fromTo("#f1", { scale: 0, rotation: -60 }, { scale: 1, rotation: 0, duration: 0.5, ease: "back.out(2)" }, 0.4); tl.to("#f1", { rotation: 40, duration: END - 0.9, ease: "none" }, 0.9);
+  tl.fromTo("#f2", { scale: 0, rotation: 50 }, { scale: 1, rotation: 0, duration: 0.5, ease: "back.out(2)" }, 0.55); tl.to("#f2", { rotation: -30, duration: END - 1.05, ease: "none" }, 1.05);
+  // headline swap: the first one lifts out, the comment line rises in
+  const SW = 3.45;
+  tl.to(["#a1", "#a2", "#a3"], { y: -40, opacity: 0, filter: "blur(10px)", duration: 0.26, ease: "power2.in", stagger: 0.035 }, SW - 0.24);
+  tl.fromTo(["#b1", "#b2", "#b3"], { y: 54, opacity: 0, filter: "blur(12px)" }, { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.55, ease: "expo.out", stagger: 0.07, immediateRender: false }, SW + 0.04);
+  tl.fromTo("#b2 span", { scale: 0.86 }, { scale: 1, duration: 0.6, ease: "back.out(2.2)", immediateRender: false }, SW + 0.11);
+  tl.set({}, {}, END);
+  window.__timelines = window.__timelines || {}; window.__timelines["main"] = tl; tl.seek(0);
+})();
+</script>
+</body>
+</html>

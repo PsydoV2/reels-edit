@@ -1,0 +1,157 @@
+<template>
+  <style>
+    /* BLANK ENGINE. No look, only the machinery every style needs, with plain defaults.
+       Four blocks are yours to write, here and in the script below: GROUND, TYPE, MOVES, SURFACES.
+       Leave the rest (timeline, clock, scene, plates) as it is. See reference/new-style.md. */
+    #root { position: absolute; inset: 0; overflow: hidden; background: #14161b; }
+    #f-all { position: absolute; inset: 0; overflow: hidden; color: var(--ink); font-family: "{{FONT_TEXT}}", sans-serif; --a: #4f8cff; --b: #ff7a45; --ink: #f3f3f1; --mute: rgba(243, 243, 241, 0.5); --ground: #14161b; }
+    #f-all div, #f-all span, #f-all i, #f-all b, #f-all u { box-sizing: border-box; }
+    #f-all i, #f-all b, #f-all u { font-style: normal; font-weight: inherit; text-decoration: none; }
+    .abs { position: absolute; }
+
+    /* ===== GROUND: what is behind everything. A flat colour here. Add layers inside #bg; move them in the script's GROUND block. ===== */
+    #bg { position: absolute; inset: 0; background: var(--ground); }
+
+    /* footage plates (src/plates.json): each clip sits in a wrapper that scenes place, round and fade */
+    .pl { position: absolute; left: 0; top: 0; width: {{W}}px; height: {{H}}px; overflow: hidden; opacity: 0; }
+    .pl video, .pl img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+    .sc { position: absolute; inset: 0; display: none; }
+
+    /* ===== TYPE: faces, weights, and the classes a word can take ===== */
+    .t { position: absolute; font-weight: 500; letter-spacing: -0.02em; line-height: 1.15; white-space: nowrap; color: var(--ink); }
+    .t.c { left: 0; width: {{W}}px; text-align: center; }
+    .em { font-weight: 700; }
+    .ac { color: var(--a); }
+    .bc { color: var(--b); }
+    .mu { color: var(--mute); }
+    .mono { font-family: "JetBrains Mono", monospace; letter-spacing: 0; }
+    .wd { display: inline-block; white-space: pre; }
+    .lbl { position: absolute; font: 500 20px "JetBrains Mono", monospace; letter-spacing: 0.18em; text-transform: uppercase; color: var(--mute); white-space: nowrap; }
+    /* caption: the spoken sentence low in the frame. Not needed when the narration is the type itself. */
+    #f-cap { position: absolute; left: 7%; width: 86%; bottom: 9%; text-align: center; font-weight: 500; font-size: 40px; line-height: 1.25; }   /* the size is set from the frame in the script */
+    #f-cap .crow { display: none; }
+    /* corner labels */
+    .hud { position: absolute; font: 500 18px "JetBrains Mono", monospace; letter-spacing: 0.18em; text-transform: uppercase; color: var(--mute); white-space: nowrap; }
+
+    /* ===== SURFACES: boxes, cards, windows, line art ===== */
+    .box { position: absolute; border: 2px solid var(--mute); border-radius: 12px; }
+    svg.ic { position: absolute; overflow: visible; }
+    svg.ic * { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    /* the travelling point: one small thing that moves between scenes and ties them together */
+    #pt { position: absolute; left: 0; top: 0; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--a); opacity: 0; }
+  </style>
+
+  <div id="root" data-composition-id="film" data-width="{{W}}" data-height="{{H}}">
+    <div id="f-all">
+      <div id="bg"></div>
+      <div id="f-plates" class="abs" style="inset: 0">
+<!--PLATES-->
+      </div>
+      <div id="f-scenes" class="abs" style="inset: 0"></div>
+      <div id="f-cap"></div>
+      <span class="hud" style="left: 4%; top: 5%">{{HUD_LEFT}}</span>
+      <span class="hud" style="right: 4%; top: 5%">{{HUD_RIGHT}}</span>
+      <span class="hud" id="hud-bl" style="left: 4%; bottom: 5%"></span>
+      <div id="pt"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      /*__DATA__*/
+      const $ = (s) => document.querySelector(s);
+      const ACC = THEME.accent, SEC = THEME.second, INK = THEME.ink || "#f3f3f1", GROUND = THEME.ground || "#14161b";
+      const NS = "http://www.w3.org/2000/svg", VW = SIZE[0], VH = SIZE[1];
+
+      function build() {
+        const rootTl = gsap.timeline({ paused: true });
+        const tl = gsap.timeline();
+        rootTl.add(tl, 0);
+        const W = WORDS.map((q) => q[1]), WE = WORDS.map((q) => q[2]), TX = WORDS.map((q) => q[0]);
+        const ticks = [];                    /* per-frame work: ticks.push((T) => ...). GSAP's onUpdate does not fire when the renderer seeks. */
+        const all = $("#f-all"); all.style.setProperty("--a", ACC); all.style.setProperty("--b", SEC); all.style.setProperty("--ink", INK); all.style.setProperty("--ground", GROUND); $("#root").style.background = GROUND;
+        const mk = (parent, cls = "abs", css = "", html = "") => { const e = document.createElement("div"); e.className = cls; e.style.cssText = css; e.innerHTML = html; parent.appendChild(e); return e; };
+        const svg = (parent, x, y, w, h, inner) => { const s = document.createElementNS(NS, "svg"); s.setAttribute("class", "ic"); s.setAttribute("width", w); s.setAttribute("height", h); s.setAttribute("viewBox", `0 0 ${w} ${h}`); s.style.left = x + "px"; s.style.top = y + "px"; s.innerHTML = inner; parent.appendChild(s); return s; };
+        const hash = (n) => { let q = Math.imul((n | 0) ^ 0x9e3779b9, 0x85ebca6b); q ^= q >>> 13; q = Math.imul(q, 0xc2b2ae35); q ^= q >>> 16; return (q >>> 0) / 4294967296; };   /* repeatable "random": hash(7) is always the same number */
+        const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+        const P0 = (t) => Math.max(0, t);
+
+        /* ---------- scenes: scene(id, t0, t1) → a full-frame container shown from t0 to t1 (null = to the end) ---------- */
+        const SC = {};
+        function scene(id, t0, t1) { const e = mk($("#f-scenes"), "sc"); SC[id] = e; tl.set(e, { display: "block" }, P0(t0)); if (t1 != null) tl.set(e, { display: "none" }, t1); return e; }
+
+        /* ===== MOVES: how things arrive and leave. Rewrite these two first; they are most of a style's feel. ===== */
+        const arrive = (el, t, d = 0.4, o = {}) => tl.fromTo(el, { opacity: 0, y: o.y != null ? o.y : 12 }, { opacity: o.to != null ? o.to : 1, y: 0, duration: d, ease: "power2.out" }, P0(t));
+        const leave = (el, t, d = 0.3, o = {}) => tl.to(el, { opacity: 0, y: o.y != null ? o.y : -8, duration: d, ease: "power2.in" }, t);
+        /* a slow constant scale across a stretch, so a held line is never frozen */
+        const drift = (el, t0, t1, from = 1, to = 1.04) => tl.fromTo(el, { scale: from }, { scale: to, duration: t1 - t0, ease: "none", immediateRender: false }, P0(t0));
+        /* stroke: an SVG path draws itself (hidden until it starts). erase: it retracts the way it came. */
+        function stroke(p, t, d = 0.6, ease = "power2.inOut") { const L = (p.getTotalLength ? p.getTotalLength() : 600) + 1; p._L = L; gsap.set(p, { opacity: 0, attr: { "stroke-dasharray": L, "stroke-dashoffset": L } }); tl.set(p, { opacity: 1 }, P0(t)); tl.to(p, { attr: { "stroke-dashoffset": 0 }, duration: d, ease }, P0(t)); return p; }
+        const erase = (p, t, d = 0.3) => tl.to(p, { attr: { "stroke-dashoffset": p._L || 600 }, duration: d, ease: "power2.in" }, t);
+        /* typeInto(el, text, t0, dur, { fixed }): characters appear one by one. fixed: true keeps the full width from the start, for centred or right-aligned text (otherwise it shifts with every character) */
+        function typeInto(el, text, t0, dur, o = {}) { const out = []; [...text].forEach((ch, i, a) => { const s = document.createElement("span"); s.textContent = ch; s.style.whiteSpace = "pre"; if (o.fixed) s.style.opacity = 0; else s.style.display = "none"; el.appendChild(s); out.push(s); tl.set(s, o.fixed ? { opacity: 1 } : { display: "inline" }, t0 + (dur * i) / a.length); }); return out; }
+
+        /* ===== TYPE: narration words as type. Each word arrives as it is spoken. ===== */
+        /* say(el, items): items are word indexes; [i, "em ac"] gives that word classes; [i, "", "text"] replaces its text; { t: "literal", at: seconds } is a word that isn't spoken */
+        function say(el, items, o = {}) {
+          const out = [];
+          items.forEach((it, k) => { const idx = Array.isArray(it) ? it[0] : typeof it === "number" ? it : null, cls = Array.isArray(it) ? it[1] || "" : ""; const s = document.createElement("span"); s.className = "wd " + cls; s.textContent = (idx != null ? (Array.isArray(it) && it[2] != null ? it[2] : TX[idx]) : it.t) + (k < items.length - 1 ? " " : ""); el.appendChild(s); out.push(s);
+            const at = idx != null ? W[idx] - 0.06 : it.at; if (at != null) arrive(s, at, o.d || 0.35, { y: o.y }); });
+          return out;
+        }
+        const mc = document.createElement("canvas").getContext("2d");
+        /* line(parent, classes, css, items, { maxW }) → a .t element; .words are its spans. maxW shrinks the font so the line fits that many pixels. */
+        const line = (parent, cls, css, items, o = {}) => { const e = mk(parent, "t " + cls, css); e.words = say(e, items, o);
+          if (o.maxW) { const fs = parseFloat(e.style.fontSize), wt = /\bem\b/.test(cls) ? 700 : 500; mc.font = `${wt} 100px "{{FONT_TEXT}}"`; const w = (mc.measureText(e.textContent).width / 100 - 0.02 * e.textContent.length) * fs; if (w > o.maxW) e.style.fontSize = Math.floor((fs * o.maxW) / w) + "px"; }
+          return e; };
+        /* caption(rows): rows are [first word, last word, hideAt?]. caption(LINES) follows script.txt line by line. The word being spoken takes the accent. */
+        function caption(rows) {
+          rows = rows.filter((r) => r[1] < W.length); $("#f-cap").style.fontSize = Math.round(Math.min(VW, VH) * 0.037) + "px";
+          if (VH > VW) Object.assign($("#f-cap").style, { left: VW * 0.176 + "px", width: VW * 0.648 + "px", bottom: VH * 0.175 + "px" });   /* 9:16: inside the phone safe area */
+          rows.forEach(([a, z, end], k) => { const row = mk($("#f-cap"), "crow"), on = P0(W[a] - 0.08), off = end != null ? end : rows[k + 1] ? W[rows[k + 1][0]] - 0.08 : WE[z] + 0.8;
+            tl.set(row, { display: "block" }, on); tl.set(row, { display: "none" }, off);
+            for (let i = a; i <= z; i++) { const s = document.createElement("span"); s.textContent = TX[i] + (i < z ? " " : ""); s.style.opacity = 0.4; row.appendChild(s); tl.set(s, { opacity: 1, color: ACC }, P0(W[i] - 0.03)); tl.set(s, { color: INK }, i < z ? W[i + 1] - 0.03 : WE[i] + 0.2); } });
+        }
+        /* label(t, "text"): the bottom-left corner label from time t on */
+        const LABELS = [];
+        const label = (t, txt) => LABELS.push([P0(t), txt]);
+
+        /* ---------- the travelling point ---------- */
+        /* pointTo(t, x, y, d, { ease, from }): move there. Calls can be made in any order; they are sorted by time. pointShow / pointHide fade it. */
+        const PT = [];
+        function pointTo(t, x, y, d = 0.4, o = {}) { PT.push({ t0: P0(t), t1: P0(t) + d, b: [x, y], from: o.from || null, ease: gsap.parseEase(o.ease || "power2.inOut"), n: PT.length }); }
+        const ptPos = (segs, T) => { let s = null; for (const q of segs) { if (q.t0 <= T) s = q; else break; } if (!s) return segs.length ? segs[0].a : [VW / 2, VH / 2]; const u = s.ease(clamp((T - s.t0) / Math.max(1e-6, s.t1 - s.t0))); return [s.a[0] + (s.b[0] - s.a[0]) * u, s.a[1] + (s.b[1] - s.a[1]) * u]; };
+        const pointAt = (T) => ptPos(PT, T);       /* where the point is at time T (only valid inside ticks, after all scenes are built) */
+        const pointShow = (t, d = 0.2) => tl.to("#pt", { opacity: 1, duration: d, ease: "none" }, P0(t));
+        const pointHide = (t, d = 0.2) => tl.to("#pt", { opacity: 0, duration: d, ease: "none" }, t);
+
+        /* ---------- footage: plate("id") → the wrapper around that clip (declared in src/plates.json) ---------- */
+        const plate = (id) => $("#w-" + id);
+        const put = (el, x, y, w, h, r = 0) => gsap.set(el, { left: x, top: y, width: w, height: h, borderRadius: r });
+        const full = (el) => put(el, 0, 0, VW, VH, 0);
+
+        /* ===== GROUND: anything the ground does over time goes here (a slow tween on tl, or ticks.push for per-frame drawing) ===== */
+
+        /*__SCENES__*/
+
+        /* the point's moves in time order, each starting from where the point is at that moment */
+        PT.sort((p, q) => p.t0 - q.t0 || p.n - q.n); PT.forEach((s, i) => { s.a = s.from || (i ? ptPos(PT.slice(0, i), s.t0) : s.b); });
+        LABELS.sort((p, q) => p[0] - q[0]);
+        const ptEl = $("#pt"), hudBL = $("#hud-bl");
+        if (VH > VW) document.querySelectorAll(".hud").forEach((e) => { e.style.display = "none"; });   /* 9:16: the corners sit under the app's own buttons */
+        ticks.push((T) => { const p = pointAt(T); ptEl.style.transform = `translate(${p[0].toFixed(1)}px,${p[1].toFixed(1)}px)`; let lb = ""; for (const q of LABELS) if (q[0] <= T) lb = q[1]; if (hudBL.textContent !== lb) hudBL.textContent = lb; });
+
+        const clock = { _t: 0 };
+        Object.defineProperty(clock, "t", { get() { return this._t; }, set(v) { this._t = v; for (const f of ticks) f(v); } });
+        rootTl.to(clock, { t: DUR, duration: DUR, ease: "none" }, 0);
+        for (const f of ticks) f(0);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["film"] = rootTl;
+      }
+
+      /* every family and weight the film uses must be listed here, or the first frames can render in a fallback font */
+      const ready = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+      Promise.all([ready, document.fonts.load('500 60px "{{FONT_TEXT}}"'), document.fonts.load('700 60px "{{FONT_TEXT}}"'), document.fonts.load('500 30px "JetBrains Mono"')]).then(build, build);
+    })();
+  </script>
+</template>

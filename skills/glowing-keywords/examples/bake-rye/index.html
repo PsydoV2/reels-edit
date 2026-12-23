@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+@font-face { font-family: "Inter Tight"; font-weight: 100 900; src: url("assets/fonts/InterTight-Variable.ttf") format("truetype"); }
+@font-face { font-family: "Script"; src: url("assets/fonts/KaushanScript-Regular.ttf") format("truetype"); }
+:root { --ac: #ff6a1f; --ac2: #ffb27a; --cream: #f4e8d6; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #050403; }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Inter Tight", sans-serif; -webkit-font-smoothing: antialiased; background: #050403; color: #fff; }
+.abs { position: absolute; }
+
+/* one continuous shot: the plate, the script words (in the room, behind the head) and the cutout all ride one camera */
+#cam { position: absolute; inset: 0; transform-origin: 540px 1420px; }
+#cam video.pl { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; display: block; }
+.cutw { position: absolute; left: 136.4px; top: 1055.3px; width: 898.1px; height: 864.7px; }
+.cutw video { position: absolute; left: 0; top: 0; width: 898.1px; height: 864.7px; display: block; }
+.cutw.hd { -webkit-mask-image: radial-gradient(175px 235px at 404px 222px, #000 72%, transparent 100%); mask-image: radial-gradient(175px 235px at 404px 222px, #000 72%, transparent 100%); }
+
+/* type: a small plain lead line over one heavy lowercase keyword, white with a soft bloom */
+.lk { position: absolute; left: 150px; top: 540px; transform-origin: 0% 50%; }
+.lead, .key, .sb { position: absolute; white-space: nowrap; color: #fff; }
+.lead { left: 0; top: 0; font-weight: 500; font-size: 56px; line-height: 1; letter-spacing: -0.035em; text-shadow: 0 0 16px rgba(255,255,255,.35), 0 2px 10px rgba(0,0,0,.6); }
+.key { left: 34px; top: 54px; font-weight: 800; line-height: 1; letter-spacing: -0.058em; text-shadow: 0 0 22px rgba(255,255,255,.42), 0 0 60px rgba(255,160,80,.28), 0 4px 16px rgba(0,0,0,.55); }
+.sb { font-weight: 800; font-size: 70px; line-height: 1; letter-spacing: -0.05em; text-shadow: 0 0 16px rgba(255,255,255,.35), 0 3px 12px rgba(0,0,0,.6); }
+.w { display: inline-block; white-space: pre; margin-right: .23em; }
+.w:last-child { margin-right: 0; }
+.key .w { margin-right: .2em; }
+.c { display: inline-block; white-space: pre; will-change: transform, opacity, filter; }
+.scr { position: absolute; font-family: "Script", cursive; line-height: 1; white-space: nowrap; color: #fff; transform-origin: 0% 70%; text-shadow: 0 0 18px rgba(255,235,210,.55), 0 0 46px rgba(255,140,50,.45), 0 3px 10px rgba(0,0,0,.5); }
+.scr .w { margin-right: .16em; }
+.ud { position: absolute; height: 10px; border-radius: 6px; background: var(--ac); transform-origin: 0 50%; box-shadow: 0 0 16px rgba(255,120,40,.8); }
+svg.dd { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+svg.arcs { filter: drop-shadow(0 0 7px rgba(255,170,90,.95)) drop-shadow(0 0 2px rgba(255,255,255,.9)); }
+.ln { position: absolute; background: #fff; border-radius: 3px; box-shadow: 0 0 10px rgba(255,255,255,.7); opacity: 0; }
+
+/* opening square */
+#sq { position: absolute; left: 150px; top: 400px; width: 320px; height: 320px; background: #fdf6ea; box-shadow: 0 0 40px rgba(255,220,180,.5); opacity: 0; }
+
+/* cards dropped by the light trail */
+.card { position: absolute; opacity: 0; }
+.card .gl { position: absolute; inset: -55%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,246,230,.95) 0%, rgba(255,190,120,.55) 38%, rgba(255,140,50,0) 72%); }
+.card .ph { position: absolute; inset: 0; border: 8px solid var(--cream); border-radius: 21% / 16%; overflow: hidden; background: #1a120c; box-shadow: 0 10px 30px rgba(0,0,0,.45), 0 0 26px rgba(255,200,150,.35); }
+.card .ph img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; display: block; filter: brightness(1.45) saturate(1.1) contrast(1.02); }
+.card .ph b { position: absolute; left: 9%; top: 3%; font-weight: 800; letter-spacing: -0.04em; line-height: 1; color: #fff; text-shadow: 0 2px 12px rgba(0,0,0,.7); }
+.card .wh { position: absolute; inset: 0; border-radius: 21% / 16%; background: #fffaf0; box-shadow: 0 0 34px 10px rgba(255,236,205,.9); }
+.tile .tf { position: absolute; inset: 0; border-radius: 24% / 19%; background: var(--cream); color: #1a120c; display: flex; align-items: center; justify-content: center; font-weight: 800; letter-spacing: -0.04em; line-height: 1; box-shadow: 0 8px 22px rgba(0,0,0,.45), 0 0 22px rgba(255,200,150,.35); }
+.tile.hot .tf { background: color-mix(in srgb, var(--ac) 90%, #000); color: #fff; box-shadow: 0 10px 26px rgba(0,0,0,.45), 0 0 38px rgba(255,120,40,.75); }
+.sp { position: absolute; width: 11px; height: 36px; border-radius: 6px; background: #fff3dd; box-shadow: 0 0 14px 3px rgba(255,170,90,.9); opacity: 0; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="18.5852" data-width="1080" data-height="1920">
+
+<!-- the shot: the real frame with the wall extended upward, never cut, only punched in and out -->
+<div id="cam" data-layout-allow-overflow data-layout-allow-overlap>
+  <video id="plate" class="clip pl" src="assets/v/plate.mp4" muted playsinline data-start="0" data-duration="18.5852" data-media-start="0" data-track-index="2"></video>
+
+  <!-- script words live in the room: drawn on the wall, the head passes in front of them -->
+  <div class="scr" id="sc1" data-layout-allow-occlusion style="left:150px;top:1004px;font-size:216px"><span class="w" data-layout-allow-occlusion>first</span></div>
+  <div class="scr" id="sc2" data-layout-allow-occlusion style="left:170px;top:1010px;font-size:216px"><span class="w" data-layout-allow-occlusion>rise</span></div>
+  <div class="scr" id="sc3" data-layout-allow-occlusion style="left:150px;top:990px;font-size:162px"><span class="w" data-layout-allow-occlusion>that</span><span class="w" data-layout-allow-occlusion>loaf</span></div>
+
+  <!-- the cutout: the white flash at the top, and the head that covers the script words -->
+  <div class="cutw" id="cutF" style="opacity:0"><video id="cutFv" class="clip" src="assets/v/cut_col.webm" muted playsinline data-start="0" data-duration="0.7007" data-media-start="0" data-track-index="3"></video></div>
+  <div class="cutw hd" id="cut1"><video id="cut1v" class="clip" src="assets/v/cut_col.webm" muted playsinline data-start="3.0030" data-duration="1.6016" data-media-start="3.0030" data-track-index="3"></video></div>
+  <div class="cutw hd" id="cut2"><video id="cut2v" class="clip" src="assets/v/cut_col.webm" muted playsinline data-start="9.3093" data-duration="0.8342" data-media-start="9.3093" data-track-index="3"></video></div>
+  <div class="cutw hd" id="cut3"><video id="cut3v" class="clip" src="assets/v/cut_col.webm" muted playsinline data-start="16.7501" data-duration="1.1344" data-media-start="16.7501" data-track-index="3"></video></div>
+  <div class="cutw hd" id="cut3s" style="opacity:0"><img id="cut3i" class="clip" src="assets/img/cut_end.png" alt="" data-start="17.8845" data-duration="0.7007" data-track-index="3" style="position:absolute;left:0;top:0;width:898.1px;height:864.7px;display:block"></div>
+</div>
+
+<!-- everything below sits on the screen, not in the room -->
+<div id="ui" class="abs" style="inset:0" data-layout-allow-overflow data-layout-allow-overlap>
+  <div id="sq"></div>
+
+  <div class="lk" id="L1">
+    <div class="lead"><span class="w">Before</span><span class="w">I</span><span class="w">bake</span></div>
+    <div class="key" style="font-size:230px;top:48px">rye</div>
+  </div>
+
+  <div class="lk" id="L2">
+    <div class="lead"><span class="w">on</span><span class="w">any</span></div>
+    <div class="key" style="font-size:172px"><span class="w">weekday</span></div>
+    <svg class="dd arcs" id="L2a" width="800" height="300"></svg>
+    <div class="ud" id="L2u" style="left:300px;top:236px;width:74px"></div>
+  </div>
+
+  <!-- tableau 1: "I check these / three things" + three cards off the light trail + "first" behind the head -->
+  <div class="lk" id="T1">
+    <div class="lead"><span class="w">I</span><span class="w">check</span><span class="w">these</span></div>
+    <div class="key" style="font-size:206px;top:50px"><span class="w">three</span></div>
+    <div class="sb" style="left:292px;top:236px"><span class="w">things</span></div>
+  </div>
+  <svg class="dd" id="cm1" width="1080" height="1920" viewBox="0 0 1080 1920">
+    <path class="g" d="M560 520 C 570 340, 690 250, 800 400 S 960 800, 880 1060" fill="none" stroke="#ff8a2a" stroke-width="44" stroke-linecap="round" style="filter:blur(15px)"/>
+    <path class="k" d="M560 520 C 570 340, 690 250, 800 400 S 960 800, 880 1060" fill="none" stroke="#fff6dc" stroke-width="10" stroke-linecap="round" style="filter:blur(1.4px)"/>
+    <path id="tk1a" d="M596 350 q -22 26 -14 62" pathLength="1" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+    <path id="tk1b" d="M884 1000 q 40 -4 60 -40" pathLength="1" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+  </svg>
+  <div class="card" id="k1" style="left:616px;top:300px;width:150px;height:200px"><div class="gl"></div><div class="ph"><img src="assets/img/c1.jpg" alt=""><b style="font-size:58px">1</b></div><div class="wh"></div></div>
+  <div class="card" id="k2" style="left:706px;top:420px;width:198px;height:264px"><div class="gl"></div><div class="ph"><img src="assets/img/c2.jpg" alt=""><b style="font-size:74px">2</b></div><div class="wh"></div></div>
+  <div class="card" id="k3" style="left:712px;top:650px;width:252px;height:336px"><div class="gl"></div><div class="ph"><img src="assets/img/c3.jpg" alt=""><b style="font-size:92px">3</b></div><div class="wh"></div></div>
+
+  <div class="lk" id="L3">
+    <div class="lead"><span class="w">doesn’t</span><span class="w">even</span><span class="w">have</span><span class="w">to</span><span class="w">do</span><span class="w">with</span></div>
+    <div class="key" style="font-size:166px"><span class="w">kneading</span></div>
+    <div class="ud" id="L3u" style="left:330px;top:232px;width:74px"></div>
+  </div>
+
+  <div class="lk" id="L5">
+    <div class="lead la"><span class="w">Now,</span><span class="w">the</span></div>
+    <div class="lead lb"><span class="w">that</span><span class="w">I’ll</span><span class="w">look</span><span class="w">at</span><span class="w">in</span><span class="w">a</span><span class="w">starter</span></div>
+    <div class="key" style="font-size:164px;top:56px"><span class="w">first</span><span class="w">thing</span></div>
+  </div>
+
+  <!-- tableau 2: "is its / speed to" + the trail + "rise" behind the head -->
+  <div class="lk" id="T2">
+    <div class="lead"><span class="w">is</span><span class="w">its</span></div>
+    <div class="key" style="font-size:206px;top:50px"><span class="w">speed</span></div>
+    <div class="sb" style="left:420px;top:236px"><span class="w">to</span></div>
+    <svg class="dd arcs" id="T2a" width="800" height="300"></svg>
+  </div>
+  <svg class="dd" id="cm2" width="1080" height="1920" viewBox="0 0 1080 1920">
+    <path class="g" d="M640 590 C 760 380, 980 520, 930 760 S 700 1010, 560 1000" fill="none" stroke="#ff8a2a" stroke-width="44" stroke-linecap="round" style="filter:blur(15px)"/>
+    <path class="k" d="M640 590 C 760 380, 980 520, 930 760 S 700 1010, 560 1000" fill="none" stroke="#fff6dc" stroke-width="10" stroke-linecap="round" style="filter:blur(1.4px)"/>
+    <path id="tk2a" d="M902 560 q 44 60 30 150" pathLength="1" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+    <path id="tk2b" d="M846 640 q 22 40 14 86" pathLength="1" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+  </svg>
+
+  <div class="lk" id="L7">
+    <div class="lead la"><span class="w">A</span></div>
+    <div class="lead lb"><span class="w">says</span><span class="w">that</span><span class="w">starters</span></div>
+    <div class="key" style="font-size:180px;top:52px"><span class="w">battered</span></div>
+    <div class="sb" style="left:40px;top:222px;font-size:74px"><span class="w">recipe</span><span class="w">notebook</span></div>
+  </div>
+
+  <div class="lk" id="L9">
+    <div class="lead"><span class="w">that</span><span class="w">double</span><span class="w">their</span></div>
+    <div class="key" style="font-size:164px;top:56px"><span class="w">own</span><span class="w">size</span></div>
+    <div class="ud" id="L9u" style="left:300px;top:232px;width:74px"></div>
+  </div>
+
+  <div class="lk" id="L10">
+    <div class="lead"><span class="w">within</span><span class="w">an</span></div>
+    <div class="key" style="font-size:216px;top:48px"><span class="w">hour</span></div>
+    <svg class="dd arcs" id="L10a" width="800" height="300">
+      <path id="clkR" d="M585 98 a72 72 0 1 1 -0.01 0" pathLength="1" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+      <path id="clkM" d="M585 170 L585 120" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+      <path id="clkH" d="M585 170 L617 170" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+    </svg>
+  </div>
+
+  <!-- tableau 3: "are / 7 times / more likely to lift" + the trail + "that loaf" behind the head -->
+  <div class="lk" id="T3">
+    <div class="lead"><span class="w">are</span></div>
+    <div class="key" style="font-size:190px;top:54px"><span class="w">7</span><span class="w">times</span></div>
+    <div class="sb" style="left:40px;top:238px;font-size:66px"><span class="w">more</span><span class="w">likely</span><span class="w">to</span><span class="w">lift</span></div>
+  </div>
+  <svg class="dd" id="cm4" width="1080" height="1920" viewBox="0 0 1080 1920">
+    <path class="g" d="M790 600 C 780 470, 855 380, 885 500 S 920 800, 866 1010" fill="none" stroke="#ff8a2a" stroke-width="44" stroke-linecap="round" style="filter:blur(15px)"/>
+    <path class="k" d="M790 600 C 780 470, 855 380, 885 500 S 920 800, 866 1010" fill="none" stroke="#fff6dc" stroke-width="10" stroke-linecap="round" style="filter:blur(1.4px)"/>
+    <path id="tk4a" d="M818 418 q -16 22 -8 50" pathLength="1" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+    <path id="tk4b" d="M908 1046 q 28 -6 38 -36" pathLength="1" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+  </svg>
+  <svg class="dd" id="cm3" width="1080" height="1920" viewBox="0 0 1080 1920">
+    <path class="g" d="M836 1048 C 790 1120, 700 1100, 640 1040" fill="none" stroke="#ff8a2a" stroke-width="44" stroke-linecap="round" style="filter:blur(15px)"/>
+    <path class="k" d="M836 1048 C 790 1120, 700 1100, 640 1040" fill="none" stroke="#fff6dc" stroke-width="10" stroke-linecap="round" style="filter:blur(1.4px)"/>
+  </svg>
+</div>
+
+<!-- sound -->
+<audio id="vo" class="clip" src="assets/audio/voice.wav" data-start="0" data-duration="17.95" data-track-index="20" data-volume="1"></audio>
+<audio id="mu" class="clip" src="assets/audio/music.wav" data-start="0" data-duration="18.58" data-track-index="21" data-volume="0.26"></audio>
+<audio id="fx00" class="clip" src="assets/audio/swish2.wav" data-start="0.000" data-duration="0.19" data-track-index="22" data-volume="0.26"></audio>
+<audio id="fx01" class="clip" src="assets/audio/shutter.wav" data-start="0.300" data-duration="0.37" data-track-index="23" data-volume="0.20"></audio>
+<audio id="fx02" class="clip" src="assets/audio/whoosh_soft.wav" data-start="0.800" data-duration="0.90" data-track-index="27" data-volume="0.22"></audio>
+<audio id="fx03" class="clip" src="assets/audio/tick1.wav" data-start="1.820" data-duration="0.17" data-track-index="24" data-volume="0.34"></audio>
+<audio id="fx04" class="clip" src="assets/audio/whoosh_soft.wav" data-start="2.440" data-duration="0.90" data-track-index="22" data-volume="0.30"></audio>
+<audio id="fx05" class="clip" src="assets/audio/pop1.wav" data-start="2.800" data-duration="0.26" data-track-index="24" data-volume="0.40"></audio>
+<audio id="fx06" class="clip" src="assets/audio/pop2.wav" data-start="2.890" data-duration="0.19" data-track-index="25" data-volume="0.40"></audio>
+<audio id="fx07" class="clip" src="assets/audio/pop1.wav" data-start="2.980" data-duration="0.26" data-track-index="26" data-volume="0.42"></audio>
+<audio id="fx08" class="clip" src="assets/audio/tick2.wav" data-start="4.040" data-duration="0.19" data-track-index="24" data-volume="0.36"></audio>
+<audio id="fx09" class="clip" src="assets/audio/whoosh_soft.wav" data-start="4.050" data-duration="0.90" data-track-index="27" data-volume="0.22"></audio>
+<audio id="fx10" class="clip" src="assets/audio/tick1.wav" data-start="6.100" data-duration="0.17" data-track-index="24" data-volume="0.34"></audio>
+<audio id="fx11" class="clip" src="assets/audio/whoosh_soft.wav" data-start="6.050" data-duration="0.90" data-track-index="27" data-volume="0.22"></audio>
+<audio id="fx14" class="clip" src="assets/audio/whoosh1.wav" data-start="8.960" data-duration="0.90" data-track-index="23" data-volume="0.30"></audio>
+<audio id="fx15" class="clip" src="assets/audio/ding2.wav" data-start="9.470" data-duration="1.20" data-track-index="25" data-volume="0.24"></audio>
+<audio id="fx16" class="clip" src="assets/audio/whoosh_soft.wav" data-start="9.620" data-duration="0.90" data-track-index="27" data-volume="0.22"></audio>
+<audio id="fx19" class="clip" src="assets/audio/tick2.wav" data-start="13.800" data-duration="0.19" data-track-index="24" data-volume="0.34"></audio>
+<audio id="fx20" class="clip" src="assets/audio/whoosh_soft.wav" data-start="13.960" data-duration="0.90" data-track-index="27" data-volume="0.22"></audio>
+<audio id="fx21" class="clip" src="assets/audio/pop1.wav" data-start="15.180" data-duration="0.26" data-track-index="24" data-volume="0.42"></audio>
+<audio id="fx22" class="clip" src="assets/audio/whoosh_soft.wav" data-start="16.500" data-duration="0.90" data-track-index="22" data-volume="0.30"></audio>
+<audio id="fx24" class="clip" src="assets/audio/tick1.wav" data-start="14.560" data-duration="0.17" data-track-index="25" data-volume="0.30"></audio>
+<audio id="fx25" class="clip" src="assets/audio/whoosh_soft.wav" data-start="15.060" data-duration="0.90" data-track-index="23" data-volume="0.28"></audio>
+<audio id="fx26" class="clip" src="assets/audio/pop2.wav" data-start="15.400" data-duration="0.19" data-track-index="25" data-volume="0.30"></audio>
+<audio id="fx27" class="clip" src="assets/audio/pop1.wav" data-start="15.600" data-duration="0.26" data-track-index="26" data-volume="0.42"></audio>
+<audio id="fx23" class="clip" src="assets/audio/ding2.wav" data-start="17.280" data-duration="1.20" data-track-index="25" data-volume="0.22"></audio>
+</div>
+
+<script>
+(function () {
+  const tl = gsap.timeline({ paused: true });
+  const FR = 1001 / 30000, END = 18.5852, HOLD = 17.8845, $ = (s) => document.querySelector(s), $$ = (s) => Array.from(document.querySelectorAll(s));
+  const fe = (t) => Math.round(t / FR) * FR + 0.0005; // hard changes sit on frame edges
+
+  // ---------- helpers: everything is a pure function of timeline time ----------
+  function drive(t, d, fn, ease) { const o = { _p: 0 }; Object.defineProperty(o, "p", { get() { return this._p; }, set(v) { this._p = v; fn(v); } }); fn(0); tl.fromTo(o, { p: 0 }, { p: 1, duration: d, ease: ease || "none" }, t); }
+  function rng(seed) { let a = seed >>> 0; return () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let x = Math.imul(a ^ (a >>> 15), 1 | a); x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x; return ((x ^ (x >>> 14)) >>> 0) / 4294967296; }; }
+  function split(w) { const tx = w.textContent; w.textContent = ""; return Array.from(tx).map((ch) => { const s = document.createElement("span"); s.className = "c"; s.textContent = ch; w.appendChild(s); return s; }); }
+  function words(sel) { const el = $(sel); let ws = Array.from(el.querySelectorAll(".w")); if (!ws.length) { const tx = el.textContent; el.textContent = ""; const w = document.createElement("span"); w.className = "w"; w.textContent = tx; el.appendChild(w); ws = [w]; } return ws; }
+
+  // lead line: each word pops on as small letters already sitting in their final slots, full size 3 frames later; it leaves on a short defocus (no hard cut)
+  function lead(id, times, tOut, cls) {
+    const ls = id + " " + (cls || ".lead");
+    words(ls).forEach((w, i) => split(w).forEach((c, j) => tl.fromTo(c, { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.1, ease: "power1.out" }, times[i] + j * 0.008)));
+    if (tOut != null) tl.to(ls, { opacity: 0, x: 22, filter: "blur(9px)", duration: 0.16, ease: "power2.in" }, tOut - 0.12);
+  }
+  // keyword, the main move: letter by letter, each one a soft blurred dot that grows sharp
+  function keyDots(sel, times, st) {
+    words(sel).forEach((w, i) => { const cs = split(w); const s = (st && st[i]) || 0.085;
+      cs.forEach((c, j) => tl.fromTo(c, { opacity: 0, scale: 0.28, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out" }, times[i] + j * s)); });
+  }
+  // punchline entry: letters arrive as tall vertical streaks from below, spread wide, then snap tight
+  function keyStreak(sel, times, o) {
+    o = o || {};
+    words(sel).forEach((w, i) => { const cs = split(w), n = cs.length;
+      cs.forEach((c, j) => { const t = times[i] + j * 0.014; gsap.set(c, { transformOrigin: "50% 100%" });
+        tl.fromTo(c, { y: o.y || 120, scaleY: o.sy || 3, scaleX: 0.5, x: (j - (n - 1) / 2) * (o.sp || 26) }, { y: 0, scaleY: 1, scaleX: 1, x: 0, duration: 0.32, ease: "power3.out" }, t);
+        tl.fromTo(c, { opacity: 0 }, { opacity: 1, duration: 0.05, ease: "none" }, t); }); });
+  }
+  // thin vertical light lines that flash where a streak word is about to land
+  function lines(id, t, x, y, w, n, seed) {
+    const R = rng(seed), host = $(id);
+    for (let i = 0; i < n; i++) { const el = document.createElement("div"); el.className = "ln"; const h = 60 + R() * 90;
+      el.style.cssText = "left:" + (x + (i + 0.2 + R() * 0.6) * (w / n)).toFixed(1) + "px;top:" + (y + R() * 50).toFixed(1) + "px;width:" + (3 + R() * 3).toFixed(1) + "px;height:" + h.toFixed(1) + "px";
+      host.appendChild(el); const tt = t + R() * 0.05;
+      tl.fromTo(el, { opacity: 0, y: 70, scaleY: 0.4 }, { opacity: 0.9, y: 10, scaleY: 1, duration: 0.07, ease: "none" }, tt);
+      tl.to(el, { opacity: 0, y: -40, scaleY: 0.5, duration: 0.09, ease: "none" }, tt + 0.07); }
+  }
+  // exit: the word smears sideways out of focus over 0.24 s
+  function smear(sel, t) { tl.to(sel, { x: 70, scaleX: 1.1, opacity: 0, filter: "blur(18px)", duration: 0.24, ease: "power2.in" }, t); }
+  function drift(id, a, b) { tl.fromTo(id, { x: 0, scale: 1 }, { x: 18, scale: 1.035, duration: b - a, ease: "none" }, a); }
+  function under(sel, t) { tl.fromTo(sel, { scaleX: 0, opacity: 1 }, { scaleX: 1, duration: 0.16, ease: "power3.out" }, t); }
+  // arcs: a light stroke runs round the word's ellipse and settles as a short bracket
+  function arc(svgSel, e, a1, len, t, d, o) {
+    o = o || {}; const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    p.setAttribute("d", "M" + (e.cx + e.rx) + " " + e.cy + " A" + e.rx + " " + e.ry + " 0 1 1 " + (e.cx - e.rx) + " " + e.cy + " A" + e.rx + " " + e.ry + " 0 1 1 " + (e.cx + e.rx) + " " + e.cy);
+    p.setAttribute("pathLength", "1"); p.setAttribute("fill", "none"); p.setAttribute("stroke", "#fff"); p.setAttribute("stroke-width", o.sw || 8); p.setAttribute("stroke-linecap", "round");
+    $(svgSel).appendChild(p);
+    drive(t, d, (q) => { const L = len * (1 + (1 - q) * 1.5), a = a1 - (1 - q) * (o.run || 0.42);
+      p.style.opacity = q > 0.001 ? 1 : 0; p.style.strokeDasharray = L.toFixed(4) + " " + (1 - L).toFixed(4); p.style.strokeDashoffset = (-(((a % 1) + 1) % 1)).toFixed(4); }, "power3.out");
+    return p;
+  }
+  function draw(sel, t, d) { gsap.set(sel, { opacity: 0 }); tl.set(sel, { opacity: 1 }, t); tl.fromTo(sel, { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: d, ease: "power2.out" }, t); }
+  // script word: written on left to right with a hot edge, in the room behind the head
+  function script(w, t, d) {
+    drive(t, d, (p) => { w.style.visibility = p > 0.001 ? "visible" : "hidden"; w.style.clipPath = "inset(-40% " + ((1 - p) * 122 - 22).toFixed(2) + "% -50% -8%)";
+      const g = Math.sin(Math.min(1, p * 1.1) * Math.PI); w.style.filter = "brightness(" + (1 + g * 0.8).toFixed(3) + ") drop-shadow(0 0 " + (g * 24).toFixed(1) + "px rgba(255,150,40," + (g * 0.9).toFixed(2) + "))"; w.style.color = p < 0.999 ? "rgb(255," + Math.round(214 + 41 * p) + "," + Math.round(160 + 95 * p) + ")" : "#fff"; }, "power2.out");
+  }
+  // light trail: a short bright dash runs the path once
+  function comet(id, t, d) {
+    $$(id + " .g, " + id + " .k").forEach((el) => { const L = el.getTotalLength(), D = L * 0.26;
+      drive(t, d, (p) => { el.style.opacity = p > 0.001 && p < 0.999 ? 1 : 0; el.style.strokeDasharray = D.toFixed(1) + " " + (L * 3).toFixed(1); el.style.strokeDashoffset = (-(p * (L + D) - D)).toFixed(1); }, "power1.inOut"); });
+  }
+  // card: born as an overexposed glow, cools into a photo
+  function card(id, t, r) {
+    gsap.set(id, { rotation: r });
+    tl.fromTo(id, { opacity: 0, scale: 0.16 }, { opacity: 1, scale: 1, duration: 0.42, ease: "power3.out" }, t);
+    tl.fromTo(id + " .wh", { opacity: 1 }, { opacity: 0, duration: 0.3, ease: "power1.in" }, t + 0.1);
+    tl.fromTo(id + " .gl", { opacity: 1 }, { opacity: 0, duration: 0.5, ease: "power1.out" }, t + 0.12);
+  }
+  function sparks(t, x, y, seed, n) {
+    const R = rng(seed), host = $("#ui");
+    for (let i = 0; i < n; i++) { const el = document.createElement("div"); el.className = "sp"; el.style.left = x + "px"; el.style.top = y + "px"; host.appendChild(el);
+      const a = (-0.15 + R() * 1.3) * Math.PI, r = 70 + R() * 110, rot = (a * 180) / Math.PI + 90, s = 0.5 + R() * 0.6, tt = t + R() * 0.06;
+      gsap.set(el, { rotation: rot });
+      tl.fromTo(el, { opacity: 0, x: 0, y: 0, scale: s * 0.5 }, { opacity: 1, x: Math.cos(a) * r * 0.6, y: Math.sin(a) * r * 0.6, scale: s, duration: 0.1, ease: "power2.out" }, tt);
+      tl.to(el, { opacity: 0, x: Math.cos(a) * r, y: Math.sin(a) * r + 26, scale: s * 0.5, duration: 0.26, ease: "power1.out" }, tt + 0.1); }
+  }
+
+  // =================== camera: one shot, never cut. Five slow zooms on the big phrase changes, a creep in between ===================
+  // No hard cuts, no snaps, few moves. Each zoom is 0.75 s on a sine curve, starting 0.3 s before the phrase change.
+  const CAM = [[0, 1.2], [1.2212, 1.0], [4.4711, 1.2], [6.4731, 1.0], [10.0434, 1.2], [14.3810, 1.0]], ZD = 0.75, ZL = 0.3;
+  let sc = 1.0;
+  CAM.forEach((c, i) => { const t0 = i ? c[0] - ZL : 0, d = i ? ZD : 0.85, e = i + 1 < CAM.length ? CAM[i + 1][0] - ZL : END, to = c[1], creep = to > 1.1 ? 0.045 : 0.03;
+    tl.fromTo("#cam", { scale: sc }, { scale: to, duration: d, ease: i ? "sine.inOut" : "power2.out", immediateRender: i === 0 }, t0);
+    tl.fromTo("#cam", { scale: to }, { scale: to + creep, duration: e - t0 - d, ease: "none", immediateRender: false }, t0 + d);
+    sc = to + creep; });
+  // The source clip has two jump cuts of its own (new shot starts on frames 194 and 302). Each gets a defocus dip that peaks on the cut, inside the zoom.
+  [6.4731, 10.0767].forEach(t => {
+    tl.fromTo("#cam", { filter: "blur(0px)" }, { filter: "blur(22px)", duration: 0.26, ease: "power2.in", immediateRender: false }, t - 0.26);
+    tl.fromTo("#cam", { filter: "blur(26px)" }, { filter: "blur(0px)", duration: 0.45, ease: "power2.out", immediateRender: false }, t); });
+
+  // =================== opening: a pale square folds to a line, drops onto the speaker, the speaker flashes white ===================
+  tl.set("#sq", { opacity: 0.88 }, 0);
+  tl.to("#sq", { opacity: 0.62, duration: 3 * FR, ease: "none" }, 0);
+  tl.to("#sq", { x: 330, y: 300, scaleX: 1.28, scaleY: 0.05, opacity: 0.85, duration: 2 * FR, ease: "sine.inOut" }, 3 * FR);
+  tl.to("#sq", { x: 250, y: 420, scaleX: 0.26, scaleY: 0.26, opacity: 1, duration: 2 * FR, ease: "sine.inOut" }, 5 * FR);
+  tl.to("#sq", { x: 230, y: 640, scaleX: 0.3, scaleY: 0.3, opacity: 0, duration: 2.6 * FR, ease: "power1.in" }, 7 * FR);
+  // the flash ramps through its three states instead of switching: tinted -> white silhouette -> grey -> gone
+  const FA = "brightness(1.5) invert(0) saturate(1.5) hue-rotate(185deg) grayscale(0)", FB = "brightness(0) invert(1) saturate(1) hue-rotate(0deg) grayscale(0)", FC = "brightness(2.1) invert(0) saturate(1) hue-rotate(0deg) grayscale(1)";
+  gsap.set("#cutF", { filter: FA });
+  tl.fromTo("#cutF", { opacity: 0 }, { opacity: 1, duration: 1.5 * FR, ease: "none" }, 8.5 * FR);
+  tl.fromTo("#cutF", { filter: FA }, { filter: FB, duration: 1.2 * FR, ease: "none" }, 10 * FR);
+  tl.fromTo("#cutF", { filter: FB }, { filter: FC, duration: 1.2 * FR, ease: "none", immediateRender: false }, 13 * FR);
+  tl.to("#cutF", { opacity: 0, duration: 2.5 * FR, ease: "none" }, 14.2 * FR);
+
+  // =================== L1  Before I bake / rye ===================
+  lead("#L1", [0.03, 0.39, 0.51], 0.99); keyDots("#L1 .key", [0.63], [0.07]); smear("#L1 .key", 1.2212); drift("#L1", 0, 1.36);
+
+  // =================== L2  on any / weekday ===================
+  lead("#L2", [0.99, 1.17], 1.95); keyDots("#L2 .key", [1.35], [0.058]); drift("#L2", 0.99, 2.34);
+  const E2 = { cx: 352, cy: 142, rx: 368, ry: 112 };
+  arc("#L2a", E2, 0.44, 0.07, 1.4, 0.42); arc("#L2a", E2, 0.9, 0.075, 1.46, 0.42);
+  arc("#L2a", { cx: 352, cy: 142, rx: 398, ry: 142 }, 0.905, 0.05, 1.74, 0.3, { run: 0.16 });
+  under("#L2u", 1.84);
+  smear("#L2 .key", 2.2022); tl.to(["#L2a", "#L2u"], { opacity: 0, duration: 0.2, ease: "none" }, 2.2022);
+
+  // =================== T1  I check these / three things -> trail drops three cards -> "first" ===================
+  lead("#T1", [1.95, 2.07, 2.31], 4.4711); drift("#T1", 1.95, 4.61);
+  lines("#T1", 2.72, 40, 60, 470, 7, 5); keyStreak("#T1 .key", [2.76]);
+  keyStreak("#T1 .sb", [2.85], { y: 60, sy: 2.4, sp: 12 });
+  comet("#cm1", 2.72, 0.36);
+  card("#k1", 2.81, 13); card("#k2", 2.9, 15); card("#k3", 2.99, 14);
+  draw("#tk1a", 2.84, 0.16); draw("#tk1b", 3.1, 0.16);
+  sparks(3.04, 900, 1040, 3, 6);
+  script($("#sc1 .w"), 3.18, 0.3); gsap.set("#sc1", { rotation: -7 });
+  // "and the first one": card 1 answers
+  tl.to("#k1", { scale: 1.3, x: -16, y: -8, duration: 0.2, ease: "back.out(2.2)" }, 4.04);
+  tl.fromTo("#k1 .gl", { opacity: 0 }, { opacity: 0.85, duration: 0.1, ease: "none", immediateRender: false }, 4.04);
+  tl.to("#k1 .gl", { opacity: 0.3, duration: 0.3, ease: "none" }, 4.14);
+  tl.to(["#k2", "#k3"], { opacity: 0.45, duration: 0.2, ease: "none" }, 4.04);
+  // out
+  smear("#T1 .key", 4.4711); smear("#T1 .sb", 4.4711);
+  tl.to(["#k1", "#k2", "#k3"], { x: 90, scale: 0.7, opacity: 0, filter: "blur(14px)", duration: 0.26, ease: "power2.in", stagger: 0.02 }, 4.4411);
+  tl.to(["#tk1a", "#tk1b"], { opacity: 0, duration: 0.2, ease: "none" }, 4.4711);
+  tl.to("#sc1", { opacity: 0, x: 40, filter: "blur(14px)", duration: 0.24, ease: "power2.in" }, 4.4711);
+
+  // =================== L3  doesn't even have to do with / kneading ===================
+  lead("#L3", [4.53, 5.01, 5.13, 5.31, 5.43, 5.55], 6.4731); keyDots("#L3 .key", [5.73], [0.05]); under("#L3u", 6.14); drift("#L3", 4.53, 6.6);
+  smear("#L3 .key", 6.4231); tl.to("#L3u", { opacity: 0, duration: 0.2, ease: "none" }, 6.4231);
+
+  // =================== L5  Now, the / first thing ===================
+  // one lockup for the whole sentence: "first thing" holds while "that I'll look at in a starter" types above it
+  lead("#L5", [6.51, 6.83], 7.19, ".la"); keyDots("#L5 .key", [6.92, 7.07], [0.04, 0.04]);
+  lead("#L5", [7.19, 7.31, 7.55, 7.61, 7.73, 7.97, 8.09], 8.5, ".lb"); drift("#L5", 6.51, 8.7); smear("#L5 .key", 8.44);
+
+  // =================== T2  is its / speed to -> trail -> "rise" ===================
+  lead("#T2", [8.5, 8.6], 10.0434); drift("#T2", 8.5, 10.18);
+  lines("#T2", 8.83, 40, 60, 470, 7, 9); keyStreak("#T2 .key", [8.87]);
+  keyStreak("#T2 .sb", [9.17], { y: 60, sy: 2.4, sp: 12 });
+  comet("#cm2", 9.2, 0.34); draw("#tk2a", 9.34, 0.18); draw("#tk2b", 9.4, 0.18);
+  sparks(9.5, 580, 1000, 11, 6);
+  script($("#sc2 .w"), 9.47, 0.3); gsap.set("#sc2", { rotation: -7 });
+  smear("#T2 .key", 10.0034); smear("#T2 .sb", 10.0034);
+  tl.to(["#tk2a", "#tk2b"], { opacity: 0, duration: 0.2, ease: "none" }, 10.0034);
+  tl.to("#sc2", { opacity: 0, x: 40, filter: "blur(14px)", duration: 0.24, ease: "power2.in" }, 10.0034);
+
+  // =================== L7  A / battered / recipe notebook ===================
+  // the source holds for 2.4 s while "says that starters" types above it
+  lead("#L7", [10.09], 11.4, ".la"); keyDots("#L7 .key", [10.26], [0.05]); drift("#L7", 10.09, 12.9);
+  keyStreak("#L7 .sb", [10.68, 11.1], { y: 50, sy: 2.2, sp: 8 });
+  lead("#L7", [11.4, 11.7, 12.06], 12.72, ".lb");
+  smear("#L7 .key", 12.62); smear("#L7 .sb", 12.62);
+
+  // =================== L9  that double their / own size ===================
+  lead("#L9", [12.72, 12.9, 13.08], 14.16); keyDots("#L9 .key", [13.5, 13.8], [0.07, 0.06]); under("#L9u", 14.02); drift("#L9", 12.72, 14.52);
+  smear("#L9 .key", 14.381); tl.to("#L9u", { opacity: 0, duration: 0.2, ease: "none" }, 14.381);
+
+  // =================== L10  within an / hour ===================
+  lead("#L10", [14.16, 14.34], 14.76); keyDots("#L10 .key", [14.64], [0.03]); drift("#L10", 14.16, 15.12);
+  // a clock draws next to the word and its hand runs one hour round
+  draw("#clkR", 14.56, 0.26); gsap.set(["#clkM", "#clkH"], { opacity: 0 }); tl.to(["#clkM", "#clkH"], { opacity: 1, duration: 0.08, ease: "none" }, 14.62);
+  tl.fromTo("#clkM", { rotation: 0, svgOrigin: "585 170" }, { rotation: 360, duration: 0.5, ease: "power2.inOut" }, 14.62);
+  tl.fromTo("#clkH", { rotation: -60, svgOrigin: "585 170" }, { rotation: -30, duration: 0.5, ease: "power2.inOut" }, 14.62);
+  smear("#L10 .key", 15.0); tl.to("#L10a", { opacity: 0, duration: 0.18, ease: "none" }, 15.04);
+
+  // =================== T3  are / 7 times / more likely to lift -> trail -> "that loaf" ===================
+  lead("#T3", [14.76], null); drift("#T3", 14.76, END);
+  lines("#T3", 15.14, 40, 60, 600, 8, 21); keyStreak("#T3 .key", [15.18, 15.48]);
+  keyStreak("#T3 .sb", [15.84, 16.14, 16.56, 16.74], { y: 50, sy: 2.2, sp: 8 });
+  // "7 times": the trail counts seven cards down the right side, the seventh in the orange
+  comet("#cm4", 15.22, 0.46); draw("#tk4a", 15.34, 0.16); draw("#tk4b", 15.7, 0.16);
+  [[852, 448, 46], [876, 500, 52], [890, 562, 60], [894, 636, 70], [888, 724, 82], [874, 830, 96], [856, 958, 116]].forEach((n, i) => {
+    const w = n[2], h = w * 1.25, el = document.createElement("div"); el.className = "card tile" + (i === 6 ? " hot" : ""); el.id = "n" + (i + 1);
+    el.style.cssText = "left:" + (n[0] - w / 2) + "px;top:" + (n[1] - h / 2) + "px;width:" + w + "px;height:" + h + "px";
+    el.innerHTML = '<div class="gl"></div><div class="tf" style="font-size:' + Math.round(w * 0.62) + 'px">' + (i + 1) + '</div><div class="wh"></div>';
+    $("#ui").appendChild(el); card("#n" + (i + 1), 15.3 + i * 0.05, 11 + i * 0.6); });
+  tl.to(["#n1", "#n2", "#n3", "#n4", "#n5", "#n6"], { opacity: 0.62, duration: 0.3, ease: "none" }, 15.84);
+  comet("#cm3", 16.78, 0.34);
+  sparks(17.1, 650, 1040, 17, 6);
+  gsap.set("#sc3", { rotation: -3 });
+  $$("#sc3 .w").forEach((w, i) => script(w, [16.92, 17.28][i], 0.28));
+
+  // hold: the footage freezes on frame 535 for 21 frames (the speaker blinks on 536-538 and 539 is a new shot); the camera keeps creeping
+  tl.set("#cut3s", { opacity: 1 }, HOLD);
+  tl.set({}, {}, END);
+  window.__timelines = window.__timelines || {};
+  window.__timelines["main"] = tl;
+  tl.seek(0);
+})();
+</script>
+</body>
+</html>

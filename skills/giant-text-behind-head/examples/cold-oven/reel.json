@@ -1,0 +1,8 @@
+{
+ "title": "Cold oven",
+ "clip": "~/footage/cold-oven.mov",
+ "takes": [["hook", 1.0, 5.97], ["ask", 7.47, 11.87], ["again", 13.37, 18.02], ["dough", 19.52, 22.35], ["birds", 23.85, 25.28]],
+ "hold": 0.5,
+ "music": {"file": "SKILL/assets/music/bed-upbeat.wav", "from": 0, "lufs": -31, "quiet": [[6.7, 9.35, 0.55]]},
+ "names_said": ""
+}

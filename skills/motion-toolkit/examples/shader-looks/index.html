@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700&family=DM+Serif+Display:ital@1&display=block" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script src="assets/ae-motion.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #F3EFE7; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #F3EFE7;
+        font-family: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif; color: #161616; }
+      h1 { position: absolute; left: 36px; top: 46px; font-size: 44px; font-weight: 700; letter-spacing: -0.02em; }
+      h1 span { font-family: "DM Serif Display", Georgia, serif; font-style: italic; font-weight: 400; }
+      .grid { position: absolute; left: 36px; top: 132px; display: grid; grid-template-columns: repeat(3, 320px); column-gap: 24px; row-gap: 22px; }
+      .cell { width: 320px; }
+      .tile { position: relative; width: 320px; height: 340px; border-radius: 18px; overflow: hidden; background: #e6e1d8; }
+      .name { margin-top: 10px; font-size: 25px; font-weight: 700; letter-spacing: -0.01em; }
+      .use { margin-top: 2px; font-size: 18px; color: #6b665e; }
+      .src { display: none; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="8" data-width="1080" data-height="1920" data-fps="30">
+      <h1>AE.shader <span>looks</span></h1>
+      <canvas class="src" id="photo" width="640" height="680"></canvas>
+      <canvas class="src" id="receipt" width="640" height="680"></canvas>
+      <div class="grid">
+        <div class="cell"><div class="tile" id="t-paper"></div><div class="name">paper</div><div class="use">board and page backgrounds</div></div>
+        <div class="cell"><div class="tile" id="t-grain"></div><div class="name">grain</div><div class="use">soft gradient with film grain</div></div>
+        <div class="cell"><div class="tile" id="t-mesh"></div><div class="name">mesh</div><div class="use">drifting colour fields</div></div>
+        <div class="cell"><div class="tile" id="t-dots"></div><div class="name">dots</div><div class="use">dot grid with a pulse</div></div>
+        <div class="cell"><div class="tile" id="t-aurora"></div><div class="name">aurora</div><div class="use">light over dark navy</div></div>
+        <div class="cell"><div class="tile" id="t-caustics"></div><div class="name">caustics</div><div class="use">pool-floor light</div></div>
+        <div class="cell"><div class="tile" id="t-topo"></div><div class="name">topo</div><div class="use">contour lines, map feel</div></div>
+        <div class="cell"><div class="tile" id="t-halftone"></div><div class="name">halftone</div><div class="use">print treatment on a photo</div></div>
+        <div class="cell"><div class="tile" id="t-dither"></div><div class="name">dither</div><div class="use">1-bit two-colour photo</div></div>
+        <div class="cell"><div class="tile" id="t-fluted"></div><div class="name">fluted</div><div class="use">ribbed glass over footage</div></div>
+        <div class="cell"><div class="tile" id="t-pixelate"></div><div class="name">pixelate</div><div class="use">blocks resolve to sharp</div></div>
+        <div class="cell"><div class="tile" id="t-ripple"></div><div class="name">ripple</div><div class="use">a hit through an image</div></div>
+      </div>
+    </div>
+    <script>
+      // Two stand-in pictures drawn in code. For your own, use <img id="photo" src="assets/photo.jpg"> instead.
+      (function () {
+        let c = document.getElementById('photo').getContext('2d');
+        let g = c.createLinearGradient(0, 0, 0, 680); g.addColorStop(0, '#7fa8d8'); g.addColorStop(0.62, '#f4cfa6'); g.addColorStop(1, '#e89a6b');
+        c.fillStyle = g; c.fillRect(0, 0, 640, 680);
+        c.fillStyle = '#fff3d6'; c.beginPath(); c.arc(430, 250, 74, 0, 7); c.fill();
+        [['#8aa0b8', 420, 90, 0.011], ['#56708c', 480, 70, 0.017], ['#2b3d52', 560, 46, 0.023]].forEach(([col, y, a, f], i) => {
+          c.fillStyle = col; c.beginPath(); c.moveTo(0, 680);
+          for (let x = 0; x <= 640; x += 8) c.lineTo(x, y + Math.sin(x * f + i * 2) * a * 0.6 + Math.sin(x * f * 2.7 + i) * a * 0.3);
+          c.lineTo(640, 680); c.fill();
+        });
+        c = document.getElementById('receipt').getContext('2d');
+        c.fillStyle = '#ffffff'; c.fillRect(120, 40, 400, 600); c.fillStyle = '#161616'; c.textAlign = 'center';
+        c.font = '700 40px Helvetica, Arial, sans-serif'; c.fillText('CORNER CAFE', 320, 120);
+        c.font = '28px Menlo, monospace';
+        [['Flat white', '4.00'], ['Croissant', '3.50'], ['Orange juice', '3.00']].forEach(([a, b], i) => {
+          c.textAlign = 'left'; c.fillText(a, 150, 220 + i * 64); c.textAlign = 'right'; c.fillText(b, 490, 220 + i * 64);
+        });
+        c.fillRect(150, 420, 340, 3); c.font = '700 34px Menlo, monospace';
+        c.textAlign = 'left'; c.fillText('Total', 150, 486); c.textAlign = 'right'; c.fillText('10.50', 490, 486);
+        for (let x = 150; x < 490; x += 9) c.fillRect(x, 530, (x * 7) % 5 + 2, 70);
+      })();
+      const tl = gsap.timeline({ paused: true });
+      const S = (id, o) => AE.shader(tl, '#t-' + id, o);
+      S('paper', { look: 'paper' });
+      S('grain', { look: 'grain' });
+      S('mesh', { look: 'mesh' });
+      S('dots', { look: 'dots', scale: 20, x: 0.5, y: 0.55, progress: [[0.5, 0], [2.6, 1, 'ae.easy'], [4.4, 1], [4.41, 0], [4.5, 0], [6.6, 1, 'ae.easy']] });
+      S('aurora', { look: 'aurora', y: 0.3 });
+      S('caustics', { look: 'caustics', scale: 0.6 });
+      S('topo', { look: 'topo', colors: ['#F3EFE7', 'rgba(232,102,61,0.55)'] });
+      S('halftone', { look: 'halftone', source: '#photo', scale: 7, mix: [[0.8, 0], [2.0, 1, 'ae.easy'], [5.6, 1], [6.8, 0, 'ae.easy']] });
+      S('dither', { look: 'dither', source: '#photo', scale: 2.5, colors: ['#1d2a5c', '#F3EFE7'], mix: [[1.2, 0], [1.21, 1], [6.0, 1], [6.01, 0]] });
+      S('fluted', { look: 'fluted', source: '#photo', scale: 30, amount: [[0.9, 0], [2.2, 0.7, 'ae.easy'], [5.6, 0.7], [6.9, 0, 'ae.easy']] });
+      S('pixelate', { look: 'pixelate', source: '#receipt', fit: 'contain', scale: [[0.6, 40], [2.4, 1, 'ae.easy'], [5.2, 1], [6.6, 40, 'ae.easy']] });
+      S('ripple', { look: 'ripple', source: '#receipt', fit: 'contain', x: 0.5, y: 0.45, amount: 16, scale: 46, progress: [[1.0, 0], [3.2, 1, 'linear'], [4.49, 1], [4.5, 0], [6.7, 1, 'linear']] });
+      tl.set({}, {}, 8);
+      window.__timelines = window.__timelines || {};
+      window.__timelines['main'] = tl;
+    </script>
+  </body>
+</html>

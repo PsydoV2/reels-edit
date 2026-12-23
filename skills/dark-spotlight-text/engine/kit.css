@@ -1,0 +1,70 @@
+/* dark-spotlight-text kit. Type: Helvetica Neue (Light + Bold, tracked tight) with a Snell Roundhand script word.
+   Both are macOS system fonts loaded with local(), so the film renders on a Mac. Inter Tight is the bundled fallback. */
+@font-face { font-family: "Inter Tight"; font-weight: 100 900; src: url("assets/fonts/InterTight-Variable.ttf") format("truetype"); }
+@font-face { font-family: "HN"; font-weight: 300; src: local("HelveticaNeue-Light"), local("Helvetica Neue Light"); }
+@font-face { font-family: "HN"; font-weight: 700; src: local("HelveticaNeue-Bold"), local("Helvetica Neue Bold"); }
+@font-face { font-family: "Snell"; font-weight: 400; src: local("SnellRoundhand"), local("Snell Roundhand"); }
+:root { --ac: #ff6a1f; --ac2: #ffb27a; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "HN", "Inter Tight", sans-serif; -webkit-font-smoothing: antialiased; background: #000; }
+.scene { position: absolute; inset: 0; overflow: hidden; visibility: hidden; background: #000; }
+#s1 { visibility: visible; }
+.in { position: absolute; inset: 0; }
+.abs { position: absolute; }
+
+/* ---- the real footage: a dark room plate, and the real cutout of the speaker on top of the type ---- */
+.plate { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; display: block; filter: saturate(.74) brightness(.78) contrast(1.06); }
+.cutw { position: absolute; overflow: hidden; }
+.cutw video { position: absolute; display: block; filter: saturate(.86) brightness(1.04) contrast(1.06); }
+/* wide shot: the whole cutout, where bake.py says it sits over wide.mp4 */
+.cutw.wide { left: var(--cw-l); top: var(--cw-t); width: var(--cw-w); height: var(--cw-h); }
+.cutw.wide video { left: 0; top: 0; width: var(--cw-w); height: var(--cw-h); }
+/* close shot: only a band of the cutout (the top of the head), so the big word tucks behind it. Set --bt / --bh on the element. */
+.cutw.band { left: 0; top: var(--bt, 660px); width: 1080px; height: var(--bh, 330px); -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%); mask-image: linear-gradient(180deg, #000 55%, transparent 100%); }
+.cutw.band video { left: var(--cc-l); top: calc(var(--cc-t) - var(--bt, 660px)); width: var(--cc-w); height: var(--cc-h); }
+/* in the close shot both layers share one grade: the cutout is only a band, a different grade would show a seam */
+.scene.close .plate, .scene.close .cutw video { filter: saturate(.84) brightness(.97) contrast(1.05); }
+.vig { position: absolute; inset: 0; }
+.vig.wide { background: radial-gradient(ellipse 72% 44% at 50% 72%, rgba(0,0,0,0) 0%, rgba(0,0,0,.3) 42%, rgba(0,0,0,.8) 76%, rgba(0,0,0,.94) 100%); }
+.vig.close { background: radial-gradient(ellipse 78% 50% at 50% 66%, rgba(0,0,0,0) 0%, rgba(0,0,0,.22) 46%, rgba(0,0,0,.82) 82%, rgba(0,0,0,.95) 100%); }
+.vig.foot { background: linear-gradient(180deg, rgba(0,0,0,0) 82%, rgba(0,0,0,.55) 100%); }
+/* the top light: a hot source, a soft cone and a faint pool on the speaker */
+.beam { position: absolute; left: calc(var(--w-fx, 540px) - 350px); top: -70px; width: 700px; height: 1000px; filter: blur(26px); opacity: .62; mix-blend-mode: screen; }
+.scene.close .beam { left: calc(var(--c-fx, 540px) - 350px); height: 760px; }
+.beam::before { content: ""; position: absolute; left: 22%; top: -6%; width: 56%; height: 34%; background: radial-gradient(ellipse 50% 50% at 50% 30%, rgba(255,240,222,.95) 0%, rgba(255,236,214,.35) 45%, rgba(255,236,214,0) 100%); }
+.beam::after { content: ""; position: absolute; left: 0; top: 52%; width: 100%; height: 60%; background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(255,226,196,.16) 0%, rgba(255,226,196,0) 100%); }
+.beam i { position: absolute; inset: 0; clip-path: polygon(45% 0, 55% 0, 84% 100%, 16% 100%); background: linear-gradient(180deg, rgba(255,246,234,.9) 0%, rgba(255,244,230,.42) 26%, rgba(255,242,226,.14) 62%, rgba(255,242,226,0) 100%); }
+/* film burns, screen blended over everything */
+.burn { position: absolute; inset: 0; z-index: 95; mix-blend-mode: screen; pointer-events: none; }
+.burn video { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; display: block; }
+
+/* ---- type: three voices ---- */
+.row { position: absolute; left: 0; width: 1080px; text-align: center; white-space: nowrap; }
+.w, .c { display: inline-block; white-space: pre; }
+.thin { font-weight: 300; letter-spacing: -0.055em; line-height: 1; color: #fff; text-shadow: 0 2px 20px rgba(0,0,0,.7); }
+.card .thin { text-shadow: none; }
+.big { display: inline-block; font-weight: 700; letter-spacing: -0.06em; line-height: .9; padding: 0 .06em .08em 0; background: linear-gradient(180deg, #ffffff 38%, #c9c9c9 78%, #9c9c9c 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.big i { font-style: normal; color: var(--ac); -webkit-text-fill-color: var(--ac); }
+.big.ac { background: linear-gradient(100deg, #ff6a1f 0%, #ff8a45 45%, #ffe1c8 100%); -webkit-background-clip: text; background-clip: text; }
+.big.card { background: linear-gradient(90deg, #ffffff 0%, #ffffff 34%, #ffc69c 60%, #ff6a1f 100%); -webkit-background-clip: text; background-clip: text; }
+.sh { display: inline-block; filter: drop-shadow(0 6px 26px rgba(0,0,0,.55)); }
+.gl { display: inline-block; filter: drop-shadow(0 0 26px rgba(255,106,31,.55)); }
+.script { display: inline-block; font-family: "Snell", cursive; font-weight: 400; line-height: 1.15; color: var(--ac); padding: .12em .22em .2em .16em; margin: 0 -.16em; text-shadow: 0 2px 14px rgba(0,0,0,.6); -webkit-text-stroke: 1.2px var(--ac); }
+
+/* ---- props ---- */
+/* glass phone that collapses into an app icon */
+.phone { position: absolute; border: 2px solid rgba(255,255,255,.24); background-color: rgba(255,255,255,.045); box-shadow: inset 0 0 60px rgba(255,255,255,.05); --m: 52%; -webkit-mask-image: linear-gradient(180deg, #000 var(--m), transparent calc(var(--m) + 38%)); mask-image: linear-gradient(180deg, #000 var(--m), transparent calc(var(--m) + 38%)); }
+.pill { position: absolute; width: 150px; height: 32px; border-radius: 16px; background: #fff; box-shadow: 0 0 22px rgba(255,255,255,.55); }
+.sq { position: absolute; width: 62px; height: 62px; border-radius: 12px; background: var(--ac); opacity: 0; }
+.plus { position: absolute; width: 0; height: 0; }
+.plus b { position: absolute; background: var(--ac); border-radius: 99px; }
+svg.fx { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+.cur { position: absolute; width: 56px; height: 56px; filter: drop-shadow(0 4px 10px rgba(0,0,0,.5)); }
+.badge { position: absolute; width: 64px; height: 64px; }
+
+/* ---- black card ---- */
+.card { background: #050505; }
+.dots { position: absolute; inset: -200px; background-image: radial-gradient(circle, rgba(255,255,255,.26) 0 1.6px, transparent 2.4px); background-size: 188px 156px; }
+.cglow { position: absolute; left: 90px; top: 380px; width: 900px; height: 760px; background: radial-gradient(closest-side, rgba(255,106,31,.2) 0%, rgba(255,106,31,.07) 50%, rgba(255,106,31,0) 100%); }
+.cvig { position: absolute; inset: 0; background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(0,0,0,0) 40%, rgba(0,0,0,.75) 100%); }

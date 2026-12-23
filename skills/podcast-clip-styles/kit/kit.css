@@ -1,0 +1,19 @@
+/* kit.css: structure only. The look (fonts, colours, sizes) is written in each film's film.py. */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#000;width:var(--W);height:var(--H);overflow:hidden}
+#root{position:relative;width:var(--W);height:var(--H);overflow:hidden;background:#000}
+.abs,.sc,.z,.tex,.tex img,canvas{position:absolute;inset:0}
+#world{position:absolute;inset:0}
+#camw{position:absolute;inset:calc(-1*var(--OY)) calc(-1*var(--OX));overflow:hidden}
+#cam{position:absolute;left:var(--OX);top:var(--OY);width:var(--W);height:var(--H)}
+#plate,.under{position:absolute;left:calc(-1*var(--OX));top:calc(-1*var(--OY));width:calc(var(--W) + 2*var(--OX));height:calc(var(--H) + 2*var(--OY));object-fit:cover;object-position:var(--plate-pos,50% 50%)}
+.sc{opacity:0;clip-path:inset(calc(-1*var(--OY)) calc(-1*var(--OX)))}
+.tex{inset:calc(-1*var(--OY)) calc(-1*var(--OX));z-index:0;isolation:isolate} .tex img{width:100%;height:100%;opacity:0}
+.z{transform-origin:50% 50%;z-index:1}
+.lead,.hero,.big{position:absolute;white-space:nowrap;line-height:1}
+.hero{opacity:0} .hero span,.rw{display:inline-block;white-space:pre}
+.big{opacity:0;left:0;top:0}
+svg{position:absolute;overflow:visible}
+.pencil{fill:none;stroke:var(--accent);stroke-linecap:round;stroke-linejoin:round;filter:url(#rough)}
+.bar{position:absolute;left:0;width:var(--W);height:calc(var(--H)*.66);background:#000;z-index:9}
+.burn{position:absolute;inset:0;width:var(--W);height:var(--H);object-fit:cover;mix-blend-mode:screen;z-index:6}

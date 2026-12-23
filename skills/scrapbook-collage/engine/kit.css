@@ -1,0 +1,80 @@
+/* ===== scrapbook-collage kit: the look. Colours: --ac the orange, --paper the grey paper, --ink the dark type on paper ===== */
+@font-face { font-family: "Inter Tight"; font-weight: 100 900; src: url("assets/fonts/InterTight-Variable.ttf") format("truetype"); }
+@font-face { font-family: "Bebas Neue"; font-weight: 400; src: url("assets/fonts/BebasNeue-Regular.ttf") format("truetype"); }
+@font-face { font-family: "Caveat"; font-weight: 700; src: url("assets/fonts/Caveat-700-latin.woff2") format("woff2"); }
+@font-face { font-family: "Caveat"; font-weight: 400; src: url("assets/fonts/Caveat-400-latin.woff2") format("woff2"); }
+@font-face { font-family: "SignP"; src: local("SignPainter-HouseScript"), local("SignPainter"); }
+:root { --ac: #ff6a1f; --ac2: #ffb27a; --ink: #15110e; --paper: #e9e7e4; --red: #e5121c; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0a0705; }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Inter Tight", sans-serif; -webkit-font-smoothing: antialiased; background: #0a0705; }
+.scene { position: absolute; inset: 0; overflow: hidden; visibility: hidden; background: #0a0705; }
+.scene.lt { background: var(--paper); }
+#s1 { visibility: visible; }
+.in { position: absolute; inset: 0; transform-origin: 50% 55%; }
+.abs { position: absolute; }
+.cam { position: absolute; inset: 0; }
+.cam video { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; display: block; }
+.w { display: inline-block; white-space: pre; }
+
+/* type: three voices */
+.g { font-weight: 700; letter-spacing: -0.055em; line-height: .8; color: #fff; white-space: nowrap; }
+.sm { font-weight: 600; letter-spacing: -0.04em; line-height: 1; color: #fff; white-space: nowrap; }
+.caps { font-family: "Bebas Neue", sans-serif; font-weight: 400; line-height: .86; letter-spacing: 0; white-space: nowrap; }
+.script { font-family: "SignP", "Caveat", cursive; line-height: 1; white-space: nowrap; color: var(--ac); }
+.hand { font-family: "Caveat", cursive; font-weight: 700; line-height: 1; color: var(--ink); white-space: nowrap; }
+.tsh { text-shadow: 0 6px 34px rgba(0,0,0,.55), 0 1px 3px rgba(0,0,0,.35); }
+.pill { position: relative; display: inline-block; padding: .08em .36em .14em; }
+.pill .bg { position: absolute; inset: 0; border-radius: 999px; background: var(--ac); transform-origin: 0 50%; }
+.pill.red .bg { background: var(--red); }
+.pill.brn .bg { background: #8a4a14; }
+.pill .w { position: relative; }
+.bar { position: absolute; background: var(--ac); transform-origin: 0 50%; border-radius: 3px; }
+
+/* S1 face box */
+.fbox { position: absolute; border: 3px solid rgba(255,255,255,.92); }
+.fbox i { position: absolute; width: 20px; height: 20px; background: var(--ac); }
+.fbox i:nth-child(1) { left: -11px; top: -11px; } .fbox i:nth-child(2) { right: -11px; top: -11px; }
+.fbox i:nth-child(3) { left: -11px; bottom: -11px; } .fbox i:nth-child(4) { right: -11px; bottom: -11px; }
+.fbox.auto { left: calc(var(--c-fx) - var(--c-fw) * 0.536); top: calc(var(--c-fy) - var(--c-fw) * 1.04); width: calc(var(--c-fw) * 1.072); height: calc(var(--c-fw) * 1.44); }   /* round the speaker's whole head, from the baked face */
+
+/* wide: mosaic squares, sparks, light streak */
+.msq { position: absolute; background: var(--ac); opacity: 0; }
+.spark { position: absolute; width: 6px; height: 46px; border-radius: 3px; background: #fff; box-shadow: 0 0 14px 3px rgba(255,220,170,.9); opacity: 0; }
+.glowtx { text-shadow: 0 0 26px rgba(255,150,50,.95), 0 0 60px rgba(255,120,20,.7); }
+
+/* light collage worlds */
+.bgP { position: absolute; inset: -80px; background: radial-gradient(70% 55% at 50% 42%, #f3f2f0 0%, #e4e2df 55%, #c9c6c2 100%); }
+.rays { position: absolute; inset: -200px; background: repeating-conic-gradient(from 196deg at 46% -8%, rgba(255,255,255,.55) 0deg 5deg, rgba(255,255,255,0) 5deg 13deg); opacity: .55; -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0,0,0,.2) 70%, transparent 100%); mask-image: linear-gradient(180deg, #000 0%, rgba(0,0,0,.2) 70%, transparent 100%); }
+.speck { position: absolute; border-radius: 50%; background: #1d1a17; }
+.tile { position: absolute; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,.22); }
+.tile img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.tile .n { position: absolute; font-family: "Bebas Neue"; font-size: 76px; line-height: 1; color: #fff; text-shadow: 0 2px 14px rgba(0,0,0,.5); }
+/* the cutout is placed by the speaker's FACE, so a scene reads the same on any clip: set --fx and --fy (where the face centre
+   goes) and --fw (how wide the face is, in px). The box size and position follow from the baked numbers.
+   The cutout's bottom edge is the bottom of the source frame (a flat cut through the chest): it must run off the
+   bottom of the frame or sit behind tiles. It reaches about 2.8 face-widths below the face centre. */
+.cutw { position: absolute; --cw: calc(var(--fw) / var(--cut-ff)); --ch: calc(var(--cw) / var(--cut-ar)); width: var(--cw); height: var(--ch);
+  left: calc(var(--fx) - var(--cw) * var(--cut-fx)); top: calc(var(--fy) - var(--ch) * var(--cut-fy)); }
+.cutw video { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
+.fadeB { -webkit-mask-image: linear-gradient(180deg, #000 78%, transparent 99%); mask-image: linear-gradient(180deg, #000 78%, transparent 99%); }
+.fadeL { -webkit-mask-image: linear-gradient(55deg, transparent 12.5%, rgba(0,0,0,.5) 16.5%, #000 24%); mask-image: linear-gradient(55deg, transparent 12.5%, rgba(0,0,0,.5) 16.5%, #000 24%); }
+
+/* scrapbook props */
+.pol { position: absolute; background: #fff; padding: 20px 20px 0; box-shadow: 0 16px 40px rgba(0,0,0,.28), 0 2px 6px rgba(0,0,0,.2); }
+.pol img { display: block; width: 300px; height: 300px; object-fit: cover; }
+.pol .cap { height: 86px; display: flex; align-items: center; justify-content: center; font-size: 50px; }
+.note { position: absolute; background: #fdfcf9; box-shadow: 0 14px 36px rgba(0,0,0,.22), 0 2px 5px rgba(0,0,0,.16); background-image: radial-gradient(circle at 50% 50%, #cfccc7 0 7px, transparent 8px), repeating-linear-gradient(180deg, transparent 0 68px, rgba(40,80,160,.16) 68px 70px); background-size: 36px 40px, 100% 70px; background-repeat: repeat-x, repeat; background-position: 6px 6px, 0 56px; }
+.note .ttl { position: absolute; left: 38px; top: 70px; font-family: "Playfair Display", serif; font-weight: 700; font-size: 47px; line-height: 1.04; color: var(--ink); letter-spacing: -0.01em; }
+.note .ln { position: absolute; left: 38px; font-size: 62px; }
+.chk { display: inline-block; width: 34px; height: 34px; border: 4px solid var(--ink); border-radius: 5px; margin-right: 14px; position: relative; top: 3px; }
+.chk svg { position: absolute; left: -4px; top: -12px; width: 46px; height: 46px; overflow: visible; }
+.tape { position: absolute; width: 150px; height: 42px; background: rgba(255,138,48,.62); box-shadow: 0 2px 6px rgba(0,0,0,.12); }
+.lbl { position: absolute; background: #15306b; color: #fff; padding: 6px 22px 10px; font-family: "Caveat"; font-weight: 700; font-size: 56px; line-height: 1; white-space: nowrap; box-shadow: 0 6px 16px rgba(0,0,0,.2); }
+.noti { position: absolute; background: #fff; border-radius: 26px; padding: 18px 26px 18px 20px; display: flex; align-items: center; gap: 16px; box-shadow: 0 14px 34px rgba(0,0,0,.24); white-space: nowrap; }
+.noti .ic { width: 58px; height: 58px; border-radius: 16px; background: var(--ac); display: flex; align-items: center; justify-content: center; }
+.noti .t1 { font-weight: 700; font-size: 36px; letter-spacing: -0.03em; color: var(--ink); line-height: 1.05; }
+.noti .t2 { font-weight: 500; font-size: 26px; letter-spacing: -0.02em; color: #7b7670; line-height: 1.1; }
+svg.dd { position: absolute; overflow: visible; }
+.burn { position: absolute; inset: 0; z-index: 95; mix-blend-mode: screen; pointer-events: none; }
+.burn video { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; display: block; }

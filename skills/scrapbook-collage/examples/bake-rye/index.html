@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+@font-face { font-family: "Inter Tight"; font-weight: 100 900; src: url("assets/fonts/InterTight-Variable.ttf") format("truetype"); }
+@font-face { font-family: "Bebas Neue"; font-weight: 400; src: url("assets/fonts/BebasNeue-Regular.ttf") format("truetype"); }
+@font-face { font-family: "Caveat"; font-weight: 700; src: url("assets/fonts/Caveat-700-latin.woff2") format("woff2"); }
+@font-face { font-family: "Caveat"; font-weight: 400; src: url("assets/fonts/Caveat-400-latin.woff2") format("woff2"); }
+@font-face { font-family: "SignP"; src: local("SignPainter-HouseScript"), local("SignPainter"); }
+:root { --ac: #ff6a1f; --ac2: #ffb27a; --ink: #15110e; --paper: #e9e7e4; --red: #e5121c; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0a0705; }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Inter Tight", sans-serif; -webkit-font-smoothing: antialiased; background: #0a0705; }
+.scene { position: absolute; inset: 0; overflow: hidden; visibility: hidden; background: #0a0705; }
+.scene.lt { background: var(--paper); }
+#s1 { visibility: visible; }
+.in { position: absolute; inset: 0; transform-origin: 50% 55%; }
+.abs { position: absolute; }
+.cam { position: absolute; inset: 0; }
+.cam video { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; display: block; }
+.w { display: inline-block; white-space: pre; }
+
+/* type: three voices */
+.g { font-weight: 700; letter-spacing: -0.055em; line-height: .8; color: #fff; white-space: nowrap; }
+.sm { font-weight: 600; letter-spacing: -0.04em; line-height: 1; color: #fff; white-space: nowrap; }
+.caps { font-family: "Bebas Neue", sans-serif; font-weight: 400; line-height: .86; letter-spacing: 0; white-space: nowrap; }
+.script { font-family: "SignP", "Caveat", cursive; line-height: 1; white-space: nowrap; color: var(--ac); }
+.hand { font-family: "Caveat", cursive; font-weight: 700; line-height: 1; color: var(--ink); white-space: nowrap; }
+.tsh { text-shadow: 0 6px 34px rgba(0,0,0,.55), 0 1px 3px rgba(0,0,0,.35); }
+.pill { position: relative; display: inline-block; padding: .08em .36em .14em; }
+.pill .bg { position: absolute; inset: 0; border-radius: 999px; background: var(--ac); transform-origin: 0 50%; }
+.pill.red .bg { background: var(--red); }
+.pill.brn .bg { background: #8a4a14; }
+.pill .w { position: relative; }
+.bar { position: absolute; background: var(--ac); transform-origin: 0 50%; border-radius: 3px; }
+
+/* S1 face box */
+.fbox { position: absolute; border: 3px solid rgba(255,255,255,.92); }
+.fbox i { position: absolute; width: 20px; height: 20px; background: var(--ac); }
+.fbox i:nth-child(1) { left: -11px; top: -11px; } .fbox i:nth-child(2) { right: -11px; top: -11px; }
+.fbox i:nth-child(3) { left: -11px; bottom: -11px; } .fbox i:nth-child(4) { right: -11px; bottom: -11px; }
+
+/* wide: mosaic squares, sparks, light streak */
+.msq { position: absolute; background: var(--ac); opacity: 0; }
+.spark { position: absolute; width: 6px; height: 46px; border-radius: 3px; background: #fff; box-shadow: 0 0 14px 3px rgba(255,220,170,.9); opacity: 0; }
+.glowtx { text-shadow: 0 0 26px rgba(255,150,50,.95), 0 0 60px rgba(255,120,20,.7); }
+
+/* light collage worlds */
+.bgP { position: absolute; inset: -80px; background: radial-gradient(70% 55% at 50% 42%, #f3f2f0 0%, #e4e2df 55%, #c9c6c2 100%); }
+.rays { position: absolute; inset: -200px; background: repeating-conic-gradient(from 196deg at 46% -8%, rgba(255,255,255,.55) 0deg 5deg, rgba(255,255,255,0) 5deg 13deg); opacity: .55; -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0,0,0,.2) 70%, transparent 100%); mask-image: linear-gradient(180deg, #000 0%, rgba(0,0,0,.2) 70%, transparent 100%); }
+.speck { position: absolute; border-radius: 50%; background: #1d1a17; }
+.tile { position: absolute; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,.22); }
+.tile img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.tile .n { position: absolute; font-family: "Bebas Neue"; font-size: 76px; line-height: 1; color: #fff; text-shadow: 0 2px 14px rgba(0,0,0,.5); }
+.cutw { position: absolute; }
+.cutw video { position: absolute; left: 0; top: 0; display: block; }
+.fadeB { -webkit-mask-image: linear-gradient(180deg, #000 78%, transparent 99%); mask-image: linear-gradient(180deg, #000 78%, transparent 99%); }
+.fadeL { -webkit-mask-image: linear-gradient(55deg, transparent 12.5%, rgba(0,0,0,.5) 16.5%, #000 24%); mask-image: linear-gradient(55deg, transparent 12.5%, rgba(0,0,0,.5) 16.5%, #000 24%); }
+
+/* scrapbook props */
+.pol { position: absolute; background: #fff; padding: 20px 20px 0; box-shadow: 0 16px 40px rgba(0,0,0,.28), 0 2px 6px rgba(0,0,0,.2); }
+.pol img { display: block; width: 300px; height: 300px; object-fit: cover; }
+.pol .cap { height: 86px; display: flex; align-items: center; justify-content: center; font-size: 50px; }
+.note { position: absolute; background: #fdfcf9; box-shadow: 0 14px 36px rgba(0,0,0,.22), 0 2px 5px rgba(0,0,0,.16); background-image: radial-gradient(circle at 50% 50%, #cfccc7 0 7px, transparent 8px), repeating-linear-gradient(180deg, transparent 0 68px, rgba(40,80,160,.16) 68px 70px); background-size: 36px 40px, 100% 70px; background-repeat: repeat-x, repeat; background-position: 6px 6px, 0 56px; }
+.note .ttl { position: absolute; left: 38px; top: 70px; font-family: "Playfair Display", serif; font-weight: 700; font-size: 47px; line-height: 1.04; color: var(--ink); letter-spacing: -0.01em; }
+.note .ln { position: absolute; left: 38px; font-size: 62px; }
+.chk { display: inline-block; width: 34px; height: 34px; border: 4px solid var(--ink); border-radius: 5px; margin-right: 14px; position: relative; top: 3px; }
+.chk svg { position: absolute; left: -4px; top: -12px; width: 46px; height: 46px; overflow: visible; }
+.tape { position: absolute; width: 150px; height: 42px; background: rgba(255,138,48,.62); box-shadow: 0 2px 6px rgba(0,0,0,.12); }
+.lbl { position: absolute; background: #15306b; color: #fff; padding: 6px 22px 10px; font-family: "Caveat"; font-weight: 700; font-size: 56px; line-height: 1; white-space: nowrap; box-shadow: 0 6px 16px rgba(0,0,0,.2); }
+.noti { position: absolute; background: #fff; border-radius: 26px; padding: 18px 26px 18px 20px; display: flex; align-items: center; gap: 16px; box-shadow: 0 14px 34px rgba(0,0,0,.24); white-space: nowrap; }
+.noti .ic { width: 58px; height: 58px; border-radius: 16px; background: var(--ac); display: flex; align-items: center; justify-content: center; }
+.noti .t1 { font-weight: 700; font-size: 36px; letter-spacing: -0.03em; color: var(--ink); line-height: 1.05; }
+.noti .t2 { font-weight: 500; font-size: 26px; letter-spacing: -0.02em; color: #7b7670; line-height: 1.1; }
+svg.dd { position: absolute; overflow: visible; }
+.burn { position: absolute; inset: 0; z-index: 95; mix-blend-mode: screen; pointer-events: none; }
+.burn video { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; display: block; }
+
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="17.9846" data-width="1080" data-height="1920">
+<svg width="0" height="0" style="position:absolute"><filter id="fbx" x="-15%" y="-5%" width="130%" height="110%" color-interpolation-filters="sRGB"><feGaussianBlur id="fbxg" stdDeviation="0 0"/></filter></svg>
+
+<div id="stage" style="position:absolute;left:0;top:0;width:1080px;height:1920px" data-layout-allow-overflow>
+<!-- S1  close-up: face box, "Before I bake / rye" above the head -->
+<div id="s1" class="scene" data-layout-allow-overflow data-layout-allow-overlap><div class="in" id="s1in">
+  <div class="cam" id="s1cam" style="transform-origin:50% 58%">
+    <video id="s1v" class="clip" src="assets/v/close.mp4" muted playsinline data-start="0" data-duration="1.3018" data-media-start="0" data-track-index="2"></video>
+    <div class="fbox" id="s1box" style="left:292px;top:742px;width:496px;height:668px"><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="abs sm tsh" id="s1a" style="left:176px;top:318px;font-size:66px"><span class="w">Before </span><span class="w">I </span><span class="w">bake</span></div>
+  <div class="bar" id="s1bar" style="left:160px;top:538px;width:610px;height:150px"></div>
+  <div class="abs g tsh" id="s1k" style="left:166px;top:392px;font-size:360px">rye</div>
+</div></div>
+
+<!-- S2  wide (the real frame, wall extended up): words on the wall, mosaic build, sparks -->
+<div id="s2" class="scene" data-layout-allow-overflow data-layout-allow-overlap><div class="in" id="s2in">
+  <div class="cam" id="s2cam" style="transform-origin:50% 64%">
+    <video id="s2v" class="clip" src="assets/v/wide.mp4" muted playsinline data-start="0.7012" data-duration="1.2346" data-media-start="0.7012" data-track-index="2"></video>
+    <div class="abs sm tsh" id="s2a" style="left:150px;top:560px;font-size:70px"><span class="w">on </span><span class="w">any</span></div>
+    <div class="abs caps" id="s2k" style="left:144px;top:632px;width:800px;height:240px;font-size:272px;color:var(--ac);text-shadow:0 8px 40px rgba(0,0,0,.5)">WEEKDAY</div>
+    <div class="msq" id="s2m1" style="left:130px;top:650px;width:44px;height:44px"></div>
+    <div class="msq" id="s2m2" style="left:300px;top:720px;width:60px;height:60px"></div>
+    <div class="msq" id="s2m3" style="left:470px;top:640px;width:38px;height:38px"></div>
+    <div class="msq" id="s2m4" style="left:610px;top:760px;width:54px;height:54px"></div>
+    <div class="msq" id="s2m5" style="left:780px;top:668px;width:46px;height:46px"></div>
+    <div class="msq" id="s2m6" style="left:900px;top:740px;width:40px;height:40px"></div>
+    <div class="msq" id="s2m7" style="left:220px;top:810px;width:34px;height:34px"></div>
+    <div class="msq" id="s2m8" style="left:700px;top:610px;width:30px;height:30px"></div>
+    <div class="spark" id="s2p1" style="left:230px;top:930px"></div>
+    <div class="spark" id="s2p2" style="left:520px;top:950px"></div>
+    <div class="spark" id="s2p3" style="left:830px;top:920px"></div>
+  </div>
+</div></div>
+
+<!-- S3  cross collage on grey paper: duotone tiles of the speaker's own desk, the cutout, "three" + script -->
+<div id="s3" class="scene lt" data-layout-allow-overflow data-layout-allow-overlap>
+ <div class="bgP"></div>
+ <div class="in" id="s3in"><div class="in" id="s3z" style="transform-origin:540px 960px">
+  <div class="speck" id="s3d1" style="left:232px;top:402px;width:9px;height:9px"></div>
+  <div class="speck" id="s3d2" style="left:842px;top:352px;width:6px;height:6px"></div>
+  <div class="speck" id="s3d3" style="left:930px;top:612px;width:8px;height:8px"></div>
+  <div class="speck" id="s3d4" style="left:96px;top:870px;width:5px;height:5px"></div>
+  <div class="speck" id="s3d5" style="left:986px;top:1100px;width:10px;height:10px"></div>
+  <div class="speck" id="s3d6" style="left:150px;top:1330px;width:7px;height:7px"></div>
+  <div class="speck" id="s3d7" style="left:770px;top:1480px;width:6px;height:6px"></div>
+  <div class="speck" id="s3d8" style="left:420px;top:330px;width:5px;height:5px"></div>
+  <div class="abs" id="s3sh" style="left:250px;top:1378px;width:580px;height:60px;border-radius:50%;background:rgba(0,0,0,.35);filter:blur(26px)"></div>
+  <div class="tile" id="s3tA" style="left:385px;top:470px;width:310px;height:330px"><img src="assets/img/tA.jpg" alt=""><div class="n" id="s3n1" style="left:14px;top:8px">1</div></div>
+  <div class="tile" id="s3tB" style="left:150px;top:720px;width:330px;height:260px"><img src="assets/img/tB.jpg" alt=""></div>
+  <div class="tile" id="s3tC" style="left:600px;top:690px;width:330px;height:270px"><img src="assets/img/tC.jpg" alt=""></div>
+  <div class="cutw" id="s3cut" style="left:199px;top:577px;width:760px;height:731px">
+    <video id="s3v" class="clip" style="width:760px;height:731px" src="assets/v/cut_col.webm" muted playsinline data-start="1.9358" data-duration="1.9352" data-media-start="1.9358" data-track-index="3"></video>
+  </div>
+  <div class="tile" id="s3tF" style="left:370px;top:1180px;width:340px;height:220px"><img src="assets/img/tF.jpg" alt=""></div>
+  <div class="tile" id="s3tE" style="left:130px;top:980px;width:340px;height:280px"><img src="assets/img/tE.jpg" alt=""><div class="n" id="s3n2" style="left:14px;bottom:6px">2</div></div>
+  <div class="tile" id="s3tD" style="left:610px;top:960px;width:340px;height:290px"><img src="assets/img/tD.jpg" alt=""><div class="n" id="s3n3" style="right:14px;bottom:6px">3</div></div>
+  <div class="abs sm tsh" id="s3a" style="left:236px;top:936px;font-size:58px"><span class="w">I </span><span class="w">check </span><span class="w">these</span></div>
+  <div class="abs g tsh" id="s3k" style="left:222px;top:966px;font-size:300px">three</div>
+  <div class="abs script" id="s3s" style="left:262px;top:1172px;font-size:158px;text-shadow:0 4px 22px rgba(0,0,0,.45)">things first</div>
+ </div></div>
+</div>
+
+<!-- S4+S5  close-up: "And the first one [doesn't even]" then punch-in: "have to do with kneading" -->
+<div id="s4" class="scene" data-layout-allow-overflow data-layout-allow-overlap><div class="in" id="s4in">
+  <div class="cam" id="s4cam" style="transform-origin:50% 58%">
+    <video id="s4v" class="clip" src="assets/v/close.mp4" muted playsinline data-start="3.2704" data-duration="3.2366" data-media-start="3.2704" data-track-index="2"></video>
+  </div>
+  <div class="abs" id="s4t" style="left:0;top:0;width:1080px;height:760px">
+    <div class="abs sm tsh" id="s4a" style="left:128px;top:300px;font-size:66px"><span class="w">and </span><span class="w">the</span></div>
+    <div class="abs g tsh" id="s4k" style="left:120px;top:366px;font-size:222px"><span class="w">first </span><span class="w">one</span></div>
+    <div class="abs sm" id="s4p" style="left:300px;top:556px;font-size:72px"><span class="pill"><span class="bg" id="s4pbg"></span><span class="w">doesn’t </span><span class="w">even</span></span></div>
+  </div>
+  <div class="abs" id="s5t" style="left:0;top:0;width:1080px;height:760px">
+    <div class="abs sm tsh" id="s5a" style="left:128px;top:292px;font-size:66px"><span class="w">have </span><span class="w">to </span><span class="w">do </span><span class="w">with</span></div>
+    <div class="bar" id="s5bar" style="left:114px;top:464px;width:790px;height:88px"></div>
+    <div class="abs g tsh" id="s5k" style="left:120px;top:366px;font-size:188px">kneading</div>
+  </div>
+</div></div>
+
+<!-- S6  wide: words stacked on the wall, a light streak flies round and lands "in a starter" beside the speaker -->
+<div id="s6" class="scene" data-layout-allow-overflow data-layout-allow-overlap><div class="in" id="s6in">
+  <div class="cam" id="s6cam" style="transform-origin:50% 64%">
+    <video id="s6v" class="clip" src="assets/v/wide.mp4" muted playsinline data-start="6.5070" data-duration="2.0020" data-media-start="6.5070" data-track-index="2"></video>
+    <div class="abs sm tsh" id="s6a" style="left:150px;top:470px;font-size:60px"><span class="w">Now, </span><span class="w">the</span></div>
+    <div class="abs g tsh" id="s6k" style="left:140px;top:528px;font-size:176px"><span class="w">first </span><span class="w">thing</span></div>
+    <div class="abs sm tsh" id="s6b" style="left:150px;top:690px;font-size:66px"><span class="w">that </span><span class="w">I’ll </span><span class="pill brn" style="margin-left:.08em"><span class="bg" id="s6pbg"></span><span class="w">look </span><span class="w">at</span></span></div>
+    <svg class="dd" id="s6svg" style="left:0;top:0" width="1080" height="1920" viewBox="0 0 1080 1920">
+      <path id="s6st1" d="M-40 980 C 160 860, 300 1010, 470 930 S 900 760, 960 900 S 830 1080, 770 1040" fill="none" stroke="#ff8a1f" stroke-width="46" stroke-linecap="round" style="filter:blur(16px)"/>
+      <path id="s6st2" d="M-40 980 C 160 860, 300 1010, 470 930 S 900 760, 960 900 S 830 1080, 770 1040" fill="none" stroke="#fff3c4" stroke-width="11" stroke-linecap="round" style="filter:blur(1.5px)"/>
+    </svg>
+    <div class="abs sm glowtx" id="s6c" style="left:650px;top:1000px;font-size:76px;line-height:.98"><span class="w">in </span><span class="w">a</span><br><span class="w" style="font-weight:700">starter</span></div>
+  </div>
+</div></div>
+
+<!-- S7  scrapbook board: the speaker sits large and centred, the headline shrinks to a tag, a notebook page, polaroid, stopwatch and alerts sit round the head -->
+<div id="s7" class="scene lt" data-layout-allow-overflow data-layout-allow-overlap>
+ <div class="bgP"></div><div class="rays"></div>
+ <div class="in" id="s7in"><div class="in" id="s7cam" style="transform-origin:540px 900px">
+  <div class="speck" style="left:236px;top:560px;width:8px;height:8px"></div>
+  <div class="speck" style="left:420px;top:742px;width:6px;height:6px"></div>
+  <div class="speck" style="left:930px;top:905px;width:9px;height:9px"></div>
+  <div class="speck" style="left:612px;top:612px;width:5px;height:5px"></div>
+  <div class="abs" id="s7hd" style="left:0;top:0;width:1080px;height:600px;transform-origin:150px 300px">
+   <svg class="dd" id="s7brw" style="left:96px;top:404px" width="560" height="170" viewBox="0 0 560 170"><path id="s7br" d="M14 96 C 120 70, 240 110, 330 84 S 480 70, 546 92" pathLength="1" fill="none" stroke="#ff8a3a" stroke-width="92" stroke-linecap="round" opacity=".9"/></svg>
+   <div class="abs caps" id="s7h0" style="left:118px;top:300px;font-size:84px;color:var(--ink)"><span class="w">IS </span><span class="w">ITS</span></div>
+   <div class="abs caps" id="s7h1" style="left:114px;top:376px;font-size:184px;color:var(--ink)"><span class="w">SPEED </span><span class="w">TO </span><span class="w">RISE</span></div>
+  </div>
+
+  <div class="tile" id="s7ph" style="left:786px;top:268px;width:214px;height:170px"><img src="assets/img/tB.jpg" alt=""></div>
+  <div class="note" id="s7note" style="left:452px;top:296px;width:534px;height:566px">
+    <div class="ttl" style="font-size:54px"><span class="w">Battered </span><br><span class="w">Recipe </span><span class="w">Notebook</span></div>
+    <div class="ln hand" id="s7l0" style="top:206px;color:#c2530f"><span class="w">says </span><span class="w">that</span></div>
+    <div class="ln hand" id="s7l1" style="top:276px"><span class="chk"><svg viewBox="0 0 46 46"><path id="s7c1" d="M8 26 L20 38 L42 6" pathLength="1" fill="none" stroke="#ff6a1f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="w">starters </span><span class="w">that</span></div>
+    <div class="ln hand" id="s7l2" style="top:346px"><span class="chk"><svg viewBox="0 0 46 46"><path id="s7c2" d="M8 26 L20 38 L42 6" pathLength="1" fill="none" stroke="#ff6a1f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="w">double </span><span class="w">their </span></div>
+    <div class="ln hand" id="s7l3" style="top:416px;left:88px"><span class="w">own </span><span class="w">size</span></div>
+    <div class="ln hand" id="s7l4" style="top:486px"><span class="chk"><svg viewBox="0 0 46 46"><path id="s7c3" d="M8 26 L20 38 L42 6" pathLength="1" fill="none" stroke="#ff6a1f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="w">within </span><span class="w">an </span><span class="w">hour</span></div>
+    <svg class="dd" style="left:86px;top:542px" width="390" height="20" viewBox="0 0 390 20"><path id="s7ul" d="M4 10 C 90 2, 230 16, 386 6" pathLength="1" fill="none" stroke="#ff6a1f" stroke-width="8" stroke-linecap="round"/></svg>
+    <div class="tape" id="s7tp2" style="left:190px;top:-20px"></div>
+  </div>
+
+  <div class="abs" id="s7polw" style="left:104px;top:590px;transform-origin:0 0">
+   <div class="pol" id="s7pol" style="left:0;top:0">
+    <img src="assets/img/polaroid.jpg" alt="">
+    <div class="cap hand" id="s7cap">the first thing</div>
+    <div class="tape" id="s7tp1" style="left:96px;top:-22px"></div>
+   </div>
+  </div>
+
+  <svg class="dd" id="s7sw" style="left:138px;top:884px" width="210" height="240" viewBox="0 0 210 240">
+    <rect x="88" y="6" width="34" height="26" rx="6" fill="#15110e"/>
+    <path d="M160 52 l22 -20" stroke="#15110e" stroke-width="12" stroke-linecap="round"/>
+    <circle cx="105" cy="132" r="86" fill="#fdfcf9" stroke="#15110e" stroke-width="12"/>
+    <path id="s7arc" d="M105 62 A70 70 0 1 1 104.9 62" fill="none" stroke="#ffb27a" stroke-width="18" opacity=".85"/>
+    <path d="M105 60 v14 M105 190 v14 M33 132 h14 M163 132 h14" stroke="#15110e" stroke-width="7" stroke-linecap="round"/>
+    <g id="s7hand"><path d="M105 132 L105 72" stroke="#ff6a1f" stroke-width="11" stroke-linecap="round"/></g>
+    <circle cx="105" cy="132" r="11" fill="#15110e"/>
+  </svg>
+  <svg class="dd" style="left:70px;top:840px" width="120" height="120" viewBox="0 0 120 120"><path id="s7dd1" d="M60 14 L60 40 M22 30 L40 50 M98 30 L80 50" pathLength="1" fill="none" stroke="#ff6a1f" stroke-width="8" stroke-linecap="round"/></svg>
+
+  <div class="noti" id="s7n3" style="left:694px;top:960px"><div class="ic"><svg width="32" height="32" viewBox="0 0 32 32"><path d="M16 4 a9 9 0 0 1 9 9 v6 l3 5 H4 l3 -5 v-6 a9 9 0 0 1 9 -9 z M12 27 a4 4 0 0 0 8 0" fill="#fff"/></svg></div><div><div class="t1">Own size</div><div class="t2">just now</div></div></div>
+  <div class="noti" id="s7n2" style="left:694px;top:934px"><div class="ic"><svg width="32" height="32" viewBox="0 0 32 32"><path d="M16 4 a9 9 0 0 1 9 9 v6 l3 5 H4 l3 -5 v-6 a9 9 0 0 1 9 -9 z M12 27 a4 4 0 0 0 8 0" fill="#fff"/></svg></div><div><div class="t1">Own size</div><div class="t2">just now</div></div></div>
+  <div class="noti" id="s7noti" style="left:694px;top:908px"><div class="ic"><svg width="32" height="32" viewBox="0 0 32 32"><path d="M16 4 a9 9 0 0 1 9 9 v6 l3 5 H4 l3 -5 v-6 a9 9 0 0 1 9 -9 z M12 27 a4 4 0 0 0 8 0" fill="#fff"/></svg></div><div><div class="t1">Own size</div><div class="t2">just now</div></div></div>
+
+  <div class="cutw" id="s7cut" style="left:-48px;top:800px;width:1180px;height:1136px">
+    <video id="s7v" class="clip" style="width:1180px;height:1136px" src="assets/v/cut_col.webm" muted playsinline data-start="7.9084" data-duration="6.8402" data-media-start="7.9084" data-track-index="3"></video>
+  </div>
+ </div></div>
+</div>
+
+<!-- S8+S9  close-up: "are 7 times [more likely]" then punch-in: "to lift THAT LOAF" -->
+<div id="s8" class="scene" data-layout-allow-overflow data-layout-allow-overlap><div class="in" id="s8in">
+  <div class="cam" id="s8cam" style="transform-origin:50% 58%">
+    <video id="s8v" class="clip" src="assets/v/close.mp4" muted playsinline data-start="14.7486" data-duration="3.2360" data-media-start="14.7486" data-track-index="2"></video>
+  </div>
+  <div class="abs" id="s8t" style="left:0;top:0;width:1080px;height:760px">
+    <div class="abs sm tsh" id="s8a" style="left:176px;top:296px;font-size:66px"><span class="w">are</span></div>
+    <div class="abs g tsh" id="s8k" style="left:162px;top:356px;font-size:262px"><span class="w" id="s8seven">7 </span><span class="w">times</span></div>
+    <div class="abs sm" id="s8p" style="left:330px;top:584px;font-size:72px"><span class="pill red"><span class="bg" id="s8pbg"></span><span class="w">more </span><span class="w">likely</span></span></div>
+  </div>
+  <div class="abs" id="s9t" style="left:0;top:0;width:1080px;height:760px">
+    <div class="abs sm tsh" id="s9a" style="left:128px;top:290px;font-size:66px"><span class="w">to </span><span class="w">lift</span></div>
+    <div class="abs caps tsh" id="s9k" style="left:124px;top:372px;font-size:246px;color:#fff"><span class="w">THAT </span><span class="w">LOAF</span></div>
+  </div>
+</div></div>
+
+</div>
+
+<!-- film burns, screen-blended, white peak on the cut -->
+<div class="burn" id="b0"><video id="b0v" class="clip" src="assets/burns/burn-20.mp4" muted playsinline data-start="0" data-duration="0.267" data-media-start="0.167" data-track-index="10"></video></div>
+<div class="burn" id="b1"><video id="b1v" class="clip" src="assets/burns/burn-02.mp4" muted playsinline data-start="6.3068" data-duration="0.4337" data-media-start="0" data-track-index="10"></video></div>
+<div class="burn" id="b2"><video id="b2v" class="clip" src="assets/burns/burn-40.mp4" muted playsinline data-start="14.6151" data-duration="0.6" data-media-start="0" data-track-index="10"></video></div>
+<div class="burn" id="b4"><video id="b4v" class="clip" src="assets/burns/burn-33.mp4" muted playsinline data-start="1.6688" data-duration="0.5672" data-media-start="0.0000" data-track-index="10"></video></div>
+<div class="burn" id="b3"><video id="b3v" class="clip" src="assets/burns/burn-43.mp4" muted playsinline data-start="17.5514" data-duration="0.4332" data-media-start="0" data-track-index="10"></video></div>
+
+<!-- sound -->
+<audio id="vo" class="clip" src="assets/audio/voice.wav" data-start="0" data-duration="17.95" data-track-index="20" data-volume="1"></audio>
+<audio id="mu" class="clip" src="assets/audio/music_f.wav" data-start="0" data-duration="17.98" data-track-index="21" data-volume="0.28"></audio>
+<audio id="fx00" class="clip" src="assets/audio/shutter.wav" data-start="0.030" data-duration="0.37" data-track-index="22" data-volume="0.22"></audio>
+<audio id="fx01" class="clip" src="assets/audio/swish2.wav" data-start="0.940" data-duration="0.19" data-track-index="23" data-volume="0.30"></audio>
+<audio id="fx02" class="clip" src="assets/audio/whoosh_soft.wav" data-start="1.560" data-duration="0.90" data-track-index="22" data-volume="0.30"></audio>
+<audio id="fx03" class="clip" src="assets/audio/tick1.wav" data-start="2.763" data-duration="0.17" data-track-index="24" data-volume="0.42"></audio>
+<audio id="fx04" class="clip" src="assets/audio/tick2.wav" data-start="2.930" data-duration="0.19" data-track-index="25" data-volume="0.42"></audio>
+<audio id="fx05" class="clip" src="assets/audio/tick1.wav" data-start="3.100" data-duration="0.17" data-track-index="24" data-volume="0.42"></audio>
+<audio id="fx06" class="clip" src="assets/audio/whoosh_soft.wav" data-start="3.200" data-duration="0.90" data-track-index="22" data-volume="0.30"></audio>
+<audio id="fx07" class="clip" src="assets/audio/swish2.wav" data-start="5.100" data-duration="0.19" data-track-index="23" data-volume="0.26"></audio>
+<audio id="fx08" class="clip" src="assets/audio/swish2.wav" data-start="6.450" data-duration="0.19" data-track-index="23" data-volume="0.30"></audio>
+<audio id="fx09" class="clip" src="assets/audio/swish1.wav" data-start="7.300" data-duration="0.67" data-track-index="24" data-volume="0.26"></audio>
+<audio id="fx10" class="clip" src="assets/audio/whoosh1.wav" data-start="7.830" data-duration="0.90" data-track-index="22" data-volume="0.32"></audio>
+<audio id="fx11" class="clip" src="assets/audio/pop1.wav" data-start="8.870" data-duration="0.26" data-track-index="24" data-volume="0.45"></audio>
+<audio id="fx12" class="clip" src="assets/audio/ding2.wav" data-start="9.470" data-duration="1.20" data-track-index="25" data-volume="0.30"></audio>
+<audio id="fx13" class="clip" src="assets/audio/pop2.wav" data-start="9.960" data-duration="0.19" data-track-index="24" data-volume="0.45"></audio>
+<audio id="fx14" class="clip" src="assets/audio/whoosh_soft.wav" data-start="11.830" data-duration="0.90" data-track-index="22" data-volume="0.26"></audio>
+<audio id="fx15" class="clip" src="assets/audio/tick2.wav" data-start="12.720" data-duration="0.19" data-track-index="24" data-volume="0.42"></audio>
+<audio id="fx16" class="clip" src="assets/audio/tick1.wav" data-start="13.800" data-duration="0.17" data-track-index="25" data-volume="0.42"></audio>
+<audio id="fx17" class="clip" src="assets/audio/tick2.wav" data-start="14.640" data-duration="0.19" data-track-index="24" data-volume="0.42"></audio>
+<audio id="fx18" class="clip" src="assets/audio/whoosh_soft.wav" data-start="14.380" data-duration="0.90" data-track-index="22" data-volume="0.30"></audio>
+<audio id="fx19" class="clip" src="assets/audio/pop1.wav" data-start="15.180" data-duration="0.26" data-track-index="24" data-volume="0.45"></audio>
+<audio id="fx20" class="clip" src="assets/audio/swish2.wav" data-start="16.520" data-duration="0.19" data-track-index="23" data-volume="0.26"></audio>
+</div>
+
+<script>
+(function () {
+  const tl = gsap.timeline({ paused: true });
+  const FR = 1001 / 30000, END = 17.9846, $ = (s) => document.querySelector(s), $$ = (s) => Array.from(document.querySelectorAll(s));
+  const C1 = 1.0015, C2 = 1.9358, C3 = 3.5707, P5 = 5.1390, C5 = 6.5070, C6 = 8.2087, C7 = 14.7486, P9 = 16.5505;
+  const AC = "#ff6a1f", AC2 = "#ffb27a", INK = "#15110e";
+
+  // ---------- helpers: everything is a pure function of timeline time ----------
+  function drive(t, d, fn, ease) { const o = { _p: 0 }; Object.defineProperty(o, "p", { get() { return this._p; }, set(v) { this._p = v; fn(v); } }); fn(0); tl.fromTo(o, { p: 0 }, { p: 1, duration: d, ease: ease || "none" }, t); }
+  function rng(seed) { let a = seed >>> 0; return () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let x = Math.imul(a ^ (a >>> 15), 1 | a); x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x; return ((x ^ (x >>> 14)) >>> 0) / 4294967296; }; }
+  function win(i, a, b) { if (a > 0) tl.set("#s" + i, { visibility: "visible" }, a); if (b != null) tl.set("#s" + i, { visibility: "hidden" }, b); }
+  // the look's one word move: defocused and tinted, it sharpens, rises a little and turns its final colour
+  function bl(sel, t, o) { o = o || {}; tl.fromTo(sel, { opacity: 0, y: o.y == null ? 26 : o.y, scale: o.s || 0.95, filter: "blur(" + (o.b || 20) + "px)", color: o.c0 || AC2 }, { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", color: o.c || "#ffffff", duration: o.d || 0.26, ease: "power2.out" }, t); }
+  function bls(sel, times, o) { $$(sel + " .w").forEach((el, i) => { if (times[i] != null) bl(el, times[i], o); }); }
+  function digit(sel, t) { tl.fromTo(sel, { opacity: 0, scale: 0.3, y: 30, filter: "blur(8px)" }, { opacity: 1, scale: 1, y: 0, filter: "blur(0px)", duration: 0.2, ease: "back.out(2.2)" }, t); }
+  function pill(sel, t) { tl.fromTo(sel, { scaleX: 0 }, { scaleX: 1, duration: 0.2, ease: "power3.out" }, t); }
+  function card(sel, t, r, o) { o = o || {}; tl.fromTo(sel, { opacity: 0, scale: 0.6, rotation: r + (o.dr == null ? -14 : o.dr), y: 50 }, { opacity: 1, scale: 1, rotation: r, y: 0, duration: o.d || 0.34, ease: "back.out(1.8)" }, t); }
+  function draw(sel, t, d) { gsap.set(sel, { opacity: 0 }); tl.set(sel, { opacity: 1 }, t); tl.fromTo(sel, { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: d, ease: "power2.inOut" }, t); }
+  // two cuts only, no zooms. swipe right: the old scene slides off to the right and the new one follows it in from the left, one eased move
+  const H = 9 * FR;
+  function swipe(o, n, t) { const E = gsap.parseEase("power3.inOut"), so = $("#s" + o), sn = $("#s" + n), g = $("#fbxg"), st = $("#stage");   // the blur sits on the pair, so the seam between them stays clean
+    drive(t - H, 2 * H, (p) => { const e = E(p), v = Math.abs(E(Math.min(1, p + 0.02)) - E(Math.max(0, p - 0.02))) / 0.04, on = p > 0.001 && p < 0.999;
+      gsap.set(so, { x: e * 1080 }); gsap.set(sn, { x: -(1 - e) * 1080 });
+      const sd = Math.min(40, v * 1080 * 0.011);
+      if (on) g.setAttribute("stdDeviation", sd.toFixed(1) + " 0");
+      st.style.filter = on && sd > 0.6 ? "url(#fbx)" : ""; }); }
+  // burn cut: the cut sits under a film burn's white peak; the picture only goes soft for a moment, it never changes size
+  function burnCut(o, n, t) {
+    tl.fromTo("#s" + o + "in", { filter: "blur(0px)" }, { filter: "blur(14px)", duration: 0.14, ease: "power2.in", immediateRender: false }, t - 0.14);
+    tl.fromTo("#s" + n + "in", { filter: "blur(14px)" }, { filter: "blur(0px)", duration: 0.24, ease: "power2.out", immediateRender: false }, t); }
+  // a line change inside one shot: the old words leave to the right, the new block slides in from the left
+  function tswipe(a, b, t) { tl.to(a, { x: 260, opacity: 0, filter: "blur(12px)", duration: 0.2, ease: "power2.in" }, t - 0.09);
+    tl.fromTo(b, { x: -180 }, { x: 0, duration: 0.5, ease: "power3.out" }, t - 0.02); }
+  function tail(id, a, b) { tl.to(id, { opacity: 0, duration: b - a, ease: "none" }, a); }   // a burn's red wash fades instead of dropping off
+  function pixelReveal(sel, t, d, o) {
+    const el = $(sel), w = o.w, h = o.h, cell = o.cell || 30, R = rng(o.seed || 7);
+    const cols = Math.ceil(w / cell), rows = Math.ceil(h / cell), cells = [];
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) cells.push({ x: c * cell, y: r * cell, k: (c / cols) * 0.6 + R() * 0.4 });
+    drive(t, d, (p) => {
+      if (p >= 0.999) { el.style.clipPath = "none"; return; }
+      let a = ""; for (const q of cells) if (q.k <= p) a += "M" + q.x + " " + q.y + "h" + (cell + 0.6) + "v" + (cell + 0.6) + "h-" + (cell + 0.6) + "z";
+      el.style.clipPath = "path('" + (a || "M0 0") + "')";
+    });
+  }
+
+  // ---------- scene windows ----------
+  win(1, 0, C1 + H); win(2, C1 - H, C2); win(3, C2, C3 + H); win(4, C3 - H, C5); win(6, C5, C6 + H); win(7, C6 - H, C7); win(8, C7, null);
+  swipe(1, 2, C1); burnCut(2, 3, C2); swipe(3, 4, C3); burnCut(4, 6, C5); swipe(6, 7, C6); burnCut(7, 8, C7);
+
+  // =================== S1  close-up, face box ===================
+  tl.fromTo("#s1cam", { scale: 1.0 }, { scale: 1.05, duration: C1 + H, ease: "none" }, 0); tail("#b0", 0.07, 0.267);
+  tl.fromTo("#s1box", { opacity: 0, scale: 1.28 }, { opacity: 1, scale: 1, duration: 0.2, ease: "power3.out" }, 0.03);
+  tl.to("#s1box", { x: 10, y: -6, duration: 0.05, ease: "none" }, 0.36);
+  tl.to("#s1box", { x: -6, y: 4, duration: 0.05, ease: "none" }, 0.58);
+  tl.to("#s1box", { x: 4, y: -2, duration: 0.05, ease: "none" }, 0.8);
+  bls("#s1a", [0.03, 0.39, 0.51]);
+  bl("#s1k", 0.63, { b: 26, y: 34, d: 0.24 });
+  tl.fromTo("#s1bar", { scaleX: 0 }, { scaleX: 1, duration: 0.2, ease: "power3.out" }, 0.74);
+
+  // =================== S2  wide, words on the wall ===================
+  tl.fromTo("#s2cam", { scale: 1.0 }, { scale: 1.05, duration: C2 - C1 + H, ease: "none" }, C1 - H);
+  bls("#s2a", [C1 + 0.01, 1.17], { d: 0.2 });
+  pixelReveal("#s2k", 1.33, 0.3, { w: 800, h: 240, cell: 40, seed: 11 });
+  ["#s2m1", "#s2m2", "#s2m3", "#s2m4", "#s2m5", "#s2m6", "#s2m7", "#s2m8"].forEach((q, i) => {
+    const t = 1.24 + ((i * 37) % 8) * 0.035;
+    tl.fromTo(q, { opacity: 0 }, { opacity: 0.85 - (i % 3) * 0.2, duration: 0.05, ease: "none" }, t); tl.to(q, { opacity: 0, duration: 0.1, ease: "none" }, t + 0.13);
+  });
+  ["#s2p1", "#s2p2", "#s2p3"].forEach((q, i) => { const a = [-24, 6, 30][i]; gsap.set(q, { rotation: a });
+    tl.fromTo(q, { opacity: 0, y: -40, scaleY: 0.3 }, { opacity: 1, y: 30, scaleY: 1, duration: 0.14, ease: "power2.out" }, 1.52 + i * 0.05);
+    tl.to(q, { opacity: 0, y: 90, scaleY: 0.4, duration: 0.2, ease: "power1.in" }, 1.66 + i * 0.05); });
+  tail("#b4", 2.0025, 2.2361);
+
+  // =================== S3  cross collage ===================
+  tl.fromTo("#s3z", { scale: 1.14 }, { scale: 1.2, duration: C3 - C2 + H, ease: "none" }, C2);
+  [["#s3tA", 0, -46], ["#s3tB", -54, -10], ["#s3tC", 54, -16], ["#s3tD", 50, 30], ["#s3tE", -50, 34], ["#s3tF", 0, 52]].forEach((q) => {
+    tl.fromTo(q[0], { x: q[1], y: q[2] }, { x: 0, y: 0, duration: 0.6, ease: "power3.out" }, C2); });
+  tl.fromTo("#s3cut", { y: 40 }, { y: 0, duration: 0.6, ease: "power3.out" }, C2);
+  ["#s3d1", "#s3d2", "#s3d3", "#s3d4", "#s3d5", "#s3d6", "#s3d7", "#s3d8"].forEach((q, i) => {
+    tl.fromTo(q, { x: 0, y: 0 }, { x: (i % 2 ? 1 : -1) * (10 + i * 3), y: -18 - i * 4, duration: C3 - C2, ease: "none" }, C2); });
+  bls("#s3a", [C2 + 0.03, 2.07, 2.31], { d: 0.2 });
+  tl.fromTo("#s3k", { opacity: 0, scale: 1.3, filter: "blur(18px)", color: AC2 }, { opacity: 1, scale: 1, filter: "blur(0px)", color: "#ffffff", duration: 0.2, ease: "power3.out" }, 2.763);
+  drive(2.94, 0.34, (p) => { const el = $("#s3s"); el.style.clipPath = "inset(-30% " + ((1 - p) * 104 - 2).toFixed(2) + "% -40% -6%)";
+    const g = Math.sin(Math.min(1, p * 1.15) * Math.PI); el.style.filter = "brightness(" + (1 + g * 0.9).toFixed(3) + ") drop-shadow(0 0 " + (g * 26).toFixed(1) + "px rgba(255,150,40," + (g * 0.9).toFixed(2) + "))"; }, "power2.out");
+  [["#s3n1", 2.763], ["#s3n2", 2.93], ["#s3n3", 3.10]].forEach((q) => tl.fromTo(q[0], { opacity: 0, scale: 2 }, { opacity: 1, scale: 1, duration: 0.16, ease: "power3.out" }, q[1]));
+
+  // =================== S4 + S5  close-up ===================
+  gsap.set("#s3s", { rotation: -6, transformOrigin: "0% 60%" });
+  tl.fromTo("#s4cam", { scale: 1.0 }, { scale: 1.06, duration: C5 - C3 + H, ease: "none" }, C3 - H);
+  bls("#s4a", [C3 + 0.03, 3.99], { d: 0.2 });
+  bls("#s4k", [4.04, 4.35], { b: 24, d: 0.24 });
+  pill("#s4pbg", 4.50); bls("#s4p", [4.53, 5.01], { c0: "#ffffff", d: 0.18, y: 14 });
+  tswipe("#s4t", "#s5t", P5);
+  bls("#s5a", [P5 + 0.01, 5.31, 5.43, 5.55], { d: 0.18 });
+  bl("#s5k", 5.73, { b: 26, y: 30, d: 0.26 });
+  tl.fromTo("#s5bar", { scaleX: 0 }, { scaleX: 1, duration: 0.24, ease: "power3.out" }, 5.9);
+
+  tail("#b1", C5 + 0.07, 6.3068 + 0.4337);
+  // =================== S6  wide, light streak ===================
+  tl.fromTo("#s6cam", { scale: 1.0 }, { scale: 1.05, duration: C6 - C5 + H, ease: "none" }, C5);
+  bls("#s6a", [C5 + 0.02, 6.83], { d: 0.2 });
+  bls("#s6k", [6.92, 7.07], { b: 24, d: 0.24 });
+  tl.fromTo("#s6pbg", { scaleX: 0 }, { scaleX: 1, duration: 0.2, ease: "power3.out" }, 7.52);
+  bls("#s6b", [7.19, 7.31, 7.55, 7.61], { d: 0.18, y: 14 });
+  ["#s6st1", "#s6st2"].forEach((q) => { const el = $(q), L = el.getTotalLength(), D = L * 0.24;
+    drive(7.34, 0.46, (p) => { el.style.opacity = p > 0.001 && p < 0.999 ? 1 : 0; el.style.strokeDasharray = D.toFixed(1) + " " + (L * 3).toFixed(1); el.style.strokeDashoffset = (-(p * (L + D) - D)).toFixed(1); }, "power1.inOut"); });
+  $$("#s6c .w").forEach((el, i) => { const t = [7.73, 7.97, 8.06][i];
+    tl.fromTo(el, { opacity: 0, scale: 1.25, filter: "blur(10px)", color: "#ffe9b0" }, { opacity: 1, scale: 1, filter: "blur(0px)", color: "#ffffff", duration: 0.18, ease: "power2.out" }, t); });
+
+  // =================== S7  scrapbook board ===================
+  tl.fromTo("#s7cam", { scale: 1.0 }, { scale: 1.04, duration: C7 - C6 + H, ease: "none" }, C6 - H);   // one slow push for the whole scene; the speaker never leaves frame
+  bls("#s7h0", [C6 + 0.16, 8.57], { c: INK, c0: AC, d: 0.22 });
+  bls("#s7h1", [8.87, 9.17, 9.47], { c: INK, c0: AC, b: 24, d: 0.24 });
+  draw("#s7br", 8.9, 0.3);
+  gsap.set("#s7pol", { transformOrigin: "50% 40%" }); gsap.set("#s7polw", { scale: 0.8 }); card("#s7pol", C6 + 0.26, -7);
+  gsap.set("#s7tp1", { rotation: -4 }); gsap.set("#s7tp2", { rotation: 3 });
+  tl.fromTo("#s7sw", { opacity: 0, scale: 0.4, rotation: -30 }, { opacity: 1, scale: 1, rotation: -8, duration: 0.34, ease: "back.out(1.6)" }, 8.87);
+  draw("#s7dd1", 9.1, 0.24);
+  tl.fromTo("#s7hand", { rotation: 0, svgOrigin: "105 132" }, { rotation: 150, svgOrigin: "105 132", duration: 4.6, ease: "none" }, 8.9);
+  tl.to("#s7hand", { rotation: 360, svgOrigin: "105 132", duration: 1.1, ease: "power2.inOut" }, 13.9);   // the hand runs the rest of the hour as spoken
+  { const arc = $("#s7arc"), L = arc.getTotalLength(); arc.style.strokeDasharray = L; arc.style.strokeDashoffset = L;
+    drive(8.9, 4.6, (p) => { arc.style.strokeDashoffset = (L * (1 - p * 150 / 360)).toFixed(1); });
+    drive(13.9, 1.1, (p) => { arc.style.strokeDashoffset = (L * (1 - (150 + 210 * p) / 360)).toFixed(1); }, "power2.inOut"); }
+  tl.fromTo("#s7noti", { opacity: 0, scale: 0.5, y: 40, rotation: 10 }, { opacity: 1, scale: 1, y: 0, rotation: 3, duration: 0.34, ease: "back.out(1.6)" }, 9.47);
+  // the headline steps back to a tag in the corner and the notebook page takes the space
+  tl.to("#s7hd", { scale: 0.37, duration: 0.56, ease: "power2.inOut" }, 9.72);
+  tl.to("#s7polw", { y: -128, duration: 0.56, ease: "power2.inOut" }, 9.72);
+  gsap.set("#s7ph", { rotation: 6 }); tl.fromTo("#s7ph", { opacity: 0, y: 60, scale: 0.8 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "power3.out" }, 10.22);
+  gsap.set("#s7note", { transformOrigin: "50% 30%" }); card("#s7note", 9.96, 2.5, { dr: 10, d: 0.42 });
+  bls("#s7note .ttl", [10.26, 10.68, 11.1], { c: INK, c0: AC, d: 0.2, y: 12 });
+  bls("#s7l0", [11.4, 11.7], { c: "#c2530f", c0: AC2, d: 0.18, y: 10 });
+  bls("#s7l1", [12.06, 12.72], { c: INK, c0: AC, d: 0.18, y: 10 });
+  bls("#s7l2", [12.9, 13.08], { c: INK, c0: AC, d: 0.18, y: 10 });
+  bls("#s7l3", [13.5, 13.8], { c: INK, c0: AC, d: 0.18, y: 10 });
+  bls("#s7l4", [14.16, 14.34, 14.5], { c: INK, c0: AC, d: 0.18, y: 10 });
+  ["#s7l1", "#s7l2", "#s7l4"].forEach((q, i) => tl.fromTo(q + " .chk", { opacity: 0 }, { opacity: 1, duration: 0.1, ease: "none" }, [12.06, 12.9, 14.16][i]));
+  draw("#s7c1", 12.72, 0.16); draw("#s7c2", 13.8, 0.16); draw("#s7c3", 14.6, 0.14); draw("#s7ul", 14.5, 0.2);
+  // two more alerts stack up on "own size"
+  tl.fromTo("#s7n2", { opacity: 0, scale: 0.7, y: -30, rotation: 3 }, { opacity: 1, scale: 0.93, y: 0, rotation: 3, duration: 0.34, ease: "power3.out" }, 13.5);
+  tl.fromTo("#s7n3", { opacity: 0, scale: 0.66, y: -30, rotation: 3 }, { opacity: 1, scale: 0.86, y: 0, rotation: 3, duration: 0.34, ease: "power3.out" }, 13.8);
+  tl.fromTo("#s7noti", { scale: 1 }, { scale: 1.06, duration: 0.12, ease: "power2.out", yoyo: true, repeat: 1, immediateRender: false }, 13.5);
+  tl.fromTo("#s7noti", { scale: 1 }, { scale: 1.06, duration: 0.12, ease: "power2.out", yoyo: true, repeat: 1, immediateRender: false }, 13.8);
+  // the clip has its own jump cut at 10.08: a small eased slide to the right, soft at its fastest point, carries it
+  tl.fromTo("#s7cut", { x: 0 }, { x: 28, duration: 0.6, ease: "power2.inOut", immediateRender: false }, 10.0767 - 0.3);
+  drive(10.0767 - 0.3, 0.6, (p) => { const k = Math.sin(Math.PI * p); $("#s7cut").style.filter = k > 0.02 ? "blur(" + (3.5 * k).toFixed(2) + "px)" : ""; });
+  // paper props breathe a little so the board is never frozen
+  drive(C6, C7 - C6, (p) => { const t = p * (C7 - C6); $("#s7sw").style.translate = "0px " + (5 * Math.sin(t * 1.7)).toFixed(2) + "px"; $("#s7polw").style.translate = "0px " + (4 * Math.sin(t * 1.3 + 1)).toFixed(2) + "px"; $("#s7ph").style.translate = "0px " + (4 * Math.sin(t * 1.5 + 2)).toFixed(2) + "px"; });
+  tail("#b2", C7 + 0.1, 14.6151 + 0.6);
+
+  // =================== S8 + S9  close-up ===================
+  tl.fromTo("#s8cam", { scale: 1.0 }, { scale: 1.06, duration: END - C7, ease: "none" }, C7);
+  bl("#s8a .w", C7 + 0.03, { d: 0.2 });
+  digit("#s8seven", 15.18);
+  bl($$("#s8k .w")[1], 15.48, { b: 24, d: 0.24 });
+  pill("#s8pbg", 15.81); bls("#s8p", [15.84, 16.14], { c0: "#ffffff", d: 0.18, y: 14 });
+  tswipe("#s8t", "#s9t", P9);
+  bls("#s9a", [P9 + 0.01, 16.74], { d: 0.18 });
+  bls("#s9k", [16.92, 17.28], { b: 26, y: 30, d: 0.24 });
+
+  tl.set({}, {}, END);
+  window.__timelines = window.__timelines || {};
+  window.__timelines["main"] = tl;
+  tl.seek(0);
+})();
+</script>
+</body>
+</html>

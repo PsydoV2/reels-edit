@@ -1,0 +1,19 @@
+{
+  "name": "",
+  "style": "clean-grey-explainer",
+  "size": [1080, 1920],
+  "fps": 30,
+  "tail": 2.2,
+  "theme": {"accent": "#d97757", "second": "#f26a1b", "ground": "#e5e5e5", "ink": "#2b2b2b"},
+  "fonts": {"text": "Inter"},
+  "handle": "",
+  "bio": "",
+  "hud": {"left": "", "right": ""},
+  "pace": {"keep": 0.12, "keep_long": 0.24, "min_stop": 0.0, "min_comma": 0.0},
+  "voice_lufs": -15,
+  "music_source": "",
+  "music_start": 0,
+  "music_bed": 0.22,
+  "sfx_library": "",
+  "hyperframes": "hyperframes@0.10.41"
+}

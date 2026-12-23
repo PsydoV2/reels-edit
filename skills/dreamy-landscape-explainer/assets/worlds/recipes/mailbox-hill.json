@@ -1,0 +1,4 @@
+{"kind":"hill","seed":4,"grass":["#2c4714","#8c9a34"],"flowers":["#e58fa6","#f0b0bf","#8a5fb0"],"bloom":1.0,"soft":4.5,
+ "sky":["#b4cfcf","#6b9fb0","#3c677f"],"clouds":[["#f3dfc6","#94939c"],["#dccbbc","#85909c"]],"cloud_bright":0.85,
+ "banks":[{"at":[-28,60,6],"size":[32,24]},{"at":[21,64,17],"size":[30,24]},{"at":[-4,74,4],"size":[30,12],"alt":true},{"at":[17,70,4],"size":[26,13],"alt":true}],
+ "prop":"mailbox","prop_color":"#b5402c","prop_at":[-0.6,12.4],"yaw":0.9}

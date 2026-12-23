@@ -1,0 +1,8 @@
+{
+ "title": "",
+ "voice": "",
+ "names": "",
+ "gap": 0.15,
+ "lines": [["STARTER hook line goes here", 3.4], ["step one the thing you type", 5.6], ["pick one of these", 3.4], ["and it runs by itself", 3.6], ["the end card", 0.2]],
+ "music": {"file": "SHARED/kit/music/bed-steady.wav", "from": 0, "lufs": -26}
+}

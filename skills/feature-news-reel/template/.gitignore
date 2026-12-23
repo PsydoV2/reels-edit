@@ -1,0 +1,8 @@
+node_modules
+.hyperframes
+.thumbnails
+.waveform-cache
+renders
+work/snap
+work/tr
+*.pyc
