@@ -1,5 +1,10 @@
 # reels-studio
 
+> **Note:** The maintained, canonical version of this skill is [ryansimmpson/reels-studio](https://github.com/ryansimmpson/reels-studio). This repo mirrors it. For the latest version, install from reels-studio:
+>
+>     git clone https://github.com/ryansimmpson/reels-studio ~/.claude/skills/reels-studio
+>     bash ~/.claude/skills/reels-studio/scripts/setup.sh
+
 A Claude Code skill that turns long-form talking-head videos into 9:16 Reels, TikToks and Shorts, for any creator, niche and brand.
 
 Point it at a video and it:
