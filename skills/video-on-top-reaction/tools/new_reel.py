@@ -40,7 +40,7 @@ jumps = sorted(jn | {i for i in found if not any(abs(i - j) < 3 for j in jn)})
 GK = os.path.join(os.path.dirname(S), "glowing-keywords", "tools")          # the person cutout and the face finder live in that skill
 def swift(name, src, *a):
     out = os.path.expanduser("~/.cache/glowing-keywords/" + name); os.makedirs(os.path.dirname(out), exist_ok=True)
-    if not os.path.exists(out): subprocess.run(["swiftc", "-O", src, "-o", out], check=True, stderr=subprocess.DEVNULL)
+    if not os.path.exists(out): subprocess.run([gp.SWIFTC, "-O", src, "-o", out], check=True, stderr=subprocess.DEVNULL)
     return subprocess.run([out, *a], capture_output=True, text=True).stdout
 T = tempfile.mkdtemp(); sys.path.insert(0, GK); import prep as gp; open(T + "/face.swift", "w").write(gp.FACE_SWIFT); shots = []
 for k in range(12): c.set(1, int((k + .5) * NF / 12)); o, f = c.read(); p = "%s/f%02d.jpg" % (T, k); cv2.imwrite(p, cv2.resize(f, (1920, 1080))); shots.append(p)

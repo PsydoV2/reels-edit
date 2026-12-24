@@ -19,7 +19,7 @@ replaced by a grade of the old cut and run out of sync.
 import json, os, shutil, subprocess, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from paths import FFMPEG, FFPROBE  # noqa: E402
+from paths import FFMPEG, FFPROBE, video_codec  # noqa: E402
 
 LOOKS = {
     "lift": ("curves=r='0/0 0.6/0.60 1/1':g='0/0 0.4/0.44 0.8/0.825 1/1':b='0/0 0.3/0.35 0.6/0.66 1/1'"
@@ -57,7 +57,7 @@ def grade(src, look="lift"):
         shutil.move(src, orig)                                 # never grade twice: always grade from the ungraded file
     tmp = f"{base}.grading{ext}"
     cmd = [FFMPEG, "-nostdin", "-v", "error", "-y", "-i", orig, "-map", "0:v:0", "-map", "0:a?", "-vf", LOOKS[look],
-           "-c:v", "hevc_videotoolbox", "-b:v", "45M", "-tag:v", "hvc1", "-c:a", "copy", "-movflags", "+faststart", tmp]
+           *video_codec("hevc", "45M"), "-c:a", "copy", "-movflags", "+faststart", tmp]
     subprocess.run(cmd, check=True)
     os.replace(tmp, src)
     json.dump({"look": look, "stamp": _stamp(src)}, open(mark, "w"))

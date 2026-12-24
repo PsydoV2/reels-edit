@@ -37,3 +37,10 @@ def source_info(work):
 def work_of(reel_dir):
     """a reel dir is <work>/reels/<nn-slug>"""
     return os.path.normpath(os.path.join(reel_dir, "..", ".."))
+
+
+def video_codec(mac, rate):
+    """ffmpeg arguments for a high-quality intermediate: the Mac's hardware encoder (mac: hevc or h264, at rate), x264
+    elsewhere (H.264, so Chrome on Linux and Windows can play it)"""
+    if sys.platform == "darwin": return ["-c:v", f"{mac}_videotoolbox", "-b:v", rate] + (["-tag:v", "hvc1"] if mac == "hevc" else [])
+    return ["-c:v", "libx264", "-preset", "veryfast", "-crf", "14"]

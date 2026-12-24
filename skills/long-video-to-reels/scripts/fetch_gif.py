@@ -1,4 +1,5 @@
 import json, os, subprocess, sys, urllib.parse, urllib.request
+FONT = "fontfile=/System/Library/Fonts/Helvetica.ttc:" if sys.platform == "darwin" else ""       # elsewhere fontconfig picks one
 # fetch_gif.py "<search>" [--sheet] [--pick N] [--slug name] [--n 9]
 # Reaction GIFs from Giphy, saved as MP4 so HyperFrames can seek them frame-accurately.
 #   (no flag)   print the top results: title, size, length.
@@ -56,7 +57,7 @@ if "--sheet" in args:
         row = f"{tmp}/{k}.jpg"
         # 3 frames across the clip, labelled with its number and length
         subprocess.run([FF, "-y", "-v", "error", "-i", f, "-vf",
-                        f"fps=3/{d:.3f},scale=-2:200,tile=3x1,drawtext=fontfile=/System/Library/Fonts/Helvetica.ttc:text='{k}  {d:.1f}s':x=8:y=8:fontsize=26:fontcolor=yellow:box=1:boxcolor=black",
+                        f"fps=3/{d:.3f},scale=-2:200,tile=3x1,drawtext={FONT}text='{k}  {d:.1f}s':x=8:y=8:fontsize=26:fontcolor=yellow:box=1:boxcolor=black",
                         "-frames:v", "1", row])
         tiles.append(row)
     sheet = f"{LIB}/_sheets/{slug}.jpg"

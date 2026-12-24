@@ -19,7 +19,9 @@ The skills in this repo are MIT (see `LICENSE`). These parts come from other peo
 | Inter | OFL-1.1 | Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter) | Inter-Variable.ttf |
 | Inter Tight | OFL-1.1 | Copyright 2022 The Inter Project Authors (https://github.com/rsms/inter-tight) | InterTight-Italic-Var.ttf, InterTight-Variable.ttf |
 | JetBrains Mono | OFL-1.1 | Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono) | JetBrainsMono-Bold.ttf, JetBrainsMono-Regular.ttf |
-| Kaushan Script | OFL-1.1 | Copyright (c) 2011, Pablo Impallari (www.impallari.com),Copyright (c) 2011, Igino Marini. (www.ikern.com),w | KaushanScript-Regular.ttf |
+| Kaushan Script | OFL-1.1 | Copyright (c) 2011, Pablo Impallari (www.impallari.com),
+Copyright (c) 2011, Igino Marini. (www.ikern.com),
+w | KaushanScript-Regular.ttf |
 | League Gothic | OFL-1.1 | Copyright 2020 The League Gothic Project Authors (https://github.com/theleagueof/league-gothic) | LeagueGothic-Var.ttf, LeagueGothic.ttf |
 | Lora | OFL-1.1 | Copyright 2011 The Lora Project Authors (https://github.com/cyrealtype/Lora-Cyrillic), with Reserved Font Name "Lora". | Lora-Italic.ttf |
 | Nothing You Could Do | OFL-1.1 | Copyright (c) 2010, Kimberly Geswein (kimberlygeswein.com). | NothingYouCouldDo.ttf |
@@ -41,6 +43,14 @@ Full texts: [`licenses/OFL-1.1.txt`](licenses/OFL-1.1.txt) and [`licenses/Apache
 - `saas-product-demo` uses icons from [Lucide](https://lucide.dev) (ISC, with parts from Feather, MIT). The text sits beside the icons.
 - [GSAP](https://gsap.com) is loaded from a CDN or installed by HyperFrames when you build. It has its own [standard licence](https://gsap.com/community/standard-license/).
 - Rendering is done by [HyperFrames](https://hyperframes.heygen.com), installed separately.
+
+## Models for Linux and WSL
+
+Not in this repo: `install.sh` downloads them to `~/.cache/reels-edit/models` on Linux. Macs use Apple's own.
+
+- [Robust Video Matting](https://github.com/PeterL1n/RobustVideoMatting) by Peter Lin and others, GPL-3.0: cuts out the person.
+- [IS-Net](https://github.com/xuebinqin/DIS) (Apache-2.0), as converted by [rembg](https://github.com/danielgatis/rembg) (MIT): cuts out objects.
+- [DeepFilterNet](https://github.com/Rikorose/DeepFilterNet), MIT or Apache-2.0: cleans the voice.
 
 ## Sound, music and film burns
 

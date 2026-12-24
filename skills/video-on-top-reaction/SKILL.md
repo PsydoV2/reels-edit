@@ -14,7 +14,7 @@ A full plan to copy from: `examples/bakery-page/plan.py`. Two other openings for
 
 ## Needs
 
-- macOS (Apple Vision finds the face and cuts the speaker out; `swiftc` comes with the Xcode command line tools), `ffmpeg`, `npx`.
+- macOS (Apple Vision finds the face and cuts the speaker out; `swiftc` comes with the Xcode command line tools) or Linux / WSL, `ffmpeg`, `npx`.
 - The shared Python from this repo's `install.sh` (`~/.cache/reels-edit/venv`), and the `reels-shared` and `glowing-keywords` skills.
 - 16:9 footage of one person talking. 4K is best: punch-ins use the spare pixels. 1080p works but looks softer.
 - **Your own clips for the top half**, in a folder. Only use footage you filmed, licensed, have written permission for, or that is

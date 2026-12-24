@@ -23,7 +23,8 @@ SK = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
 F = 1001 / 30000                      # one finished frame
 PW, PH = 1512, 2688                   # the plate: 1.4 times the phone, so the opening push-in stays sharp
 HFV = "0.10.41"
-LOCK = "/private/tmp/reels-render.lock"
+LOCK = "/tmp/reels-render.lock"
+SHARED = os.path.join(os.path.dirname(SK), "reels-shared", "tools")
 DF = os.path.expanduser("~/.cache/deepfilternet-venv/bin/deepFilter")
 CODE = ["-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709"]
 FONT = f"{SK}/assets/fonts/Inter-Variable.ttf"
@@ -205,7 +206,7 @@ def broll():
 # ---------- cut ----------
 def pmatte():
     b = os.path.expanduser("~/.cache/reels-edit/bin/stacked-word-pmatte"); s = f"{SK}/tools/pmatte.swift"; os.makedirs(os.path.dirname(b), exist_ok=True)
-    if not os.path.exists(b) or os.path.getmtime(b) < os.path.getmtime(s): run("swiftc", "-O", s, "-o", b, stderr=sp.DEVNULL)
+    if not os.path.exists(b) or os.path.getmtime(b) < os.path.getmtime(s): run(f"{SHARED}/swiftc", "-O", s, "-o", b, stderr=sp.DEVNULL)
     return b
 
 
@@ -312,7 +313,7 @@ def cut():
             for go in range(3):
                 try: run(b, f"cut/seg/{i}_p.mp4", f"cut/seg/{i}.tmp", "--smooth", "0", "--size", "540x960", stdout=sp.DEVNULL, timeout=30 + plan[k]["n"]); break
                 except (sp.TimeoutExpired, sp.CalledProcessError) as e: print(f"{i}: the cut-out helper stalled, trying again")
-            else: die(f"{i}: the cut-out helper stalled three times; the Mac is probably overloaded, run `tight cut` again later")
+            else: die(f"{i}: the cut-out helper stalled three times; the computer is probably overloaded, run `tight cut` again later")
             os.replace(f"cut/seg/{i}.tmp", f"cut/seg/{i}.mask")
         m = np.fromfile(f"cut/seg/{i}.mask", np.uint8).reshape(-1, 960, 540); m = m[:plan[k]["n"]]
         if len(m) < plan[k]["n"]: m = np.concatenate([m, np.repeat(m[-1:], plan[k]["n"] - len(m), 0)])
@@ -435,7 +436,7 @@ def scale(cams, t):
 
 def build():
     c = cfg(); P = load("cut/plan.json") or die("run `tight cut` first"); G, cams = layout(c, P["shots"]); N = P["n"]; END = round(N * F, 5); S = shots(c); d = "out"
-    shutil.rmtree(d, ignore_errors=True); os.makedirs(d + "/renders"); run("cp", "-Rc", "assets", d + "/assets")
+    shutil.rmtree(d, ignore_errors=True); os.makedirs(d + "/renders"); run("cp", "-Rc" if sys.platform == "darwin" else "-R", "assets", d + "/assets")
     for f in ("hyperframes.json", "meta.json"): shutil.copy(f, d)
     rd = lambda p: open(p, encoding="utf-8").read(); esc = lambda t: t.replace("&", "&amp;").replace("<", "&lt;")
     H = ""
@@ -604,9 +605,9 @@ def main_():
     sys.stdout.reconfigure(line_buffering=True); a = sys.argv[1:]
     if len(a) < 2 or a[0] == "help": print(__doc__); return
     cmd, project, rest = a[0], os.path.abspath(place(a[1])), a[2:]
-    # heavy steps queue behind any other render on this Mac
-    if cmd in ("listen", "cut", "render", "verify", "go") and not os.environ.get("TIGHT_LOCKED") and shutil.which("lockf"):
-        os.environ["TIGHT_LOCKED"] = "1"; os.execvp("lockf", ["lockf", "-k", LOCK, sys.executable, os.path.realpath(__file__), *a])
+    # heavy steps queue behind any other render on this computer
+    if cmd in ("listen", "cut", "render", "verify", "go") and not os.environ.get("TIGHT_LOCKED"):
+        os.environ["TIGHT_LOCKED"] = "1"; os.execv(f"{SHARED}/lockf", [f"{SHARED}/lockf", "-k", LOCK, sys.executable, os.path.realpath(__file__), *a])
     if cmd == "new": return new(project, rest)
     os.chdir(project); os.makedirs("qa", exist_ok=True)
     if cmd == "snap": T = [float(x) for x in rest[0].split(",")]; return tile(stills(T, "one"), "qa/snap.jpg", min(len(T), 6), 420)

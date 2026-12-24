@@ -1,0 +1,17 @@
+#!/bin/bash
+# chrome [args] : runs the Chrome on this computer: $CHROME, the Mac app, the one HyperFrames downloaded, or a system
+# Chrome or Chromium. `chrome --path` prints which one.
+find_chrome() {
+  local c
+  [ -n "${CHROME:-}" ] && [ "$(readlink -f "$CHROME")" != "$(readlink -f "$0")" ] && { echo "$CHROME"; return; }
+  c="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"; [ -x "$c" ] && { echo "$c"; return; }
+  c=$(ls -d "$HOME"/.cache/hyperframes/chrome/chrome-headless-shell/*/*/chrome-headless-shell 2>/dev/null | sort -V | tail -1)
+  [ -n "$c" ] && { echo "$c"; return; }
+  for c in google-chrome google-chrome-stable chromium chromium-browser; do command -v "$c" && return; done
+  return 1
+}
+C=$(find_chrome) || { echo "no Chrome found: run  npx --yes hyperframes@0.10.41 browser ensure  or set CHROME to its path" >&2; exit 127; }
+[ "${1:-}" = --path ] && { echo "$C"; exit; }
+# Chrome's sandbox needs user namespaces. As root, or where the system blocks them, it would not start at all.
+if [ "$(uname)" = Linux ] && { [ "$(id -u)" = 0 ] || ! unshare -Ur true 2>/dev/null; }; then set -- --no-sandbox "$@"; fi
+exec "$C" "$@"

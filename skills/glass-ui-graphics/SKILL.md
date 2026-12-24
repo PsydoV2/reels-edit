@@ -23,7 +23,7 @@ Also load the `hyperframes` skill for the render contract (its rules are why the
 
 ## Needs
 
-- macOS with Xcode's command line tools (`swiftc`, for the Apple Vision mattes; Apple Color Emoji), `ffmpeg`, Node
+- macOS with Xcode's command line tools, or Linux / WSL (`swiftc`, for the Apple Vision mattes; Apple Color Emoji), `ffmpeg`, Node
   (`npx hyperframes`, 0.10.41 was used) and the Python made by this repo's `install.sh`.
 - **A 16:9 clip that is already cut**: retakes, ums and dead air removed, no word clipped. Take the whole
   thought: the hook, the answer and the sign-off. A piece that ends before the answer reads as cut off, however good

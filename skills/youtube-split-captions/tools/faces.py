@@ -19,7 +19,7 @@ BIN = f"{TOOLS}/face"
 def build():
     if os.path.exists(BIN): return
     os.makedirs(os.path.dirname(BIN), exist_ok=True)
-    subprocess.run(["swiftc", "-O", os.path.join(HERE, "face.swift"), "-o", BIN], check=True)
+    subprocess.run([os.path.realpath(HERE + "/../../reels-shared/tools/swiftc"), "-O", os.path.join(HERE, "face.swift"), "-o", BIN], check=True)
 
 
 def main(base, cuts_json, out):

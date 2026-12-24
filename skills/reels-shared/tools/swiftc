@@ -1,0 +1,16 @@
+#!/bin/bash
+# swiftc [flags] SRC.swift [flags] -o OUT : builds one of this repo's Swift helpers on any platform.
+# On a Mac this is the real swiftc. On Linux and WSL there is no Apple Vision or AVFoundation, so it works out which
+# helper SRC is and writes OUT as a small launcher for the port of it in ../linux (same arguments, same output files).
+[ "$(uname)" = Darwin ] && exec swiftc "$@"
+set -euo pipefail
+SRC=""; OUT=""
+while [ $# -gt 0 ]; do case "$1" in -o) OUT="$2"; shift;; *.swift) SRC="$1";; esac; shift; done
+[ -f "$SRC" ] && [ -n "$OUT" ] || { echo "usage: swiftc SRC.swift -o OUT" >&2; exit 1; }
+L="$(cd "$(dirname "$(readlink -f "$0")")/../linux" && pwd)"
+PY="${REELS_PYTHON:-${REELS_PY:-$HOME/.cache/reels-edit/venv/bin/python}}"
+[ -x "$PY" ] || { echo "no Python at $PY: run the repo's install.sh first" >&2; exit 1; }
+SPEC=$("$PY" "$L/run.py" --identify "$SRC")          # e.g. "fgmatte 2560x1440"
+mkdir -p "$(dirname "$OUT")"; rm -f "$OUT"
+printf '#!/bin/bash\n# Linux port of %s, written by reels-shared/tools/swiftc\nexec %q %q %s "$@"\n' "$(basename "$SRC")" "$PY" "$L/run.py" "$SPEC" > "$OUT"
+chmod +x "$OUT"

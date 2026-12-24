@@ -89,7 +89,7 @@ def check():
     def b():
         open("work/_box.html", "w").write(re.sub(r"<(video|audio)[^>]*></\1>", "", open("index.html").read()).replace("assets/", "../assets/").replace("</body>", BOX_JS + "</body>"))
         with tempfile.TemporaryDirectory() as d:
-            r = sp.run([os.environ.get("CHROME", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"), "--headless=new", "--disable-gpu", "--allow-file-access-from-files", f"--user-data-dir={d}", "--window-size=1080,1920", "--virtual-time-budget=20000", "--dump-dom", "file://" + os.path.abspath("work/_box.html")], capture_output=True, text=True, timeout=90).stdout
+            r = sp.run([os.environ.get("CHROME", f"{fo.SHARED}/chrome"), "--headless=new", "--disable-gpu", "--allow-file-access-from-files", f"--user-data-dir={d}", "--window-size=1080,1920", "--virtual-time-budget=20000", "--dump-dom", "file://" + os.path.abspath("work/_box.html")], capture_output=True, text=True, timeout=90).stdout
         m = re.search(r'<pre id="out">(.*?)</pre>', r, re.S); return json.loads(m.group(1).replace("&amp;", "&").replace("&lt;", "<").replace("&gt;", ">")) if m else None
     with ThreadPoolExecutor(2) as ex: r, B = ex.submit(a), ex.submit(b); r, B = r.result(), B.result()
     d = json.loads(r[r.index("{"):]); E = []

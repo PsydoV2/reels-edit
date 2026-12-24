@@ -22,7 +22,8 @@ SK = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
 F = 1001 / 30000
 HFV = "0.10.41"
 BIN = os.path.expanduser("~/.cache/reels-edit/bin/giant-text")
-LOCK = ["lockf", "-k", "/private/tmp/reels-render.lock"]            # one heavy job at a time on this Mac
+SHARED = os.path.join(os.path.dirname(SK), "reels-shared", "tools")
+LOCK = [f"{SHARED}/lockf", "-k", "/tmp/reels-render.lock"]            # one heavy job at a time on this computer
 CODE = ["-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709"]
 FACE = r'''import Vision
 import AppKit
@@ -61,7 +62,7 @@ def place(p):
 
 def swift(name, src):
     os.makedirs(BIN, exist_ok=True); o = f"{BIN}/{name}"
-    if not os.path.exists(o) or os.path.getmtime(o) < os.path.getmtime(src): sp.run(["swiftc", "-O", src, "-o", o], check=True, stderr=sp.DEVNULL)
+    if not os.path.exists(o) or os.path.getmtime(o) < os.path.getmtime(src): sp.run([f"{SHARED}/swiftc", "-O", src, "-o", o], check=True, stderr=sp.DEVNULL)
     return o
 
 
@@ -113,7 +114,7 @@ def cut():
     old = {json.dumps([q["clip"], q["in"], q["frames"], q["x"]]): q["name"] for q in load("src/done.json", [])}
     def one(s):                              # the picture is only cropped: no grade
         if old.get(json.dumps([c["clip"], s["in"], s["frames"], s["x"]])) == s["name"] and os.path.exists(f"src/{s['name']}.mp4"): return
-        ff("-hwaccel", "videotoolbox", "-ss", f"{s['in'] + .002:.4f}", "-i", c["clip"], "-an", "-vf", f"fps=30000/1001,crop={CW}:{SH}:{s['x']}:0,tpad=stop_mode=clone:stop_duration=2", "-frames:v", s["frames"], "-c:v", "libx264", "-preset", "fast", "-crf", 14, "-g", 15, "-pix_fmt", "yuv420p", *CODE, f"src/{s['name']}.mp4")
+        ff(*(["-hwaccel", "videotoolbox"] if sys.platform == "darwin" else []), "-ss", f"{s['in'] + .002:.4f}", "-i", c["clip"], "-an", "-vf", f"fps=30000/1001,crop={CW}:{SH}:{s['x']}:0,tpad=stop_mode=clone:stop_duration=2", "-frames:v", s["frames"], "-c:v", "libx264", "-preset", "fast", "-crf", 14, "-g", 15, "-pix_fmt", "yuv420p", *CODE, f"src/{s['name']}.mp4")
         d = s["talk"] * F; ff("-ss", f"{s['in']:.4f}", "-t", f"{d:.4f}", "-i", c["clip"], "-vn", "-ac", 1, "-ar", 48000, "-af", f"afade=t=in:d=0.012,afade=t=out:st={d - .03:.4f}:d=0.03,apad=whole_dur={s['dur']:.5f}", "-t", f"{s['dur']:.5f}", f"src/{s['name']}.wav")
     with ThreadPoolExecutor(3) as ex: list(ex.map(one, segs))
     save("src/done.json", [{"clip": c["clip"], "in": s["in"], "frames": s["frames"], "x": s["x"], "name": s["name"]} for s in segs]); tick("takes")

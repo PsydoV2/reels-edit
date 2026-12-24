@@ -20,8 +20,8 @@ before writing a scene. Load the `hyperframes` skill for the render contract.
 ## Needs
 
 - The `glass-ui-graphics` skill from this repo beside this one (its scaffold and render tools are used here).
-- `ffmpeg`, Node (`npx hyperframes`, 0.10.41 was used) and the Python made by this repo's `install.sh`. Made and tested
-  on macOS.
+- `ffmpeg`, Node (`npx hyperframes`, 0.10.41 was used) and the Python made by this repo's `install.sh`. Made on
+  macOS; Linux and WSL work too.
 
 ## Steps
 

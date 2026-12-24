@@ -42,7 +42,7 @@ cream (the close shot, a number); `.big.card` white to orange left to right (bla
 glow). On footage wrap it in `.sh` (soft shadow). Each animated big word is its own `.big` element: the gradient
 does not paint through a transformed child.
 
-Helvetica Neue and Snell Roundhand are macOS system fonts loaded with `local()`, so the film renders on a Mac only.
+Helvetica Neue and Snell Roundhand are macOS system fonts loaded with `local()`. On Linux and WSL Inter Tight and Z003 take their place, so the film looks a little different there.
 The lint warning `font_face_local_only` is expected. Inter Tight is bundled as the fallback.
 
 ## 3. The footage: two plates and a cutout

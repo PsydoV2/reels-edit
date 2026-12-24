@@ -12,6 +12,7 @@
 // --click presses a toggle or tab by its visible text (a Monthly/Yearly switch, a pricing tab) before the shot. It only
 // touches buttons, tabs and radios: never links, inputs or anything that submits, and never consent banners.
 // Consent and cookie banners are hidden with CSS, never clicked. Uses the Chrome that HyperFrames installed.
+import { execFileSync } from "node:child_process";
 import { createRequire } from "node:module";
 import fs from "node:fs";
 import os from "node:os";
@@ -42,18 +43,19 @@ for (let i = 0; i < argv.length; i++) {
 if (pos.length < 2) { console.error("usage: node capture.mjs <url> <out.png> [--w 1440 --h 900 --dpr 2 --full --find \"phrase\" ...]"); process.exit(1); }
 const [url, out] = pos, W = +(opt.w || 1440), H = +(opt.h || 900), DPR = +(opt.dpr || 2), MAXH = +(opt["max-h"] || 9000);
 
+const SHARED_CHROME = path.join(path.dirname(fs.realpathSync(new URL(import.meta.url))), "../../reels-shared/tools/chrome");
 function chrome() {
   if (process.env.CHROME) return process.env.CHROME;
   const base = path.join(os.homedir(), ".cache/hyperframes/chrome/chrome-headless-shell");
   try {
     for (const v of fs.readdirSync(base).sort().reverse()) {
-      for (const plat of ["mac-arm64", "mac-x64"]) {
+      for (const plat of ["mac-arm64", "mac-x64", "linux64"]) {
         const p = path.join(base, v, `chrome-headless-shell-${plat}`, "chrome-headless-shell");
         if (fs.existsSync(p)) return p;
       }
     }
   } catch {}
-  return "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+  return execFileSync(SHARED_CHROME, ["--path"], { encoding: "utf8" }).trim();
 }
 
 const HIDE = ["#onetrust-banner-sdk", "#onetrust-consent-sdk", "#CybotCookiebotDialog", ".fc-consent-root", ".cc-window",
@@ -62,7 +64,8 @@ const HIDE = ["#onetrust-banner-sdk", "#onetrust-consent-sdk", "#CybotCookiebotD
   "[role='dialog'][aria-label*='cookie' i]", "[role='dialog'][aria-label*='consent' i]"];
 
 const exe = chrome();
-const browser = await puppeteer.launch({ executablePath: exe, headless: exe.includes("headless-shell") ? "shell" : true,
+process.env.CHROME = exe;                              // on Linux the shared launcher starts it, with the flags it needs there
+const browser = await puppeteer.launch({ executablePath: process.platform === "darwin" ? exe : SHARED_CHROME, headless: exe.includes("headless-shell") ? "shell" : true,
   args: ["--hide-scrollbars", "--force-color-profile=srgb", "--font-render-hinting=none"] });
 try {
   const page = await browser.newPage();

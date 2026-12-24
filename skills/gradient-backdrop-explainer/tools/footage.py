@@ -15,15 +15,15 @@ GRADE = "curves=all='0/0 0.12/0.14 0.35/0.46 0.6/0.74 1/1',eq=saturation=1.02:co
 VOICE = ("highpass=f=80:p=2,equalizer=f=220:t=q:w=1:g=-1.5,equalizer=f=3800:t=q:w=0.9:g=2,deesser=i=0.25,"
          "acompressor=threshold=-26dB:ratio=2.6:attack=8:release=140:makeup=2")
 PW = 1280                                  # plate width in source pixels of a 2160-line clip
-LOCK = "/private/tmp/reels-render.lock"
+LOCK = "/tmp/reels-render.lock"; SHARED = os.path.join(os.path.dirname(SK), "reels-shared", "tools")
 
 
 def ff(*a):
     r = sp.run(["ffmpeg", "-v", "error", "-y", *map(str, a)], stderr=sp.PIPE, text=True)
     if r.returncode: sys.exit("STOP: ffmpeg failed\n" + r.stderr[-900:])
 def heavy(*a, **k):
-    "One heavy job at a time on this Mac. Inside a job that already holds the turn, just run."
-    return sp.run([*([] if os.environ.get("BACKDROP_TURN") else ["lockf", "-k", LOCK]), *map(str, a)], **k)
+    "One heavy job at a time on this computer. Inside a job that already holds the turn, just run."
+    return sp.run([*([] if os.environ.get("BACKDROP_TURN") else [f"{SHARED}/lockf", "-k", LOCK]), *map(str, a)], **k)
 def probe(p):
     s = json.loads(sp.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height:stream_side_data=rotation", "-of", "json", p], capture_output=True, text=True).stdout)["streams"][0]
     rot = [abs(int(x.get("rotation", 0))) for x in s.get("side_data_list", [])]
@@ -115,7 +115,7 @@ def matte(c, only=None):
     cj = json.load(open("work/cut.json")); p = cj["plate"]; w, h, n = p["w"], p["h"], p["frames"]; fx, fy, fw = p["face"]
     y0 = int(max(0, fy - 2.0 * fw) // 2 * 2); y1 = int(min(h, fy + 2.4 * fw) // 2 * 2); HH = y1 - y0     # top of the head to chest
     exe = os.path.expanduser("~/.cache/reels-edit/bin/gradient-backdrop-pmatte"); src = f"{SK}/tools/pmatte.swift"
-    if not os.path.exists(exe) or os.path.getmtime(exe) < os.path.getmtime(src): os.makedirs(os.path.dirname(exe), exist_ok=True); sp.run(["swiftc", "-O", src, "-o", exe], check=True, stderr=sp.DEVNULL)
+    if not os.path.exists(exe) or os.path.getmtime(exe) < os.path.getmtime(src): os.makedirs(os.path.dirname(exe), exist_ok=True); sp.run([f"{SHARED}/swiftc", "-O", src, "-o", exe], check=True, stderr=sp.DEVNULL)
     ff("-i", "assets/v/me.mp4", "-vf", f"crop={w}:{HH}:0:{y0}", "-c:v", "libx264", "-preset", "veryfast", "-crf", 12, "-pix_fmt", "yuv420p", *CODE, "work/top.mp4")
     mw = 960; mh = round(HH * mw / w / 2) * 2                   # the matte model works smaller than this anyway
     def masks():

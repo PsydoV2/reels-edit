@@ -296,7 +296,7 @@ def build(vs):
     for v in vs:
         p = P["v"][v]; END = p["dur"]; S = p["seg"]; W = p["words"]; d = f"out/{v}"; N = round(END / F)
         at = lambda k, t=0: S[k][0] + (t if t <= 0 else max(0, t - p["head"][k])) / SPD
-        shutil.rmtree(d, ignore_errors=True); os.makedirs(d + "/renders"); run("cp", "-Rc", "assets", d + "/assets")
+        shutil.rmtree(d, ignore_errors=True); os.makedirs(d + "/renders"); run("cp", "-Rc" if sys.platform == "darwin" else "-R", "assets", d + "/assets")
         for o in c["versions"]:
             if o != v:
                 for f in (f"{d}/assets/v/me{o}.mp4", f"{d}/assets/audio/voice{o}.wav"):

@@ -17,7 +17,7 @@ once to <work>/source.mov, upright, so every later step sees the frame the way i
 import json, os, re, subprocess, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from reel_paths import FFMPEG, FFPROBE, TOOLS
+from reel_paths import FFMPEG, FFPROBE, TOOLS, video_codec
 
 args = sys.argv[1:]
 if len(args) < 2: sys.exit(__doc__)
@@ -54,7 +54,7 @@ if rot or not SRC.lower().endswith((".mov", ".mp4", ".m4v")):
     if not os.path.exists(src):
         print("converting to an upright .mov once (rotation or container)…")
         subprocess.run([FFMPEG, "-y", "-v", "error", "-stats", "-i", SRC, "-map", "0:v:0", "-map", "0:a:0",
-                        "-c:v", "hevc_videotoolbox", "-b:v", "40M", "-tag:v", "hvc1", "-metadata:s:v", "rotate=0",
+                        *video_codec("hevc", "40M"), "-metadata:s:v", "rotate=0",
                         "-c:a", "pcm_s16le", "-ar", "48000", src], check=True)
 
 # ---------- which channel the voice is on ----------

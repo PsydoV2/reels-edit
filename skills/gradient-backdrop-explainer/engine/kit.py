@@ -7,7 +7,7 @@ import html, json, os, re, subprocess as sp
 
 SK = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
 F = 1001 / 30000
-CHROME = os.environ.get("CHROME", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
+CHROME = os.environ.get("CHROME", os.path.join(os.path.dirname(SK), "reels-shared", "tools", "chrome"))
 SAFE = (100, 980, 270)
 
 

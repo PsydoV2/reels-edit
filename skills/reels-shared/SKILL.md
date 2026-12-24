@@ -30,4 +30,4 @@ richer: drop them in with the same file names, keep each sound's peak and each b
 
 A burn is screen blended over the scene change with its brightest frame (`peak_frame` in `burns.json`) on the cut.
 
-Needs macOS (the cutout uses Apple Vision and builds with `swiftc`), `ffmpeg`, and the Python environment from `install.sh`.
+Needs macOS (the cutout uses Apple Vision and builds with `swiftc`) or Linux / WSL (see `docs/linux.md`), `ffmpeg`, and the Python environment from `install.sh`.

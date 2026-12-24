@@ -9,7 +9,7 @@ Worked example: `examples/five-coffee-fixes/` (five items, five different cards)
 
 ## Needs
 
-- macOS with ffmpeg and Google Chrome (`CHROME` points to another Chrome). `install.sh` from this repo makes the Python environment (`~/.cache/reels-edit/venv`); `REELS_PYTHON` points the tool at another one.
+- macOS or Linux / WSL with ffmpeg and Google Chrome (`CHROME` points to another Chrome). `install.sh` from this repo makes the Python environment (`~/.cache/reels-edit/venv`); `REELS_PYTHON` points the tool at another one.
 - HyperFrames is not used. With one move in the whole film, stills plus a small compositor are exact and render in seconds.
 - Vertical footage where the speaker says each item out loud, one clean sentence or phrase per item, with wall above their head. It can come from several clips if the camera, room and clothes did not
   change. Best with 5 to 10 items. Only list things that are said, and only use numbers and claims you can point to.

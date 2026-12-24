@@ -1,0 +1,2 @@
+# Shell and zsh scripts must keep Unix line endings, also when Git for Windows checks the repo out for WSL.
+* text=auto eol=lf

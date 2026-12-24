@@ -7,11 +7,11 @@ const s = fs.readFileSync(path.join(root, "compositions/film.html"), "utf8");
 const inner = (s.match(/<template[^>]*>([\s\S]*)<\/template>/) || [, s])[1];
 const ae = fs.existsSync(path.join(root, "assets/ae-motion.js")) ? '<script src="assets/ae-motion.js"></script>' : "";
 fs.writeFileSync(page, '<!doctype html><html><head><script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>' + ae + '</head><body><div id="root" style="position:relative;width:1080px;height:1920px">' + inner + "</div></body></html>");
-const chrome = process.env.CHROME || [process.env.HOME + "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/usr/bin/google-chrome", "/usr/bin/chromium"].find((f) => fs.existsSync(f));
+const chrome = process.env.CHROME || [process.env.HOME + "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/usr/bin/google-chrome", "/usr/bin/chromium", path.join(__dirname, "../../reels-shared/tools/chrome")].find((f) => fs.existsSync(f));
 if (!chrome) { console.log("(no Chrome found: runtime check skipped; set CHROME to its path)"); process.exit(0); }
 (async () => {
   const errs = [];
-  const b = await pp.launch({ executablePath: chrome, headless: "new", args: ["--allow-file-access-from-files"] });
+  const b = await pp.launch({ executablePath: chrome, headless: "new", args: ["--allow-file-access-from-files", ...(process.getuid() ? [] : ["--no-sandbox"])] });
   try {
     const p = await b.newPage();
     p.on("pageerror", (e) => errs.push(e.message));

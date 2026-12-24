@@ -23,7 +23,7 @@ BOTTOM = 1590                             # the card ends here: below it Instagr
 RISE, RISE_D, FADE_D, R = 64, .41, .29, 18  # card move: 64 px up on a cubic ease out, fade a little faster; corner radius
 HEAD, TAIL = .12, .20                     # the swap lands .12 s before the word; the take runs .20 s past the last one
 SHUTTER, SUB = .5, 8                      # half a frame of real motion blur, from 8 looks
-CHROME = os.environ.get("CHROME", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
+CHROME = os.environ.get("CHROME", os.path.realpath(os.path.join(os.path.dirname(os.path.realpath(__file__)), "../../reels-shared/tools/chrome")))
 DF = os.path.expanduser("~/.cache/deepfilternet-venv/bin/deepFilter")
 CODE = ["-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709"]
 VOICE = ("highpass=f=80:p=2,equalizer=f=220:t=q:w=1:g=-1.5,equalizer=f=3800:t=q:w=0.9:g=2,deesser=i=0.25,"

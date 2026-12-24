@@ -17,7 +17,7 @@ python3 ~/.claude/skills/youtube-split-captions/examples/coffee-shop/body.py    
 
 ## Needs
 
-- macOS (Apple Vision finds the face, on-device speech recognition), `swiftc` from Xcode's command line tools, Node, `ffmpeg` on PATH, and this
+- macOS with Xcode's command line tools (Apple Vision finds the face, on-device speech recognition) or Linux / WSL, Node, `ffmpeg` on PATH, and this
   repo's Python environment.
 - **youtube-full-edit**: the engine (`ytkit.py`), transcription, captures, grading and music. Run its `scripts/setup.sh` once.
 - **youtube-hook-intro**: the cut tools in `scripts/cuts/`. **long-video-to-reels**: `render_reel` (its `scripts/setup.sh` builds it) and

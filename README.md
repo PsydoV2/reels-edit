@@ -6,7 +6,9 @@ There are styles for talking to camera, podcast clips, faceless explainers and l
 
 ## Install
 
-You need a Mac, [Claude Code](https://claude.com/claude-code), [Node 22 or newer](https://nodejs.org), `ffmpeg`, `uv` and the Xcode command line tools.
+These steps are for a Mac. On Windows or Linux, go to [Windows (WSL) and Linux](#windows-wsl-and-linux).
+
+You need [Claude Code](https://claude.com/claude-code), [Node 22 or newer](https://nodejs.org), `ffmpeg`, `uv` and the Xcode command line tools.
 
 ```bash
 xcode-select --install
@@ -16,7 +18,7 @@ brew install ffmpeg node uv
 Then:
 
 ```bash
-git clone https://github.com/ryansimmpson/reels-edit
+git clone https://github.com/PsydoV2/reels-edit
 cd reels-edit
 ./install.sh
 ```
@@ -31,6 +33,39 @@ Want only one or two styles? Name them. Anything they depend on comes along.
 ```
 
 To update later, run `git pull` and `./install.sh` again. This replaces the installed copies, so keep your own changes somewhere else.
+
+## Windows (WSL) and Linux
+
+Use Ubuntu 24.04: older releases have an ffmpeg that is too old. On Windows, open PowerShell once and restart if it asks:
+
+```powershell
+wsl --install -d Ubuntu-24.04
+```
+
+Everything else happens inside Ubuntu, not in PowerShell. Claude Code and Node have to be installed there too.
+
+```bash
+sudo apt update && sudo apt install -y git curl unzip ffmpeg zsh
+curl -LsSf https://astral.sh/uv/install.sh | sh
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bash
+```
+
+Open a new terminal, then:
+
+```bash
+nvm install 22
+curl -fsSL https://claude.ai/install.sh | bash
+cd ~ && git clone https://github.com/PsydoV2/reels-edit && cd reels-edit
+./install.sh
+```
+
+The installer names any package that is missing. Install it and run `./install.sh` again.
+
+- Your Windows files are under `/mnt/c`: `C:\Users\you\Videos\clip.mp4` is `/mnt/c/Users/you/Videos/clip.mp4`. Copy big clips into `~/reels` first, and keep projects there: `/mnt/c` is slow.
+- Finished videos are in `~/reels`. In Windows Explorer, type `\\wsl.localhost\Ubuntu-24.04\home` in the address bar.
+- WSL gets half of the PC's memory. For 4K, give it 16 GB or more in `C:\Users\you\.wslconfig` (`[wsl2]`, then `memory=16GB`), then run `wsl --shutdown`.
+
+What is different from a Mac (cutouts, fonts, speed) is in [`skills/reels-shared/docs/linux.md`](skills/reels-shared/docs/linux.md).
 
 ## Use it
 
@@ -128,7 +163,7 @@ Pictures cost money on your account, so Claude lists what it wants to make and a
 
 ## Good to know
 
-- Styles that cut you out of your background use Apple Vision, so they need a Mac. Some faceless styles may work on Linux, but that has not been tested.
+- Styles that cut you out of your background use Apple Vision on a Mac and open models on Linux and WSL, so the edges differ a little.
 - A 30 second reel with smooth motion can take several minutes or more to render.
 - Your footage stays on your computer while editing and rendering. Claude reads the transcript and still frames to do its work. If you use an image model, your picture prompts (and any reference picture you choose) go to that service.
 - `podcast-clip-styles` and `video-on-top-reaction` work with other people's clips. Use only footage you have the right to use.

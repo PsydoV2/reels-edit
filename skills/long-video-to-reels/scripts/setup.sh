@@ -10,20 +10,22 @@ TOOLS="${REELS_TOOLS:-$RH/_tools}"
 PY="${REELS_PY:-$HOME/.cache/reels-edit/venv/bin/python}"
 
 need() { command -v "$1" >/dev/null || { echo "missing $1: $2"; exit 1; }; }
-need swiftc "install the Xcode command line tools: xcode-select --install"
+SWIFTC="$HERE/../../reels-shared/tools/swiftc"        # on Linux and WSL it links the ports in reels-shared/linux instead
+MAC=0; [ "$(uname)" = Darwin ] && MAC=1
+[ "$MAC" = 0 ] || need swiftc "install the Xcode command line tools: xcode-select --install"
 need node "install Node 22 or newer (nodejs.org)"
 need python3 "install Python 3"
-need ffmpeg "brew install ffmpeg"
-need ffprobe "brew install ffmpeg"
+need ffmpeg "brew install ffmpeg, or sudo apt install ffmpeg"
+need ffprobe "brew install ffmpeg, or sudo apt install ffmpeg"
 
 mkdir -p "$GFX/_library/logos" "$GFX/_library/gifs" "$TOOLS"
 echo "building the tools into $TOOLS"
-for t in audio render_reel vgrid ocr; do swiftc -O "$HERE/$t.swift" -o "$TOOLS/$t" 2>/dev/null || { echo "could not build $t"; exit 1; }; done
+for t in audio render_reel vgrid ocr; do "$SWIFTC" -O "$HERE/$t.swift" -o "$TOOLS/$t" 2>/dev/null || { echo "could not build $t"; exit 1; }; done
 
 # stt2: word timings on this Mac. macOS 26 and newer have a fast on-device transcriber; older ones use faster-whisper.
 rm -f "$TOOLS/stt2"
-MAJOR=$(sw_vers -productVersion | cut -d. -f1)
-if [ "$MAJOR" -ge 26 ] && swiftc -O -parse-as-library "$HERE/stt2.swift" -o "$TOOLS/stt2" 2>/dev/null; then
+MAJOR=0; [ "$MAC" = 0 ] || MAJOR=$(sw_vers -productVersion | cut -d. -f1)
+if [ "$MAJOR" -ge 26 ] && "$SWIFTC" -O -parse-as-library "$HERE/stt2.swift" -o "$TOOLS/stt2" 2>/dev/null; then
   echo "transcriber: macOS on-device"
 else
   printf '#!/bin/bash\nexec "%s" "%s/stt_whisper.py" "$@"\n' "$PY" "$HERE" > "$TOOLS/stt2"

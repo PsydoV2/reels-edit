@@ -33,7 +33,7 @@ To see the style first, build the example film (no spending; `say` is the Mac's 
 
 ```bash
 python3 reel.py new demo --example
-say -o ~/reels/demo/work/vo.aiff -f ~/reels/demo/script.txt
+say -o ~/reels/demo/work/vo.aiff -f ~/reels/demo/script.txt      # Linux: espeak-ng -w ~/reels/demo/work/vo.wav -f ~/reels/demo/script.txt
 python3 reel.py voice work/vo.aiff --run demo
 python3 reel.py finish --run demo
 ```

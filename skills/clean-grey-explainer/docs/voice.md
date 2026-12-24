@@ -11,7 +11,7 @@ python3 reel.py voice /path/to/take.mp3      # mp3, wav, m4a or aiff
 ```
 
 A narration you recorded, or the output of any text-to-speech you have the rights to use. For a quick free test on a Mac:
-`say -o ~/reels/<name>/work/vo.aiff -f ~/reels/<name>/script.txt`.
+`say -o ~/reels/<name>/work/vo.aiff -f ~/reels/<name>/script.txt`. On Linux: `espeak-ng -w ~/reels/<name>/work/vo.wav -f ~/reels/<name>/script.txt`.
 
 Ask a text-to-speech voice for a fast, confident read with barely any pauses. Around 3.3 words a second suits this style.
 

@@ -10,4 +10,6 @@ const puppeteer = createRequire(`${mods}/x.js`)("puppeteer-core");
 const shells = ls(`${homedir()}/.cache/hyperframes/chrome/chrome-headless-shell`).sort().reverse().flatMap(ls).map(d => `${d}/chrome-headless-shell`);
 export const CHROME = [process.env.CHROME, ...shells, "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/usr/bin/google-chrome", "/usr/bin/chromium"].find(c => c && fs.existsSync(c));
 if (!CHROME) { console.error("no Chrome found: set CHROME to its path"); process.exit(1); }
-export async function browser() { return (puppeteer.default || puppeteer).launch({ executablePath: CHROME, headless: true, args: ["--hide-scrollbars", "--font-render-hinting=none"] }); }
+process.env.CHROME = CHROME;                          // on Linux the shared launcher starts it, with the flags it needs there
+const LAUNCH = process.platform === "darwin" ? CHROME : path.join(path.dirname(fs.realpathSync(new URL(import.meta.url))), "../../reels-shared/tools/chrome");
+export async function browser() { return (puppeteer.default || puppeteer).launch({ executablePath: LAUNCH, headless: true, args: ["--hide-scrollbars", "--font-render-hinting=none"] }); }

@@ -181,8 +181,8 @@ def build():
     for k in range(round(END * FPS)):
         if not any(round(q.a, 4) <= k / FPS < round(q.a, 4) + round(q.b - q.a, 4) for q in R.scenes): die(f"frame {k} ({k / FPS:.3f} s) has no scene on it")
     shutil.rmtree("out", ignore_errors=True); os.makedirs("out/assets/worlds"); os.makedirs("out/renders")
-    for d in ("fonts", "logos"): sp.run(["cp", "-Rc", f"{SK}/assets/{d}", f"out/assets/{d}"], check=True)
-    for d in ("img", "audio"): sp.run(["cp", "-Rc", f"assets/{d}", f"out/assets/{d}"], check=True)
+    for d in ("fonts", "logos"): sp.run(["cp", "-Rc" if sys.platform == "darwin" else "-R", f"{SK}/assets/{d}", f"out/assets/{d}"], check=True)
+    for d in ("img", "audio"): sp.run(["cp", "-Rc" if sys.platform == "darwin" else "-R", f"assets/{d}", f"out/assets/{d}"], check=True)
     B = [s.render() for s in R.scenes]; body = "".join(b[0] for b in B); js = "\n".join(b[1] for b in B)
     for n in set(re.findall(r"assets/worlds/([\w.-]+)", body)):
         p = next((p for p in (f"assets/worlds/{n}", f"{SK}/assets/worlds/{n}") if os.path.exists(p)), None) or die(f"no world called {n}; make it with `dream world`"); shutil.copy(p, "out/assets/worlds/")

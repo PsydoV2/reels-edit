@@ -4,9 +4,9 @@
 # Use a tall height (e.g. 9000) to capture a whole article, then crop sections with ffmpeg.
 # Sites behind Cloudflare checks, paywalls or cookie walls may come back blank or blocked: look, and skip them.
 OUT="$1"; URL="$2"; H="${3:-1100}"
-C="${CHROME:-/Applications/Google Chrome.app/Contents/MacOS/Google Chrome}"
+C="${CHROME:-$(dirname "$0")/../../reels-shared/tools/chrome}"
 "$C" --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=2 --window-size=540,"$H" \
   --virtual-time-budget=12000 \
   --user-agent="Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1" \
   --screenshot="$OUT" "$URL" >/dev/null 2>&1
-sips -g pixelWidth -g pixelHeight "$OUT" 2>/dev/null | tail -2 | awk '{printf "%s ", $2} END {print ""}'
+ffprobe -v error -show_entries stream=width,height -of csv=p=0 "$OUT" | tr , ' '

@@ -44,7 +44,7 @@ Your own accent: replace `#ff6a1f` and the glass oranges in `engine/kit.css` and
 - **Inter Tight 800**, tracking -0.06em, line-height .86 (`.row.hv`): the one or two words that matter. 200 to 262 px.
 - **Helvetica Neue italic** in lime with a glow (`.ser`): one word in the whole film, in a colour world, about
   1.45x the size of the line it sits in.
-- Emoji come from Apple Color Emoji through `@font-face "Emo"` (`.emo`), so they only render on a Mac.
+- Emoji come from Apple Color Emoji through `@font-face "Emo"` (`.emo`), on a Mac and from Noto Color Emoji on Linux and WSL.
 
 A new colour world is a flood gradient (darker at the top so white words read), one object, and one accent for the
 serif word. Keep to worlds whose colour means something in the line; do not add a colour for variety. A film of

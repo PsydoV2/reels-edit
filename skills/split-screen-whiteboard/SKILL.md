@@ -9,7 +9,7 @@ Read `docs/style.md` before writing any scene. `examples/bakery-video-steps/` is
 
 ## Needs
 
-- macOS with ffmpeg and Node 22 or newer. `install.sh` from this repo makes the Python environment (`~/.cache/reels-edit/venv`). `REELS_PYTHON` points the tool at another Python.
+- macOS or Linux / WSL with ffmpeg and Node 22 or newer. `install.sh` from this repo makes the Python environment (`~/.cache/reels-edit/venv`). `REELS_PYTHON` points the tool at another Python.
 - HyperFrames 0.10.41, fetched with npx on the first build, and an internet connection at build time (the animation library loads from a CDN).
 - Raw footage of someone talking, vertical or 4K landscape, with the whole thought in it: hook, steps, call to action. Retakes are fine. The clips are only read.
 - Optional: DeepFilterNet at `~/.cache/deepfilternet-venv/bin/deepFilter` to remove room noise. Without it that step is skipped.

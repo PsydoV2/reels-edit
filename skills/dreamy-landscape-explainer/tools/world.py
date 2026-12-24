@@ -3,8 +3,8 @@
    recipe -> clouds (kept if unchanged) -> Blender still -> soft focus, haze and grade -> assets/worlds/<name>.jpg (1296 x 2304)
    --draft: 540 px wide, a few seconds, for choosing colours and placement.
    --regrade: only light, colour and softness changed: reuse the picture Blender made last time, if it is still in the temp folder."""
-import json, os, subprocess as sp, sys, tempfile
-SK = os.path.dirname(os.path.dirname(os.path.realpath(__file__))); BL = os.environ.get("BLENDER", "/Applications/Blender.app/Contents/MacOS/Blender")
+import json, os, shutil, subprocess as sp, sys, tempfile
+SK = os.path.dirname(os.path.dirname(os.path.realpath(__file__))); BL = os.environ.get("BLENDER") or shutil.which("blender") or "/Applications/Blender.app/Contents/MacOS/Blender"
 def silk(R, W):
     """The odd one out: dark folded silk with a thin measuring grid."""
     import cv2, numpy as np

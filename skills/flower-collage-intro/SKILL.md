@@ -16,7 +16,7 @@ Also load the `hyperframes` skill for the render contract (its rules are why the
 
 ## Needs
 
-- macOS with Xcode's command line tools (`swiftc`). The cutouts use Apple Vision, and `prep.py` builds its helpers once into
+- macOS with Xcode's command line tools, or Linux / WSL (`swiftc`). The cutouts use Apple Vision, and `prep.py` builds its helpers once into
   `~/.cache/flower-collage-intro`.
 - `ffmpeg` and `ffprobe`, Node (for `npx --yes hyperframes@0.10.41`).
 - The Python made by this repo's `install.sh`, with numpy and OpenCV: `~/.cache/reels-edit/venv/bin/python`.

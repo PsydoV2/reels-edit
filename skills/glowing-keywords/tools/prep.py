@@ -15,6 +15,7 @@ sys.path.insert(0, HERE)
 import gt  # noqa: E402
 
 BIN = os.path.expanduser("~/.cache/glowing-keywords")
+SWIFTC = os.path.realpath(HERE + "/../../reels-shared/tools/swiftc")        # on Linux and WSL it links a port instead
 FACE_SWIFT = r'''import Vision
 import AppKit
 for p in CommandLine.arguments.dropFirst() {
@@ -37,7 +38,7 @@ def build(name, src_path=None, src_text=None):
         open(src, "w").write(src_text)
     if not os.path.exists(out) or os.path.getmtime(out) < os.path.getmtime(src):
         print("building", name)
-        subprocess.run(["swiftc", "-O", src, "-o", out], check=True, stderr=subprocess.DEVNULL)
+        subprocess.run([SWIFTC, "-O", src, "-o", out], check=True, stderr=subprocess.DEVNULL)
     return out
 
 

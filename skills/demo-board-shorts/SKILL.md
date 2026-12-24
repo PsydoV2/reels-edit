@@ -13,7 +13,7 @@ It runs on two other skills, so read them for the parts this one doesn't change:
 
 ## Needs
 
-- **macOS** (the cut-out uses Apple Vision), Node 22+, ffmpeg, and the Xcode command line tools.
+- **macOS** with the Xcode command line tools (the cut-out uses Apple Vision), or Linux / WSL. Node 22+ and ffmpeg.
 - From this repo: `long-video-to-reels` (run its `scripts/setup.sh` once), `paper-pop-out`, `motion-toolkit` and `reels-shared`.
 - The repo's Python: `PY=~/.cache/reels-edit/venv/bin/python` (made by `install.sh`).
 - HyperFrames (`npx --yes hyperframes@0.10.41`) and its own skills.

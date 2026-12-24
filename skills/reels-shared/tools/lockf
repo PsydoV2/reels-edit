@@ -1,0 +1,5 @@
+#!/bin/bash
+# lockf -k FILE COMMAND... : one heavy job at a time. The Mac's lockf, or flock on Linux and WSL.
+[ "$(uname)" = Darwin ] && exec lockf "$@"
+[ "${1:-}" = -k ] && shift
+exec flock "$@"

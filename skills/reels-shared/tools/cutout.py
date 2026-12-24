@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""cutout: the foreground of one shot as a VP9 webm with alpha, so big words can sit BEHIND it. macOS only (Apple Vision).
+"""cutout: the foreground of one shot as a VP9 webm with alpha, so big words can sit BEHIND it. Apple Vision on a Mac, the ports in ../linux elsewhere.
 
     PY=~/.cache/reels-edit/venv/bin/python
     $PY ~/.claude/skills/reels-shared/tools/cutout.py SRC.mp4 T0 T1 OUT.webm --kind person|ground|both|lift
@@ -29,6 +29,7 @@ BIN = os.path.expanduser("~/.cache/reels-edit/bin")
 MATTE = f"{BIN}/matte"
 MATTE_SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "matte.swift")
 LIFT = f"{BIN}/lift"
+SWIFTC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "swiftc")   # on Linux and WSL it links a port instead
 LIFT_SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "lift.swift")
 
 
@@ -90,14 +91,14 @@ def main():
     def person_mask(path):
         if not os.path.exists(MATTE) or os.path.getmtime(MATTE) < os.path.getmtime(MATTE_SRC):
             os.makedirs(os.path.dirname(MATTE), exist_ok=True)
-            subprocess.run(["swiftc", "-O", "-suppress-warnings", MATTE_SRC, "-o", MATTE], check=True)
+            subprocess.run([SWIFTC, "-O", "-suppress-warnings", MATTE_SRC, "-o", MATTE], check=True)
         subprocess.run([MATTE, src, path, "--size", f"{mw}x{mh}", "--smooth", "0.3",
                         "--from", f"{(f0 - .25) / fps:.5f}", "--dur", f"{(n - .5) / fps:.5f}"], check=True)
 
     def lift_mask(path):
         if not os.path.exists(LIFT) or os.path.getmtime(LIFT) < os.path.getmtime(LIFT_SRC):
             os.makedirs(os.path.dirname(LIFT), exist_ok=True)
-            subprocess.run(["swiftc", "-O", "-suppress-warnings", LIFT_SRC, "-o", LIFT], check=True)
+            subprocess.run([SWIFTC, "-O", "-suppress-warnings", LIFT_SRC, "-o", LIFT], check=True)
         cx, cy, cw, ch = crop[0], crop[1], crop[2] // 2 * 2, crop[3] // 2 * 2
         px, py = (a[a.index("--pick") + 1].split(",") if "--pick" in a else ("0.5", "0.45"))
         jobs = int(a[a.index("--jobs") + 1]) if "--jobs" in a else 3
@@ -108,7 +109,7 @@ def main():
             if s1 <= s0: continue
             part = os.path.splitext(path)[0] + f"_p{k}.mp4"
             ta, tb = (f0 + s0 - .5) / fps, (f0 + s1 - .5) / fps
-            dec = subprocess.Popen([FF, "-v", "error", "-hwaccel", "videotoolbox", "-ss", f"{max(0, ta - 1.5):.4f}", "-copyts", "-i", src,
+            dec = subprocess.Popen([FF, "-v", "error", *(["-hwaccel", "videotoolbox"] if sys.platform == "darwin" else []), "-ss", f"{max(0, ta - 1.5):.4f}", "-copyts", "-i", src,
                                     "-vf", f"select='gte(t\\,{ta:.5f})*lt(t\\,{tb:.5f})',crop={cw}:{ch}:{cx}:{cy}", "-fps_mode", "passthrough",
                                     "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
             lf = subprocess.Popen([LIFT, str(cw), str(ch), px, py], stdin=dec.stdout, stdout=subprocess.PIPE)

@@ -20,7 +20,7 @@ Read `references/lessons.md` and `references/motion.md` once before starting, an
 
 ## Needs
 
-- macOS, `ffmpeg`, Node 22 or newer and Google Chrome (set `CHROME` to its path if it lives somewhere unusual).
+- macOS or Linux / WSL, `ffmpeg`, Node 22 or newer and Google Chrome (set `CHROME` to its path if it lives somewhere unusual).
 - The `motion-toolkit` and `reels-shared` skills next to this one in `~/.claude/skills/`. `build.py` copies
   `motion-toolkit/ae-motion.js` into each project, and the sound effects come from `reels-shared/kit/sfx`.
 - The repo's `install.sh` run once. It sets up the Python in `~/.cache/reels-edit/venv` and speech recognition.
@@ -89,7 +89,7 @@ $PY src/voice.py --draft && $PY src/build.py         # block the picture on esti
 
 Read the script a little quicker than normal speech, or use any text-to-speech you have the rights to. Save the file in
 `work/`, run `$PY src/voice.py <file>` and check the word counts match. A recogniser joining "one point two" into "1.2" is
-harmless. For a free test voice on a Mac: `say -f script.txt -o work/test.aiff`.
+harmless. For a free test voice on a Mac: `say -f script.txt -o work/test.aiff`; on Linux: `espeak-ng -f script.txt -w work/test.wav`.
 
 Music is optional. Save a track as `work/music-edit.wav` (the free beds in `~/.claude/skills/reels-shared/kit/music/` work),
 keep `music_bed` at 0.25 and run `$PY src/music.py`.

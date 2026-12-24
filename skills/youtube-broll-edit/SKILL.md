@@ -12,7 +12,7 @@ noon", that line is already highlighted. When they move on, we are back on their
 
 A style on top of **youtube-full-edit** (setup, transcript, cut validator, voice chain, renderer, screen captures, sounds, delivery) that reuses
 **youtube-simple-cuts**'s workflow: the base is rendered once and every cutaway is a short clip laid over it, so a 40 minute video still renders in
-reasonable time. Install both, run `youtube-full-edit/scripts/setup.sh` once, and read `youtube-full-edit/reference/pipeline.md`, then `reference/style.md` here. macOS,
+reasonable time. Install both, run `youtube-full-edit/scripts/setup.sh` once, and read `youtube-full-edit/reference/pipeline.md`, then `reference/style.md` here. macOS or Linux / WSL,
 `ffmpeg`, Node and the Python environment are listed in youtube-full-edit.
 
 See the style first. This builds 40 seconds of invented lines with a stand-in for the footage:

@@ -51,7 +51,7 @@ $PY tools/make.py sheet my-list          # qa/sheet.jpg and qa/cuts.jpg: look at
 With no music and no voice the file has a silent track, ready for a sound added in the app you post from. The bundled beds were
 made in code and are free to use.
 
-**Something in front of the card** (macOS): add `cutout` to lift an object or person out of the b-roll and lay it over the card.
+**Something in front of the card**: add `cutout` to lift an object or person out of the b-roll and lay it over the card.
 It hides what is behind it, so move the card and the words clear of it.
 
 ## Steps: desk

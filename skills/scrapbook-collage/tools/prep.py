@@ -14,6 +14,7 @@ import json, os, re, statistics, subprocess, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 BIN = os.path.expanduser("~/.cache/scrapbook-collage")
+SWIFTC = os.path.realpath(HERE + "/../../reels-shared/tools/swiftc")        # on Linux and WSL it links a port instead
 FACE_SWIFT = r'''import Vision
 import AppKit
 for p in CommandLine.arguments.dropFirst() {
@@ -37,7 +38,7 @@ def build(name, src_path=None, src_text=None):
     if not os.path.exists(out) or os.path.getmtime(out) < os.path.getmtime(src):
         os.makedirs(BIN, exist_ok=True)
         print("building", name)
-        subprocess.run(["swiftc", "-O", src, "-o", out], check=True, stderr=subprocess.DEVNULL)
+        subprocess.run([SWIFTC, "-O", src, "-o", out], check=True, stderr=subprocess.DEVNULL)
     return out
 
 
