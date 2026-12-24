@@ -14,7 +14,7 @@ Used through `ytkit.Comp.fx(name, t0, t1, box=None, z=20, **opts)`; try one with
 - Deterministic and seek-safe: no clocks, no requestAnimationFrame, randomness only from `FX.rng(seed)`, per-frame
   work only through `FX.driver(tl, t0, t1, fn)` with `fn` a pure function of time. Canvas 2D is fine; no WebGL.
 - Brand defaults from `FX.brand`: orange #FF6A13 / #FF8A3D, a little blue #4C8DFF, black, white, cream #F4EDE3;
-  Montserrat (600 for sentences, 800-900 for display), Instrument Serif italic for the one accent word, JetBrains
+  Montserrat (600 for sentences, 800-900 for display), Helvetica Neue italic for the one accent word, JetBrains
   Mono for small labels. Change the house palette in `fx/_base.js`; colours and
   fonts also stay overridable through `o`.
 - `o.bg`: omitted or `null` draws over the footage (transparent); a colour makes the effect a full-frame card.

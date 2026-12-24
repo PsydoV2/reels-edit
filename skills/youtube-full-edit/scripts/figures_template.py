@@ -97,7 +97,7 @@ def logo(name):
 TEMPLATE = r'''<!doctype html>
 <html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=1920, height=1080" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;700&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=block" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -105,7 +105,7 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:#000}
 #root{position:relative;width:1920px;height:1080px;overflow:hidden;font-family:"Montserrat",sans-serif;color:#fff;-webkit-font-smoothing:antialiased}
 .abs{position:absolute}
 .tx{font-family:"Montserrat",sans-serif;font-weight:600;letter-spacing:-.015em;text-shadow:0 2px 18px rgba(0,0,0,.55),0 1px 3px rgba(0,0,0,.45)}
-.sf{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;color:#FF8A3D;text-shadow:0 2px 18px rgba(0,0,0,.5),0 1px 2px rgba(0,0,0,.35)}
+.sf{font-family:"Helvetica Neue", Helvetica, Arial, sans-serif;font-style:italic;font-weight:400;color:#FF8A3D;text-shadow:0 2px 18px rgba(0,0,0,.5),0 1px 2px rgba(0,0,0,.35)}
 .mut{color:rgba(255,255,255,.66)}
 .mono{font-family:"JetBrains Mono",monospace}
 .hd{white-space:nowrap;line-height:1}

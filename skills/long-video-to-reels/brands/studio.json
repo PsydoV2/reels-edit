@@ -1,6 +1,6 @@
 {
   "name": "Studio",
-  "about": "The default. Orange on dark footage, Montserrat with an Instrument Serif italic accent, soft captions that rise out of a blur.",
+  "about": "The default. Orange on dark footage, Montserrat with a Helvetica Neue italic accent, soft captions that rise out of a blur.",
   "colors": {
     "accent": "#FF6A1F",
     "accent_text": "#FF8A3D",
@@ -12,7 +12,7 @@
   "fonts": {
     "sans": "Montserrat",
     "sans_weights": [500, 600, 700, 800],
-    "accent": "Instrument Serif",
+    "accent": "Helvetica Neue",
     "accent_italic": true,
     "accent_weight": 400,
     "accent_scale": 1.42,

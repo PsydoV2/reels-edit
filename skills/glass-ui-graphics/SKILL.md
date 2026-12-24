@@ -157,7 +157,7 @@ tools/onepiece.py    drops floating islands from the cutout (--open thin bits, -
 tools/burn.py        burn tags by frame  tools/finish.sh    lint, 240 fps render, blend, report
 tools/jumps.py       the clip's own jump cuts
 tools/strips.sh      frame strips        tools/blend.sh     the 240 to 29.97 fps motion-blur blend (used by finish.sh)
-assets/fonts         Inter Tight and Instrument Serif italic (open licences)
+assets/fonts         Inter Tight (open licence)
 assets/sfx, burns    sound effects and film burns, made in code, free to use; swap in your own licensed files
 docs/style.md        the look, piece by piece
 examples/bake-rye/   a short film to read, with a note on how it differs from a scaffold

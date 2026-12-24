@@ -35,7 +35,7 @@ examples: `scripts/flow_template.py` (a 51 s section) and youtube-hook-intro for
   No hard punch-ins. `build()` prints `flow: every jump cut is inside a move` or the cuts that still show.
 - **Smooth, never snappy.** Even S-curves over 12-20 frames with smear motion blur (motion-toolkit) on the footage, the
   board panel and the board camera. No whips.
-- **Type**: Montserrat (or Helvetica) for main text, Instrument Serif italic for the one highlight word; the
+- **Type**: Montserrat (or Helvetica) for main text, Helvetica Neue italic for the one highlight word; the
   recreated UI uses the same (flowkit overrides uikit's Inter; add `class="serif"` for an italic serif word in a scene).
 - **Words rise out of a blur.** Captions under a canvas scene and lines on the board are `fx/blur_line` (each word on its
   spoken time, one orange serif accent). One set of words on screen at a time: no board label

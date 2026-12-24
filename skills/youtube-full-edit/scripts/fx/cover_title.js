@@ -8,7 +8,7 @@
 //    color "#F4EDE3", accent [] (words in orange), outline false (accent words as outline instead),
 //    drift .06 (scale grows by this over the window), glow true (orange glow behind the head), glowX .5, glowY .42,
 //    font "anton" (tall condensed display, best behind a person) | "sans" (Montserrat 900)
-//    | "serif" (Instrument Serif italic), out .3 (fade out at the end; 0 = cut).
+//    | "serif" (Helvetica Neue italic), out .3 (fade out at the end; 0 = cut).
 //    (kicker exists, but tiny mono eyebrow labels read as filler: leave it empty.)
 // Duration: 1.5-8 s. Box: full frame (default).
 FX.cover_title = function (tl, root, o) {

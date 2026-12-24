@@ -42,7 +42,7 @@ Your own accent: replace `#ff6a1f` and the glass oranges in `engine/kit.css` and
 
 - **Inter Tight 300**, tracking -0.045em (`.row.lt`): the sentence. 54 to 80 px.
 - **Inter Tight 800**, tracking -0.06em, line-height .86 (`.row.hv`): the one or two words that matter. 200 to 262 px.
-- **Instrument Serif italic** in lime with a glow (`.ser`): one word in the whole film, in a colour world, about
+- **Helvetica Neue italic** in lime with a glow (`.ser`): one word in the whole film, in a colour world, about
   1.45x the size of the line it sits in.
 - Emoji come from Apple Color Emoji through `@font-face "Emo"` (`.emo`), so they only render on a Mac.
 

@@ -53,7 +53,7 @@ Both templates run without footage (a plain stand-in is drawn), so you can look 
    barely shifts stay plain.
 5. **Never cover the face.** Graphics go beside the person or in the chest band under the face, and the camera slides them aside to make
    room.
-6. **Words on screen are labels.** Montserrat (or Helvetica) for the main text, one accent phrase in Instrument Serif italic, JetBrains Mono for
+6. **Words on screen are labels.** Montserrat (or Helvetica) for the main text, one accent phrase in Helvetica Neue italic, JetBrains Mono for
    code. No all-caps slams, chrome text, stamps, sheen sweeps or glow pulses.
 7. **Real logos** in full colour when a product is named. `long-video-to-reels/scripts/fetch_logo.py` gets one.
 8. **Quiet sound.** Pops, ticks and dings far under the voice; no music on long videos unless asked. Final mix at -14 LUFS, peaks near

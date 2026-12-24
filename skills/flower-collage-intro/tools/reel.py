@@ -35,7 +35,6 @@ subprocess.run(ff + ["-i", A.after, "-an", "-c:v", "copy", R + "/assets/after.mp
 subprocess.run(ff + ["-i", A.after, "-vn", "-ac", "2", "-ar", "48000", R + "/assets/audio.wav"], check=True)
 subprocess.run(ff + ["-i", A.before, "-an", "-vf", "fps=30000/1001,scale=1280:720,tpad=stop_mode=clone:stop_duration=%.2f" % 1.0, "-t", "%.3f" % (END + 0.2),
                      "-c:v", "libx264", "-crf", "16", "-pix_fmt", "yuv420p", "-g", "30", R + "/assets/before.mp4"], check=True)
-shutil.copy(SKILL + "/assets/fonts/InstrumentSerif-Italic.ttf", R + "/assets/fonts/")
 for f in ("star_a.png", "star_b.png"):
     shutil.copy(SKILL + "/assets/img/" + f, R + "/assets/" + f)
 HEAD1, HEAD2, SUB = (A.head.split("|") + ["", ""])[:3]
@@ -77,7 +76,6 @@ HTML = '''<!doctype html>
 <meta name="viewport" content="width=1080, height=1920" />
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
 <style>
-@font-face { font-family: "Instrument Serif"; font-style: italic; font-weight: 400; src: url("assets/fonts/InstrumentSerif-Italic.ttf") format("truetype"); }
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html, body { width: 1080px; height: 1920px; overflow: hidden; background: #080c1a; }
 #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Poppins", sans-serif; -webkit-font-smoothing: antialiased; background: #080c1a; }
@@ -109,7 +107,7 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #080c1
 .t2 span { display: inline-block; background: linear-gradient(180deg, #ffe0c7 0%, #ffa466 46%, #ff6a1f 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 26px rgba(255,106,31,.45)); padding: 0 .05em; }
 /* below y 1150 the like/comment buttons sit at x 920+: the sub line is 700 wide, centred, and wraps in two balanced lines */
 .t3 { top: 1386px; left: 190px; width: 700px; white-space: normal; text-wrap: balance; font-size: 56px; font-weight: 400; letter-spacing: -0.035em; line-height: 1.3; text-shadow: 0 2px 16px rgba(4,6,13,.8); }
-.t3 em { font-family: "Instrument Serif", serif; font-style: italic; font-size: 72px; letter-spacing: -0.02em; color: #ff9a56; line-height: 1; white-space: nowrap; }
+.t3 em { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-style: italic; font-size: 72px; letter-spacing: -0.02em; color: #ff9a56; line-height: 1; white-space: nowrap; }
 .t3 .emo { font-size: 58px; letter-spacing: 0; text-shadow: none; }
 .fl { position: absolute; } .fl img { display: block; width: 100%; height: auto; }
 </style>

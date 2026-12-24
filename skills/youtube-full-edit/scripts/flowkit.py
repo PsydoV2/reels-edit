@@ -74,7 +74,7 @@ FLOW16_CSS = r"""
 /* Montserrat for the main text, an italic serif for highlight words. The recreated UI uses the house type too, so it
    matches the lines beside it (uikit's own Inter and DM Serif Display do not). */
 .ui,.ui *{font-family:"Montserrat",sans-serif}
-.ui .clbrand,.ui .galh,.ui .qctot .v,.ui .serif{font-family:"Instrument Serif",serif !important;font-style:italic;font-weight:400}
+.ui .clbrand,.ui .galh,.ui .qctot .v,.ui .serif{font-family:"Helvetica Neue", Helvetica, Arial, sans-serif !important;font-style:italic;font-weight:400}
 .ui .clcode,.ui .clcode *,.ui .mono,.ui .mono *{font-family:"JetBrains Mono",monospace !important}
 """
 
@@ -392,7 +392,7 @@ class Flow:
         c.html('<div id="flwfocus"></div>')
         c.html(f'<div id="flw" style="left:0;width:{PW}px;transform:translateX({self._panel_x(st[0][1])}px)">'
                f'<div id="flwview" style="{side_css}"><div id="flwc" style="width:{bw}px;height:{bh}px">{svg}{"".join(self.parts)}</div></div></div>')
-        css = re.sub(r"""["']?DM Serif Display["']?""", '"Instrument Serif"', "".join(self.host.css))     # one serif, already loaded
+        css = re.sub(r"""["']?DM Serif Display["']?""", '"Helvetica Neue", Helvetica, Arial, sans-serif', "".join(self.host.css))     # one serif, already loaded
         c.css(css + FLOW16_CSS)
         c.js(SHIM_JS + "\n".join(self.host.js))
 

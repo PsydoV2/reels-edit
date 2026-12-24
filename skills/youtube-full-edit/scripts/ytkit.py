@@ -29,7 +29,7 @@ def ae_motion_js():
         print("note: the motion-toolkit skill is not installed; the flow, hook intro and split caption kits need it (window.AE)")
         return ""
 FONTS = ("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,800;1,900"
-         "&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;700&family=Anton&display=block")
+         "&family=JetBrains+Mono:wght@500;700&family=Anton&display=block")
 
 
 def hf(*args, log=None):

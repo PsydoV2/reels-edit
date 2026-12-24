@@ -140,7 +140,7 @@ tools/burn.py        burn tags by frame  tools/finish.sh   lint, 240 fps render,
 tools/reel.py        before/after reel   tools/strips.sh   frame strips for checking cuts
 tools/flowers.py     regenerate the flower stickers in another colour (THEME=orange|teal, or add a ramp)
 tools/blend.sh       the 240 → 29.97 fps motion-blur blend (used by finish.sh)
-assets/              flowers + paper (img), Instrument Serif italic (fonts), sound effects (sfx), film burns (burns)
+assets/              flowers + paper (img), sound effects (sfx), film burns (burns)
 docs/style.md        the look, piece by piece
 examples/bike-shop/  a whole film and its reel page, as written by hand
 ```
