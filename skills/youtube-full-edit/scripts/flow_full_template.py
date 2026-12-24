@@ -125,7 +125,7 @@ class CW(Words):
 SFX = []
 BOT = '<svg width="{s}" height="{s}" viewBox="0 0 24 24" fill="none" stroke="{c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="14" height="11" rx="4"/><path d="M12 4v4M9 13h.01M15 13h.01"/></svg>'
 LBL = "font-family:Montserrat;font-weight:700;color:#fff;letter-spacing:-.01em;text-shadow:0 2px 16px rgba(0,0,0,.6)"
-SER = "font-family:Instrument Serif;font-style:italic;font-weight:400;color:#FF8A3D"
+SER = "font-family:'Helvetica Neue', Helvetica, Arial, sans-serif;font-style:italic;font-weight:400;color:#FF8A3D"
 SHADOW = "box-shadow:0 30px 70px -20px rgba(0,0,0,.7),0 8px 22px rgba(0,0,0,.35)"
 
 

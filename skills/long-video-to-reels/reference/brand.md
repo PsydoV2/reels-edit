@@ -6,7 +6,7 @@ Every reel is built with colour and font tokens, and the brand fills them in. Sw
 
 | Preset | Look | Captions | Good for |
 |---|---|---|---|
-| `studio` (default) | orange (#FF6A1F) on dark footage, Montserrat + an Instrument Serif italic accent | soft: each word rises out of a blur, keywords in the serif italic | most talking heads |
+| `studio` (default) | orange (#FF6A1F) on dark footage, Montserrat + a Helvetica Neue italic accent | soft: each word rises out of a blur, keywords in the serif italic | most talking heads |
 | `cobalt` | electric blue, Inter + Helvetica Neue italic accent | soft, keywords in italic Helvetica Neue | business, tech, education |
 | `bold` | yellow on black, Poppins everywhere | bold: big caps, every word pops in | hype, motivation, finance, sports |
 | `minimal` | teal, DM Sans + Fraunces italic accent | soft, lighter weight | design, wellness, lifestyle, calm explainers |

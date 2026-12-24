@@ -50,7 +50,7 @@ A phone doesn't show the whole 1080x1920 file, and the app covers part of it. Th
 - Nothing smaller than 28 px. If it would be, the figure is too dense: cut items.
 - **Caption chunks:** 1-3 words, broken at punctuation, at pauses over 0.45 s and at every layout morph. A word is hidden until its onset, then rises 12 px out of a 10 px blur in 0.28 s. Keywords (the `keywords=` list) and numbers get the accent treatment of the caption style.
 - **Caption styles** (set in the brand):
-  - `soft`: each word is hidden until its onset, then rises out of a blur; keywords in the accent font (studio: italic Instrument Serif). Calm, cinematic.
+  - `soft`: each word is hidden until its onset, then rises out of a blur; keywords in the accent font (studio: italic Helvetica Neue). Calm, cinematic.
   - `bold`: caps, each word pops in with an overshoot; keywords in a heavier weight and the accent colour. Loud.
   - `box`: the whole line shows, and the word being spoken sits on an accent box (karaoke). Easy to follow with the sound off.
 - No em or en dashes in on-screen text, no chrome gradients, no stamps.

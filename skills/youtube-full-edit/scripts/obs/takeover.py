@@ -57,7 +57,7 @@ tl.fromTo("#umark path", {{ strokeDashoffset: 640 }}, {{ strokeDashoffset: 0, du
 tl.to("#url", {{ opacity: 0, y: -22, scale: .92, filter: "blur(6px)", duration: .4, ease: "power2.in" }}, {u["hide"]:.3f});
 """
     page = f"""<!doctype html><html><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=block" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
 <style>
 *{{margin:0;padding:0;box-sizing:border-box}}

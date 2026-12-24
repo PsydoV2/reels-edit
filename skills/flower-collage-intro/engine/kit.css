@@ -1,4 +1,3 @@
-@font-face { font-family: "Instrument Serif"; font-style: italic; font-weight: 400; src: url("assets/fonts/InstrumentSerif-Italic.ttf") format("truetype"); }
 :root { --ac: #ff6a1f; --ac2: #ffb27a; --deep: #4a1703; --mid: #c24a0c; --ink: #17110d; --night: #080c1a; }
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html, body { width: 1920px; height: 1080px; overflow: hidden; background: #080c1a; }
@@ -31,7 +30,7 @@ html, body { width: 1920px; height: 1080px; overflow: hidden; background: #080c1
 
 /* ---- type ---- */
 .sans { font-family: "Poppins", sans-serif; font-weight: 500; letter-spacing: -0.045em; line-height: 1.05; white-space: nowrap; }
-.serif { font-family: "Instrument Serif", serif; font-style: italic; font-weight: 400; letter-spacing: -0.025em; line-height: 1.05; white-space: nowrap; }
+.serif { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-style: italic; font-weight: 400; letter-spacing: -0.025em; line-height: 1.05; white-space: nowrap; }
 .caps { font-family: "League Gothic", "Oswald", sans-serif; text-transform: uppercase; letter-spacing: 0.005em; line-height: .9; white-space: nowrap; }
 .w { display: inline-block; }
 .ch { display: inline-block; padding: 0 .14em .16em; margin: 0 -.14em -.16em; }

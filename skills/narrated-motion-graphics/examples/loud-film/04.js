@@ -13,7 +13,7 @@
           dropOut(hA.box, ta, -7, 0.3); dropOut(hB.box, ta + 0.03, 8, 0.3);
           /* b: the composer · a real place to type */
           const CX = 340, CY = 420, CW = 1240, CH = 290;
-          const greet = mk(cam, "abs", `left:0;top:${CY - 150}px;width:1920px;text-align:center;font:400 78px 'Instrument Serif',serif;color:#fff;letter-spacing:-0.01em`, "What should it show?"); tl.fromTo(greet, { opacity: 0, y: 30, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.35, ease: "power3.out" }, ta + 0.2);
+          const greet = mk(cam, "abs", `left:0;top:${CY - 150}px;width:1920px;text-align:center;font:400 78px "Helvetica Neue", Helvetica, Arial, sans-serif;color:#fff;letter-spacing:-0.01em`, "What should it show?"); tl.fromTo(greet, { opacity: 0, y: 30, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.35, ease: "power3.out" }, ta + 0.2);
           const glg = logo(cam, 960 - 37, CY - 250, 74); tl.fromTo(glg, { scale: 0, rotation: -160 }, { scale: 1, rotation: 0, duration: 0.45, ease: "back.out(2)" }, ta + 0.12);
           const card = mk(cam, "cream", `left:${CX}px;top:${CY}px;width:${CW}px;height:${CH}px`); flyIn(card, ta + 0.06, 0.5);
           const ph = mk(card, "abs", "left:52px;top:40px;font:500 58px Inter;color:#a8a294;letter-spacing:-0.02em", "Write what you need…");

@@ -6,7 +6,7 @@
           /* the chat */
           const CX = 90, CY = 186, CW = 830, CH = 790;
           const chat = mk(s, "cream", `left:${CX}px;top:${CY}px;width:${CW}px;height:${CH}px;overflow:hidden`); flyIn(chat, t0 + 0.04, 0.5);
-          mk(chat, "abs", "left:34px;top:26px;width:52px;height:52px", '<img src="assets/mark.svg" alt="" style="width:52px;height:52px" />'); mk(chat, "abs", "left:102px;top:18px;font:400 54px 'Instrument Serif',serif;color:#201d18", "Assistant"); mk(chat, "abs", "left:0;right:0;top:102px;height:1px;background:#e0dacb");
+          mk(chat, "abs", "left:34px;top:26px;width:52px;height:52px", '<img src="assets/mark.svg" alt="" style="width:52px;height:52px" />'); mk(chat, "abs", "left:102px;top:18px;font:400 54px 'Helvetica Neue', Helvetica, Arial, sans-serif;color:#201d18", "Assistant"); mk(chat, "abs", "left:0;right:0;top:102px;height:1px;background:#e0dacb");
           const reqs = [[111, 114, "Softened the movement."], [115, 117, "Swapped the color."], [118, 121, "Slowed that bit down."]];
           const hi0 = mk(chat, "abs", "left:38px;top:128px;width:40px;height:40px", '<img src="assets/mark.svg" alt="" style="width:40px;height:40px" />'); pop(hi0, t0 + 0.45, 0.3);
           const m0 = mk(chat, "abs", "left:94px;top:120px;font:500 38px Inter;color:#201d18;line-height:54px;letter-spacing:-0.02em;white-space:pre"); typeInto(m0, "Here’s the first cut.\nAnything to change?", t0 + 0.55, 0.9);

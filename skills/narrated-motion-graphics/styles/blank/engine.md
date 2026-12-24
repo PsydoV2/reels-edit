@@ -81,5 +81,5 @@ soft engine (`styles/soft/engine.md`, "Footage plates"; `reference/footage.md`).
 
 The list of `document.fonts.load(...)` calls at the bottom of the engine must name every family and weight
 the film uses, or early frames can render in a fallback font. Families HyperFrames bundles resolve by name
-(Inter, Montserrat, Anton, JetBrains Mono, Instrument Serif among them); any other needs an `@font-face`
+(Inter, Montserrat, Anton, JetBrains Mono, Helvetica Neue among them); any other needs an `@font-face`
 pointing at a file in `assets/fonts/`.

@@ -231,7 +231,7 @@
       }
 
       const ready = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
-      Promise.all([ready, document.fonts.load('400 100px Anton'), document.fonts.load('700 40px Inter'), document.fonts.load('500 40px Inter'), document.fonts.load('500 30px "JetBrains Mono"'), document.fonts.load('700 30px "JetBrains Mono"'), document.fonts.load('400 40px "Instrument Serif"')]).then(build, build);
+      Promise.all([ready, document.fonts.load('400 100px Anton'), document.fonts.load('700 40px Inter'), document.fonts.load('500 40px Inter'), document.fonts.load('500 30px "JetBrains Mono"'), document.fonts.load('700 30px "JetBrains Mono"'), document.fonts.load('italic 400 40px "Helvetica Neue"')]).then(build, build);
     })();
   </script>
 </template>

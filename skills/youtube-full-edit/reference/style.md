@@ -18,12 +18,12 @@ For the default flow look, read `flow.md`; its rules on when a visual is allowed
 ```css
 .tx{font-family:"Montserrat";font-weight:600;letter-spacing:-.015em;
     text-shadow:0 2px 18px rgba(0,0,0,.55),0 1px 3px rgba(0,0,0,.45)}
-.sf{font-family:"Instrument Serif";font-style:italic;font-weight:400;color:#FF8A3D;
+.sf{font-family:"Helvetica Neue", Helvetica, Arial, sans-serif;font-style:italic;font-weight:400;color:#FF8A3D;
     text-shadow:0 2px 18px rgba(0,0,0,.5)}
 .hd > span + span{margin-left:.24em}   /* the italic serif crowds the sans without this */
 ```
 
-- **Pairings:** Montserrat 40 to 46 px with Instrument Serif 58 to 72 px for the accent phrase. Labels are Montserrat 500, 19 to 21px, 72% white. Code is JetBrains Mono 21px.
+- **Pairings:** Montserrat 40 to 46 px with Helvetica Neue 58 to 72 px for the accent phrase. Labels are Montserrat 500, 19 to 21px, 72% white. Code is JetBrains Mono 21px.
 - **Font loading:** load from Google Fonts with `display=block`. HyperFrames embeds fonts only from `font-family` declarations, not the `font:` shorthand.
 - **Never use:** all-caps slam headlines, chrome gradient text, stamps or rotated tags.
 

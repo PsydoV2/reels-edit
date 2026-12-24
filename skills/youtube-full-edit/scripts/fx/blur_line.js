@@ -1,6 +1,6 @@
 // fx/blur_line.js: the house text line (and the reference effect for the contract).
 // One sentence in Montserrat where each word rises out of a blur on its spoken time; accent words in orange
-// Instrument Serif italic. o.words = [[word, t], ...] (absolute seconds) or o.text + even spacing.
+// Helvetica Neue italic. o.words = [[word, t], ...] (absolute seconds) or o.text + even spacing.
 // o: text | words, accent [], size 46, align "center", shade true. The line wraps inside the box; keep it to the
 //    5-9 words that are the point (a side column is ~680 px wide).
 //    pill false: a calm glass pill behind the line (the chest band over a light hoodie needs it), sized to the text.

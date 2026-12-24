@@ -43,7 +43,7 @@ Everything below is a way of passing that test. `tools/deadair.py` measures the 
   staying put while the changing part is replaced.
 - Words *do* what they say when they can: the letters of a word about stretching keep stretching; a word
   about cutting gets cut; a number rolls in like an odometer.
-- Small type: Inter 700 for captions, JetBrains Mono caps for labels, Instrument Serif only inside
+- Small type: Inter 700 for captions, JetBrains Mono caps for labels, Helvetica Neue only inside
   chat-style UI (the greeting, the assistant's name).
 - After a big word lands, underline it with the comet (`bar` + two `cometTo`s). It keeps the hold alive.
 

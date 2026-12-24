@@ -1,5 +1,5 @@
 // fx/kinetic_type.js: clean kinetic typography for intros: fast, on flat backgrounds. Each word rises out of a mask on its spoken time with a hard
-// ease; accent words are Instrument Serif italic in the accent colour; "mark" words get a solid highlight bar that
+// ease; accent words are Helvetica Neue italic in the accent colour; "mark" words get a solid highlight bar that
 // sweeps in behind them. The block leaves with a fast mask-down. No blur, no glow, no particles.
 // o: words [[w, t], ...] | text (evenly spaced), accent [], mark [], size 150, weight 900, align "left"|"center",
 //    color "#F4EDE3", accentColor "#FF6A13", markColor "#FF6A13", markText "#0A0A0B", kicker "" (mono label above),

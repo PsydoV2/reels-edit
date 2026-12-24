@@ -39,7 +39,7 @@ gradients in the kit CSS, and set `accent` and `navy` in `bake.json`.
 
 Type, three voices only:
 - **Plain words**: Poppins 500, tight tracking (`.sans`), 64 to 118 px. White on dark (`.wht .tsh`), ink on cream.
-- **The keyword**: Instrument Serif italic (`.serif`), 196 to 480 px, always a gradient: `.gC .glowC` on dark
+- **The keyword**: Helvetica Neue italic (`.serif`), 196 to 480 px, always a gradient: `.gC .glowC` on dark
   (cream to orange, with glow), `.gT` on cream (deep brown to orange).
 - **Giant caps behind the head**: League Gothic uppercase (`.caps`), 600 to 800 px, fading out at the bottom
   (`.gCapsL` on cream, `.gCapsD` on dark). One short word or number only ("CHAIN", "7x").

@@ -65,7 +65,7 @@ Three things that are easy to miss:
 
 - **Fonts.** The `document.fonts.load(...)` list at the bottom of the engine must name every family and
   weight you use. Families HyperFrames bundles resolve by name (Inter, Montserrat, Anton, JetBrains Mono,
-  Instrument Serif among them); any other needs an `@font-face` to a file in `assets/fonts/`.
+  Helvetica Neue among them); any other needs an `@font-face` to a file in `assets/fonts/`.
 - **Pace.** `project.json` → `pace` and `tail` came from the preset you scaffolded with. Set them to the
   grammar's tempo (`reference/audio.md`).
 - **The name.** Set `"style"` in `project.json` to your style's name; it still says where you started.

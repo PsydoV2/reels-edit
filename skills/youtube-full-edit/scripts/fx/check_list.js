@@ -1,7 +1,7 @@
 // fx/check_list.js: calm-glass rows that land one by one on their spoken words; each row's ring
 // fills orange and draws a check as it lands. For short lists said out loud ("the beans, the water and
 // the grinder"). Text is the spoken words; one serif accent per row allowed via [lead, accent] pairs.
-// o: rows [[lead, accent, t], ...] (lead in Montserrat, accent in orange Instrument Serif italic), size 44, gap 16, out .3.
+// o: rows [[lead, accent, t], ...] (lead in Montserrat, accent in orange Helvetica Neue italic), size 44, gap 16, out .3.
 // Duration: 1.5-5 s. Box: a side column, about 560 wide.
 FX.check_list = function (tl, root, o) {
   const B = FX.brand;

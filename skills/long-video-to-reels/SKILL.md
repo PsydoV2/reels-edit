@@ -49,7 +49,7 @@ Everything lives in `~/reels` (set `REELS_HOME` to move it):
 7. **Full-screen scenes** (`scripts/scenes.py`). In a longer reel, two or three times, take the whole frame to explain a process while the voice carries on. Busy figures go here, not in the slot.
 8. **Reaction GIFs** on punchlines, 1-3 per reel. Optional: needs a free Giphy key the user adds.
 9. **Sound.** Quiet pops, dings, ticks and whooshes from the shared kit. Music only when asked. The mix ends at -14 LUFS (`reference/sound.md`).
-10. **Brand.** Orange, Montserrat and one Instrument Serif italic accent by default. Six presets ship in `brands/`; `reference/brand.md` shows how to write your own.
+10. **Brand.** Orange, Montserrat and one Helvetica Neue italic accent by default. Six presets ship in `brands/`; `reference/brand.md` shows how to write your own.
 
 ## Steps
 

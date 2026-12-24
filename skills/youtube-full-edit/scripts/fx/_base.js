@@ -8,7 +8,7 @@
   // The house palette and fonts: change them here to put every effect in your own brand (o overrides them per call).
   FX.brand = {
     or: "#FF6A13", or2: "#FF8A3D", blue: "#4C8DFF", ink: "#0A0A0B", white: "#FFFFFF", cream: "#F4EDE3",
-    sans: '"Montserrat", sans-serif', serif: '"Instrument Serif", serif', mono: '"JetBrains Mono", monospace',
+    sans: '"Montserrat", sans-serif', serif: '"Helvetica Neue", Helvetica, Arial, sans-serif', mono: '"JetBrains Mono", monospace',
   };
   FX.opt = (o, defaults) => Object.assign({}, defaults, o || {});
 

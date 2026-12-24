@@ -21,7 +21,7 @@ About half and half.
   (`.bw`). Each word blur-pops in on the frame it is spoken (`word()` / `seq()`: from scale .82, y 18, blur 14 px,
   in 0.15 s or less) and is gone the frame before the next word. Words sit at top 400-640, always clear of the hair.
 - **A light line** for a run-on phrase in the navy world: Inter Tight 300, 48 px (`.sl`), words fading in one by one.
-- **One italic serif lead-in per film**: Instrument Serif italic 92 px, cream (`.ser`), small, set above-right of
+- **One italic serif lead-in per film**: Helvetica Neue italic 92 px, cream (`.ser`), small, set above-right of
   the big word that carries the promise ("feel like" over "magic."). That big word is 180 px and gets viewfinder
   brackets (`.brk.tr` / `.brk.bl`) sliding in from the corners.
 - Only words that are said, spelled as spoken.

@@ -93,7 +93,7 @@ for k, e in enumerate(ev):
         js.append(f'gif({k}, {a}, {d});')
 
 page = f"""<!doctype html><html><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Instrument+Serif:ital@0;1&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=block" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
 <style>
 *{{margin:0;padding:0;box-sizing:border-box}}
@@ -109,7 +109,7 @@ html,body{{width:{CW}px;height:{CH}px;overflow:hidden;background:transparent}}
 .lb{{font-weight:500;font-size:15px;letter-spacing:.04em;color:rgba(255,255,255,.62);text-transform:lowercase}}
 .prog{{position:absolute;left:18px;right:18px;bottom:7px;height:3px;border-radius:2px;background:rgba(255,255,255,.12);overflow:hidden}}
 .prog i{{display:block;height:100%;width:100%;background:#FF8A3D;transform-origin:0 50%;transform:scaleX(0)}}
-.cz{{font-family:"Instrument Serif",serif;font-style:italic;font-size:40px;line-height:1;color:#FF8A3D;margin-top:-2px}}
+.cz{{font-family:"Helvetica Neue", Helvetica, Arial, sans-serif;font-style:italic;font-size:40px;line-height:1;color:#FF8A3D;margin-top:-2px}}
 .ct{{display:inline-block;height:34px;overflow:hidden}}
 .roll{{display:flex;flex-direction:column}}
 .roll b{{display:block;height:34px;line-height:34px;font-weight:800;font-size:31px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}}

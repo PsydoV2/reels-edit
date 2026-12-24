@@ -16,7 +16,6 @@ The skills in this repo are MIT (see `LICENSE`). These parts come from other peo
 | Fraunces | OFL-1.1 | Copyright 2020 The Fraunces Project Authors (github.com/undercasetype/Fraunces) | Fraunces-Italic.woff2 |
 | Geist | OFL-1.1 | Copyright 2024 The Geist Project Authors (https://github.com/vercel/geist-font) | Geist-var.woff2 |
 | Geist Mono | OFL-1.1 | Copyright 2024 The Geist Project Authors (https://github.com/vercel/geist-font.git) | GeistMono-Regular.ttf, geist-mono-latin.woff2 |
-| Instrument Serif | OFL-1.1 | Copyright 2022 The Instrument Serif Project Authors (https://github.com/Instrument/instrument-serif) | InstrumentSerif-Italic.ttf |
 | Inter | OFL-1.1 | Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter) | Inter-Variable.ttf |
 | Inter Tight | OFL-1.1 | Copyright 2022 The Inter Project Authors (https://github.com/rsms/inter-tight) | InterTight-Italic-Var.ttf, InterTight-Variable.ttf |
 | JetBrains Mono | OFL-1.1 | Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono) | JetBrainsMono-Bold.ttf, JetBrainsMono-Regular.ttf |
