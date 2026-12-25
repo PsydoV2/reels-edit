@@ -75,7 +75,7 @@ board() {
 stage() {
   local R=$K/black-stage-pop-out/tools/stage
   t stage-new "$R" new stage "$L/talk.mp4"; t stage-listen "$R" listen stage; t stage-plan "$PY" "$T/plan.py" stage "$B/stage/reel.json" "$L/words.json"; t stage-cut "$R" cut stage; t stage-matte "$R" matte stage
-  t stage-build "$R" build stage; t stage-check "$R" check stage; t stage-snap "$R" snap stage A 1,3; t stage-sheet "$R" sheet stage; t stage-render "$R" render stage; t stage-verify "$R" verify stage; t stage-file has "$B/stage/renders/A.mp4"
+  t stage-build "$R" build stage; t stage-check "$R" check stage; t stage-snap "$R" snap stage A 1,3; t stage-sheet "$R" sheet stage; t stage-render "$R" render stage; t stage-verify "$R" verify stage; sed -i 's/"close_ups"/"no_close_ups"/' "$B/stage/reel.json"; t stage-verify-plain "$R" verify stage; t stage-file has "$B/stage/renders/A.mp4"
 }
 podcast() {
   cd "$K"/podcast-clip-styles; t podcast-doctor python3 clip.py doctor; t podcast-new python3 clip.py new pod --src "$L/talk.mp4" --from 0 --to 6 --aspect 9:16; t podcast-snap python3 clip.py snap pod --at 1,2; t podcast-draft python3 clip.py render pod --draft
