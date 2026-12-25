@@ -4,6 +4,15 @@
 
 There are styles for talking to camera, podcast clips, faceless explainers and long YouTube videos.
 
+> **This is a fork of [ryansimmpson/reels-edit](https://github.com/ryansimmpson/reels-edit) that also runs on Windows, WSL and Linux.** The original is made for the Mac. All the styles are Ryan Simmpson's work; this fork makes them run on other computers.
+
+**What this fork adds**
+
+- **[Windows, native](#windows-native):** an installer for Git Bash and a file you double-click to start.
+- **[Windows with WSL](#windows-with-wsl)** and **[Linux](#linux):** a guide from the first step to the finished video, with help for common errors.
+- **Open models in place of Apple's:** cutouts, face detection, voice clean-up, text recognition and word timings work without a Mac.
+- **Automatic tests** on Windows and Ubuntu ([what they cover](#tests)).
+
 ## Install
 
 Pick the way that fits your computer:
