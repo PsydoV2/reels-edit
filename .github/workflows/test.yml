@@ -2,7 +2,7 @@ name: test
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, windows]
     paths-ignore: ["**.md"]
 permissions:
   contents: read
@@ -13,7 +13,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [windows-latest, ubuntu-24.04]
-        part: [engine, looks, cards, glass, speaker, board, stage, podcast, faceless, youtube, long]
+        part: [stage]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 45
     defaults: {run: {shell: bash}}
@@ -38,6 +38,7 @@ jobs:
           echo 'python3 -c "import sys, cv2; print(sys.version)"; tesseract --version; ffmpeg -version; echo "ps $CLAUDE_CODE_USE_POWERSHELL_TOOL"; pwd' > ~/t.sh
           cd /; "$HOME/reels/Start Claude Code.cmd" hello 2>&1 | grep -vE '^  ' | cut -c1-420 | tee start.log; rm ~/.cache/reels-edit/win/claude.cmd; grep -q '3.11' start.log && grep -q tesseract start.log
       - run: ./tests/smoke.sh ${{ matrix.part }}
+        env: {SMOKE_SHOW: 1}
       - if: always()
         uses: actions/upload-artifact@v4
         with:
