@@ -14,7 +14,7 @@ talking, on dark, flat graphics built from type and app screens.
 
 ## Needs
 
-- macOS (the head cutout uses Apple Vision through `swiftc`) or Linux / WSL, ffmpeg, Node 22 or newer and Google Chrome (`CHROME` points to another Chrome).
+- macOS (the head cutout uses Apple Vision through `swiftc`) or Linux / WSL / Windows, ffmpeg, Node 22 or newer and Google Chrome (`CHROME` points to another Chrome).
 - `install.sh` from this repo makes the Python environment (`~/.cache/reels-edit/venv`); `REELS_PYTHON` points the tool at another one.
 - HyperFrames 0.10.41, fetched with npx on the first build, and an internet connection at build time (the animation library loads from a CDN).
 - One talking clip, 4K landscape for the sharpest picture. A cool backdrop needs a warm room, or the reverse.

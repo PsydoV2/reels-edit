@@ -23,7 +23,7 @@ Also load the `hyperframes` skill for the render contract (its rules are why the
 
 ## Needs
 
-- macOS (SignPainter is a system font; Caveat is the fallback) with Xcode's command line tools, or Linux / WSL (`swiftc`, for the Apple
+- macOS (SignPainter is a system font; Caveat is the fallback) with Xcode's command line tools, or Linux / WSL / Windows (`swiftc`, for the Apple
   Vision mattes), `ffmpeg`, Node (`npx hyperframes`, 0.10.41 was used) and the Python made by this repo's `install.sh`.
 - **A 16:9 clip that is already cut**: retakes, ums and dead air removed, no word clipped, about 12 to 30 s
   (the starter needs at least 12 s). The look is too dense to hold much longer. Raw footage: cut it first with

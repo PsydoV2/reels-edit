@@ -1,4 +1,5 @@
-#!/bin/zsh
+#!/bin/bash
 # tight <command> <project> ...   (see SKILL.md, or: tight help)
-for P in "$REELS_PYTHON" ~/.cache/reels-edit/venv/bin/python; do [ -x "$P" ] && exec "$P" "${0:A:h}/tight.py" "$@"; done
+D="$0"; while [ -L "$D" ]; do D=$(readlink "$D"); done; D=$(cd "$(dirname "$D")" && pwd -P)
+for P in "$REELS_PYTHON" ~/.cache/reels-edit/venv/bin/python; do [ -x "$P" ] && exec "$P" "$D/tight.py" "$@"; done
 echo "No Python found. Run install.sh from the reels-edit repo, or set REELS_PYTHON to a Python 3.11+ with faster-whisper, mediapipe, opencv, numpy and pillow."; exit 1

@@ -1,4 +1,4 @@
-#!/bin/zsh
+#!/bin/bash
 # finish.sh <project> [gain_dB]: lint, render at 240 fps, blend to 29.97 fps with real motion blur, report.
 #   renders/master_240.mp4   the 239.76 fps master (delete it once the final is approved; it is only an intermediate)
 #   renders/final.mp4        the film: 1080x1920, 29.97 fps, H.264 + AAC
@@ -8,7 +8,7 @@
 # (a thin upload comes out soft). Upload the 1080x1920 final, never a small preview.
 # gain_dB lifts or lowers the mix (aim for about -14 LUFS; the limiter holds peaks under -1 dBFS).
 set -e
-P=${1:A}; G=${2:-0}; H=${0:A:h}
+P=$(cd "$1" && pwd -P); G=${2:-0}; H=$(cd "$(dirname "$0")" && pwd -P)
 PY=~/.cache/reels-edit/venv/bin/python; [[ -x $PY ]] || PY=python3
 cd "$P"
 mkdir -p qa/final renders
@@ -25,6 +25,6 @@ ffmpeg -hide_banner -nostats -i renders/final.mp4 -af ebur128=peak=true -f null 
 D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 renders/final.mp4)
 "$H/strips.sh" renders/final.mp4 0 $D 2 10 228 qa/final/sheet.jpg || true   # its last grep exits 1 when ffmpeg prints nothing
 PV=$H/../../reels-shared/tools/phoneview.py
-if [[ -f $PV ]]; then $PY $PV renders/final.mp4 --n 10 -o qa/final/phone.jpg | tail -1; else echo "no phone view: $PV is missing"; fi
+if [[ -f $PV ]]; then "$PY" "$PV" renders/final.mp4 --n 10 -o qa/final/phone.jpg | tail -1; else echo "no phone view: $PV is missing"; fi
 echo "look at $P/qa/final/sheet.jpg and phone.jpg, then a strip of every zoom, source cut and tableau:"
 echo "  $H/strips.sh renders/final.mp4 <t - 0.3> 0.9 29.97 9 300 qa/final/z1.jpg"

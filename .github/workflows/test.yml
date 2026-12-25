@@ -1,0 +1,48 @@
+name: test
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore: ["**.md"]
+permissions:
+  contents: read
+concurrency: {group: "test-${{ github.ref }}", cancel-in-progress: true}
+jobs:
+  smoke:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-24.04]
+        part: [engine, looks, cards, glass, speaker, board, podcast, faceless, youtube, long]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    defaults: {run: {shell: bash}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - uses: astral-sh/setup-uv@v6
+      - if: runner.os == 'Windows'
+        run: choco install -y --no-progress ffmpeg tesseract
+      - if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update -q; ./install.sh > first.log 2>&1 || true
+          P=$(grep -oE 'apt install -y .*' first.log | cut -c16-); sudo apt-get install -yq $P espeak-ng > /dev/null
+      - if: runner.os == 'Windows'        # a user name with a space and an umlaut, which many people have
+        run: |
+          H='C:\Users\Jürgen Test'; mkdir -p "$H"; echo "USERPROFILE=$H" >> "$GITHUB_ENV"; echo "HOME=$(cygpath -u "$H")" >> "$GITHUB_ENV"
+      - run: ./install.sh
+      - if: runner.os == 'Windows'        # the start file, with a stand-in for claude that prints what it was given
+        run: |
+          printf '@echo off\r\necho ARGS %%*\r\n"C:\\Program Files\\Git\\bin\\bash.exe" "%%USERPROFILE%%\\t.sh"\r\n' > ~/.cache/reels-edit/win/claude.cmd
+          echo 'python3 -c "import sys, cv2; print(sys.version)"; tesseract --version; ffmpeg -version; echo "ps $CLAUDE_CODE_USE_POWERSHELL_TOOL"; pwd' > ~/t.sh
+          cd /; "$HOME/reels/Start Claude Code.cmd" hello 2>&1 | grep -vE '^  ' | cut -c1-420 | tee start.log; rm ~/.cache/reels-edit/win/claude.cmd; grep -q '3.11' start.log && grep -q tesseract start.log
+      - run: ./tests/smoke.sh ${{ matrix.part }}
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.os }}-${{ matrix.part }}
+          retention-days: 3
+          path: |
+            ~/reels/_smoke/*.log
+            ~/reels/**/qa/*.jpg

@@ -20,7 +20,7 @@ Read `references/lessons.md` and `references/motion.md` once before starting, an
 
 ## Needs
 
-- macOS or Linux / WSL, `ffmpeg`, Node 22 or newer and Google Chrome (set `CHROME` to its path if it lives somewhere unusual).
+- macOS or Linux / WSL / Windows, `ffmpeg`, Node 22 or newer and Google Chrome (set `CHROME` to its path if it lives somewhere unusual).
 - The `motion-toolkit` and `reels-shared` skills next to this one in `~/.claude/skills/`. `build.py` copies
   `motion-toolkit/ae-motion.js` into each project, and the sound effects come from `reels-shared/kit/sfx`.
 - The repo's `install.sh` run once. It sets up the Python in `~/.cache/reels-edit/venv` and speech recognition.

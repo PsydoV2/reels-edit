@@ -7,4 +7,4 @@ pillow
 fonttools
 brotli
 onnxruntime
-numba; sys_platform == "linux"
+numba; sys_platform != "darwin"

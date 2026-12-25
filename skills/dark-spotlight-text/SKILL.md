@@ -21,7 +21,7 @@ Also load the `hyperframes` skill for the render contract (its rules are why the
 
 ## Needs
 
-- macOS (Helvetica Neue and Snell Roundhand are system fonts; on Linux / WSL Inter Tight and Z003 stand in) with Xcode's command line tools (`swiftc`, for the Apple
+- macOS (Helvetica Neue and Snell Roundhand are system fonts; on Linux / WSL / Windows Inter Tight and Z003 stand in) with Xcode's command line tools (`swiftc`, for the Apple
   Vision mattes), `ffmpeg`, Node (`npx hyperframes`, 0.10.41 was used) and the Python made by this repo's `install.sh`.
 - **A 16:9 clip that is already cut**: retakes, ums and dead air removed, no word clipped, about 10 to 30 s
   (the starter needs at least 10 s). The look is too dense to hold much longer. Raw footage: cut it first with

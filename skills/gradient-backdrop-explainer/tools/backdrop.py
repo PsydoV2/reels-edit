@@ -73,7 +73,7 @@ def stills(times, tag="s"):
     return [R[i % k][i // k] for i in range(len(times))]
 
 
-def build(): sys.exit(sp.run([sys.executable, "-W", "ignore", "film.py"], env={**os.environ, "PYTHONPATH": f"{SK}/engine:{SK}/tools", "PYTHONDONTWRITEBYTECODE": "1"}).returncode)
+def build(): sys.exit(sp.run([sys.executable, "-W", "ignore", "film.py"], env={**os.environ, "PYTHONPATH": f"{SK}/engine{os.pathsep}{SK}/tools", "PYTHONDONTWRITEBYTECODE": "1"}).returncode)
 
 
 BOX_JS = """<script>addEventListener('load',async()=>{await document.fonts.ready;const T=window.__timelines.main,o=[],step=1/12;

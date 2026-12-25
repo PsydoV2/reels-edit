@@ -11,7 +11,7 @@ youtube-split-captions run on.
 
 ## Needs
 
-- macOS, or Linux / WSL. macOS 26 on Apple silicon has an on-device transcriber; elsewhere `setup.sh` installs a faster-whisper
+- macOS, or Linux / WSL / Windows. macOS 26 on Apple silicon has an on-device transcriber; elsewhere `setup.sh` installs a faster-whisper
   wrapper under the same name. Vision, Core Image and AVFoundation do the rest on a Mac, the ports in `reels-shared/linux` on Linux and WSL.
 - Xcode command line tools (`swiftc`, Mac only), Node 22 or later, `ffmpeg` and `ffprobe` on PATH, and the Python environment from this repo's
   `install.sh` (`~/.cache/reels-edit/venv`).

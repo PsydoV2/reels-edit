@@ -44,9 +44,9 @@ Full texts: [`licenses/OFL-1.1.txt`](licenses/OFL-1.1.txt) and [`licenses/Apache
 - [GSAP](https://gsap.com) is loaded from a CDN or installed by HyperFrames when you build. It has its own [standard licence](https://gsap.com/community/standard-license/).
 - Rendering is done by [HyperFrames](https://hyperframes.heygen.com), installed separately.
 
-## Models for Linux and WSL
+## Models for Linux, WSL and Windows
 
-Not in this repo: `install.sh` downloads them to `~/.cache/reels-edit/models` on Linux. Macs use Apple's own.
+Not in this repo: `install.sh` downloads them to `~/.cache/reels-edit/models` on Linux and Windows. Macs use Apple's own.
 
 - [Robust Video Matting](https://github.com/PeterL1n/RobustVideoMatting) by Peter Lin and others, GPL-3.0: cuts out the person.
 - [IS-Net](https://github.com/xuebinqin/DIS) (Apache-2.0), as converted by [rembg](https://github.com/danielgatis/rembg) (MIT): cuts out objects.

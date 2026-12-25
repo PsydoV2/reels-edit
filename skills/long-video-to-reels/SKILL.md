@@ -17,7 +17,7 @@ Read `reference/style.md` before you design a reel.
 
 ## Needs
 
-- **macOS** with the Xcode command line tools (`xcode-select --install`), or Linux / WSL, Node 22+, Python 3 and `ffmpeg` on the PATH.
+- **macOS** with the Xcode command line tools (`xcode-select --install`), or Linux / WSL / Windows, Node 22+, Python 3 and `ffmpeg` on the PATH.
 - The repo's `install.sh` run once. It installs `reels-shared` (sounds, music, film burns, the phone checker) and the Python in `~/.cache/reels-edit/venv`.
 - HyperFrames and its own skills. Commands here use `npx --yes hyperframes@0.10.41`.
 - `motion-toolkit` from this repo (inlined into every reel, for custom motion).

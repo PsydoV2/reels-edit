@@ -6,12 +6,26 @@ There are styles for talking to camera, podcast clips, faceless explainers and l
 
 ## Install
 
-These steps are for a Mac. On Windows or Linux, go to [Windows (WSL) and Linux](#windows-wsl-and-linux).
+Pick the way that fits your computer:
+
+| Your computer | Way | In short |
+|---|---|---|
+| Mac | [Mac](#mac) | What the styles were made on |
+| Windows 10 or 11 | [Windows, native](#windows-native) | Everything runs in Windows itself. The quickest way to start |
+| Windows 10 or 11 | [Windows with WSL](#windows-with-wsl) | A small Ubuntu Linux inside Windows. More to set up, and closest to how the skills were written |
+| Linux | [Linux](#linux) | Ubuntu 24.04 or newer |
+
+All 31 styles install on each of them. On Windows, start with the native way. If a style gives you trouble there, WSL is the second option, and the two can sit side by side: each has its own folders.
+
+### Mac
 
 You need [Claude Code](https://claude.com/claude-code), [Node 22 or newer](https://nodejs.org), `ffmpeg`, `uv` and the Xcode command line tools.
 
 ```bash
 xcode-select --install
+```
+
+```bash
 brew install ffmpeg node uv
 ```
 
@@ -19,57 +33,205 @@ Then:
 
 ```bash
 git clone https://github.com/PsydoV2/reels-edit
-cd reels-edit
-./install.sh
+```
+
+```bash
+cd reels-edit && ./install.sh
 ```
 
 That copies the skills into `~/.claude/skills`, sets up a Python environment in `~/.cache/reels-edit`, and installs the skills for [HyperFrames](https://hyperframes.heygen.com), the renderer the styles use.
 
-Want only one or two styles? Name them. Anything they depend on comes along.
+### Windows, native
 
-```bash
-./install.sh giant-text-behind-head podcast-clip-styles
-./install.sh --list
+**1. Install the programs.** Open PowerShell (press the Windows key, type `powershell`, press Enter) and paste these one after another. Say yes when Windows asks.
+
+```powershell
+winget install --id Git.Git -e
 ```
 
-To update later, run `git pull` and `./install.sh` again. This replaces the installed copies, so keep your own changes somewhere else.
+```powershell
+winget install --id OpenJS.NodeJS.LTS -e
+```
 
-## Windows (WSL) and Linux
+```powershell
+winget install --id Gyan.FFmpeg -e
+```
 
-Use Ubuntu 24.04: older releases have an ffmpeg that is too old. On Windows, open PowerShell once and restart if it asks:
+```powershell
+winget install --id astral-sh.uv -e
+```
+
+```powershell
+winget install --id UB-Mannheim.TesseractOCR -e
+```
+
+```powershell
+irm https://claude.ai/install.ps1 | iex
+```
+
+**2. Install the styles.** Close PowerShell. Open **Git Bash** from the Start menu (it came with Git; the newly installed programs are only found in a window opened afterwards) and paste:
+
+```bash
+git clone https://github.com/PsydoV2/reels-edit
+```
+
+```bash
+cd reels-edit && ./install.sh
+```
+
+The first run fills about 2.5 GB of disk and takes a few minutes. If it says that something is missing, run the command it names, open a new Git Bash window and run `./install.sh` again. It is done when it says `Ready`.
+
+**3. Start.** Open the folder `C:\Users\YOU\reels` in Explorer and double-click **Start Claude Code**. The first time, Claude Code asks you to log in. Then ask for an edit:
+
+> Edit C:/Users/YOU/Videos/clip.mp4 in the giant-text-behind-head style
+
+Your projects and finished videos are in that same `reels` folder.
+
+**Always use that start file for these styles.** Claude Code on Windows prefers PowerShell, but the skills are written for Bash. The file starts it with Git Bash and the right paths. It only affects the window it opens, and you can read it in a text editor. The installer changes no Windows setting.
+
+### Windows with WSL
+
+**What WSL is.** The Windows Subsystem for Linux runs a real Ubuntu Linux inside Windows, without a second computer or a restart to switch. You use it through a terminal window. It has its own files, its own programs and its own user, so Claude Code, Node and ffmpeg have to be installed **inside Ubuntu**, even if you already have them in Windows.
+
+There are two kinds of terminal in this guide. Watch which one a command belongs to:
+
+| Window | The line starts with | For |
+|---|---|---|
+| PowerShell | `PS C:\Users\you>` | installing and managing WSL |
+| Ubuntu | `you@pc:~$` | everything else |
+
+**1. Check your PC.** You need Windows 11, or Windows 10 version 2004 or newer (press Windows + R and type `winver`), at least 16 GB of memory and about 15 GB of free space.
+
+**2. Install Ubuntu.** Right-click the Start button, choose **Terminal (Admin)** or **PowerShell (Admin)**, and paste:
 
 ```powershell
 wsl --install -d Ubuntu-24.04
 ```
 
-Everything else happens inside Ubuntu, not in PowerShell. Claude Code and Node have to be installed there too.
+Restart the PC when it is done. Use exactly this version: older ones have an ffmpeg that is too old.
+
+**3. Make your Linux user.** Ubuntu opens by itself after the restart. If not, open **Ubuntu 24.04** from the Start menu. It asks for a user name (small letters, no spaces) and a password. **While you type the password nothing appears on screen. That is normal.** Remember it: it is what `sudo` asks for later. It has nothing to do with your Windows password.
+
+**4. Install the programs.** Paste these into the Ubuntu window one after another (right-click pastes):
 
 ```bash
-sudo apt update && sudo apt install -y git curl unzip ffmpeg zsh
+sudo apt update && sudo apt install -y git curl unzip ffmpeg
+```
+
+```bash
 curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+```bash
 curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bash
 ```
 
-Open a new terminal, then:
+Close the Ubuntu window and open a new one, so that it finds the new programs. Then:
 
 ```bash
 nvm install 22
-curl -fsSL https://claude.ai/install.sh | bash
-cd ~ && git clone https://github.com/PsydoV2/reels-edit && cd reels-edit
-./install.sh
 ```
 
-The installer names any package that is missing. Install it and run `./install.sh` again.
+```bash
+curl -fsSL https://claude.ai/install.sh | bash
+```
 
-- Your Windows files are under `/mnt/c`: `C:\Users\you\Videos\clip.mp4` is `/mnt/c/Users/you/Videos/clip.mp4`. Copy big clips into `~/reels` first, and keep projects there: `/mnt/c` is slow.
-- Finished videos are in `~/reels`. In Windows Explorer, type `\\wsl.localhost\Ubuntu-24.04\home` in the address bar.
-- WSL gets half of the PC's memory. For 4K, give it 16 GB or more in `C:\Users\you\.wslconfig` (`[wsl2]`, then `memory=16GB`), then run `wsl --shutdown`.
+**5. Install the styles.**
+
+```bash
+cd ~ && git clone https://github.com/PsydoV2/reels-edit
+```
+
+```bash
+cd ~/reels-edit && ./install.sh
+```
+
+The installer names any package that is missing, as a finished `sudo apt install ...` line. Paste that line, then run `./install.sh` again. It is done when it says `Ready`.
+
+**6. Bring in a clip and start.** `~` is your Linux home folder. Your Windows drive `C:` is at `/mnt/c`, so `C:\Users\YOU\Videos\clip.mp4` is `/mnt/c/Users/YOU/Videos/clip.mp4`. Copy clips over first, because reading from `/mnt/c` is slow:
+
+```bash
+mkdir -p ~/reels && cp "/mnt/c/Users/YOU/Videos/clip.mp4" ~/reels/
+```
+
+```bash
+cd ~/reels && claude
+```
+
+> Edit ~/reels/clip.mp4 in the giant-text-behind-head style
+
+**7. Get the finished video.** In Windows Explorer, click **Linux** at the bottom of the left side, then `Ubuntu-24.04`, `home`, your user name, `reels`. Or open the folder straight from Ubuntu:
+
+```bash
+explorer.exe "$(wslpath -w ~/reels)"
+```
+
+You can drag files in and out there like in any folder.
+
+**Next time** you only open Ubuntu from the Start menu and run `cd ~/reels && claude`.
+
+<details>
+<summary><b>If WSL gives you trouble</b></summary>
+
+| What you see | What to do |
+|---|---|
+| `wsl` is not recognised, or it only prints help | Run Windows Update and restart. If it prints help, try `wsl --update` first |
+| Error `0x80370102`, or "virtualization is not enabled" | Turn on virtualisation in the PC's BIOS or UEFI. It is called Intel VT-x, Intel Virtualization Technology, AMD-V or SVM Mode |
+| Error `0x80370114`, or a required feature is not installed | Search for "Turn Windows features on or off", tick **Virtual Machine Platform** and **Windows Subsystem for Linux**, restart |
+| `wsl -l -v` shows version 1 | `wsl --set-version Ubuntu-24.04 2` in PowerShell |
+| Forgot the Linux password | In PowerShell: `wsl -d Ubuntu-24.04 -u root passwd YOUR-LINUX-NAME` |
+| `claude`, `node` or `uv`: command not found | Close the window and open a new one. If it stays, the program was installed in Windows, not in Ubuntu: do step 4 again in the Ubuntu window |
+| `which node` prints a path with `/mnt/c` | That is the Windows one. Run `nvm install 22` in Ubuntu and open a new window |
+| `bad interpreter` or `$'\r': command not found` | The repo was cloned with Windows' Git. Delete that folder and clone it again inside Ubuntu (step 5) |
+| Everything is very slow | The project is under `/mnt/c`. Keep it in `~/reels` |
+| Rendering stops, or the message is just `Killed` | Not enough memory, see below |
+
+**Memory.** WSL gets half of the PC's memory. For 4K clips give it more: press Windows + R, type `notepad %USERPROFILE%\.wslconfig`, press Enter, and save this (use a number that fits your PC and leaves Windows a few GB):
+
+```
+[wsl2]
+memory=16GB
+```
+
+Then run this in PowerShell and open Ubuntu again:
+
+```powershell
+wsl --shutdown
+```
+
+**Remove it all.** This deletes Ubuntu **with every file in it**, so copy your videos out first: `wsl --unregister Ubuntu-24.04` in PowerShell.
+
+</details>
+
+### Linux
+
+Ubuntu 24.04 or newer (on others, ffmpeg 5 or newer): the same as steps 4 and 5 of [Windows with WSL](#windows-with-wsl).
+
+### Only some styles, and updates
+
+Want only one or two styles? Name them. Anything they depend on comes along.
+
+```bash
+./install.sh giant-text-behind-head podcast-clip-styles
+```
+
+```bash
+./install.sh --list
+```
+
+To update later, open the `reels-edit` folder in the same terminal you installed from (Git Bash, Ubuntu or the Mac's) and run:
+
+```bash
+git pull && ./install.sh
+```
+
+This replaces the installed copies, so keep your own changes somewhere else.
 
 What is different from a Mac (cutouts, fonts, speed) is in [`skills/reels-shared/docs/linux.md`](skills/reels-shared/docs/linux.md).
 
 ## Use it
 
-Start Claude Code and say what you want in plain words. Name the style and the file:
+Start Claude Code (on native Windows with the start file in your `reels` folder) and say what you want in plain words. Name the style and the file:
 
 > Edit ~/Movies/clip.mp4 in the giant-text-behind-head style
 
@@ -163,15 +325,20 @@ Pictures cost money on your account, so Claude lists what it wants to make and a
 
 ## Good to know
 
-- Styles that cut you out of your background use Apple Vision on a Mac and open models on Linux and WSL, so the edges differ a little.
+- Styles that cut you out of your background use Apple Vision on a Mac and open models on Windows, WSL and Linux, so the edges differ a little.
 - A 30 second reel with smooth motion can take several minutes or more to render.
+- On Windows, WSL and Linux the cutout runs on the processor. Five styles (`chrome-serif-text`, `dark-spotlight-text`, `flower-collage-intro`, `glass-ui-graphics`, `scrapbook-collage`) also cut out things you hold, and that is slow: about 13 minutes for a 12 second clip on 4 cores. Tell Claude to "set `REELS_FG_MODEL=person`" to cut out only the person, which is about four times faster.
 - Your footage stays on your computer while editing and rendering. Claude reads the transcript and still frames to do its work. If you use an image model, your picture prompts (and any reference picture you choose) go to that service.
 - `podcast-clip-styles` and `video-on-top-reaction` work with other people's clips. Use only footage you have the right to use.
 - `dreamy-landscape-explainer` can make new landscapes with [Blender](https://www.blender.org), which is free and optional.
 
 ## Remove it
 
-Delete the folders you installed from `~/.claude/skills` (each has a file called `.installed-by-reels-edit` inside), then `~/.cache/reels-edit`.
+Delete the folders you installed from `~/.claude/skills` (each has a file called `.installed-by-reels-edit` inside), then `~/.cache/reels-edit`. On native Windows, also delete `Start Claude Code.cmd` from your `reels` folder. If your user name has an umlaut or an accent, also delete `C:\ProgramData\reels-edit`.
+
+## Tests
+
+`tests/smoke.sh` runs the installed styles on a made-up talking clip. GitHub runs it on Windows and Ubuntu after each change to the code ([`test.yml`](.github/workflows/test.yml)). It covers every style except `demo-board-shorts`, which uses the same tools as `paper-pop-out`.
 
 ## Licence
 

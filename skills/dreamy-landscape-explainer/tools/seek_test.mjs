@@ -5,9 +5,9 @@ const [, , mods, dir] = process.argv, req = createRequire(path.join(mods, "x.js"
 const T = { ".html": "text/html", ".png": "image/png", ".jpg": "image/jpeg", ".svg": "image/svg+xml", ".ttf": "font/ttf" };
 const srv = http.createServer((q, r) => { const f = path.join(dir, decodeURIComponent(q.url.split("?")[0])); if (!f.startsWith(path.resolve(dir)) || !fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { "content-type": T[path.extname(f)] || "application/octet-stream" }); fs.createReadStream(f).pipe(r); });
 await new Promise(k => srv.listen(0, "127.0.0.1", k));
-const chrome = [process.env.CHROME, "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/usr/bin/google-chrome", "/usr/bin/chromium", new URL("../../reels-shared/tools/chrome", import.meta.url).pathname].find(c => c && fs.existsSync(c));
+const chrome = [process.env.CHROME, process.platform === "win32" ? createRequire(import.meta.url)("../../reels-shared/tools/find_chrome.cjs")() : "", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/usr/bin/google-chrome", "/usr/bin/chromium", new URL("../../reels-shared/tools/chrome", import.meta.url).pathname].find(c => c && fs.existsSync(c));
 if (!chrome) { console.log("no Chrome found: set CHROME to its path"); process.exit(1); }
-const b = await pp.launch({ executablePath: chrome, headless: true, args: process.getuid() ? [] : ["--no-sandbox"] }), p = await b.newPage(), errs = [];
+const b = await pp.launch({ executablePath: chrome, headless: true, args: process.getuid?.() === 0 ? ["--no-sandbox"] : [] }), p = await b.newPage(), errs = [];
 p.on("pageerror", e => errs.push(String(e)));
 await p.goto(`http://127.0.0.1:${srv.address().port}/index.html`, { waitUntil: "load" });
 const bad = await p.evaluate(() => {

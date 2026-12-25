@@ -1,5 +1,6 @@
 #!/bin/bash
-# lockf -k FILE COMMAND... : one heavy job at a time. The Mac's lockf, or flock on Linux and WSL.
+# lockf -k FILE COMMAND... : one heavy job at a time. The Mac's lockf, flock on Linux and WSL, ../windows/lock.py on Windows.
 [ "$(uname)" = Darwin ] && exec lockf "$@"
 [ "${1:-}" = -k ] && shift
+case "$(uname)" in MINGW*|MSYS*) exec "${REELS_PYTHON:-$HOME/.cache/reels-edit/venv/bin/python}" "$(cd "$(dirname "$0")" && pwd)/../windows/lock.py" "$@";; esac
 exec flock "$@"

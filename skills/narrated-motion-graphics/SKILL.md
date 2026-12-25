@@ -25,7 +25,7 @@ fonts, handle, voice, music, sounds, spending rules). It isn't there after insta
 | Colours and fonts | from the profile; otherwise the style's preset |
 | Ending | one clear thing to do or remember on the end card. If it promises something (a reply, a file), say in the report whether that is set up |
 
-**Needs:** macOS (what this was built and tested on) or Linux / WSL, Node (for `npx`), `ffmpeg`, the reels-shared and
+**Needs:** macOS (what this was built and tested on) or Linux / WSL / Windows, Node (for `npx`), `ffmpeg`, the reels-shared and
 motion-toolkit skills from this repo, and the Python set up by the repo's installer. HyperFrames is pinned to
 0.10.41; the first run fetches it and a browser to render with. The voice can be a narration file you
 recorded, or any text-to-speech you have the rights to use. Sounds and music beds come with reels-shared: they

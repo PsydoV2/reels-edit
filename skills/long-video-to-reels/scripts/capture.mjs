@@ -46,6 +46,7 @@ const [url, out] = pos, W = +(opt.w || 1440), H = +(opt.h || 900), DPR = +(opt.d
 const SHARED_CHROME = path.join(path.dirname(fs.realpathSync(new URL(import.meta.url))), "../../reels-shared/tools/chrome");
 function chrome() {
   if (process.env.CHROME) return process.env.CHROME;
+  if (process.platform === "win32") return createRequire(import.meta.url)("../../reels-shared/tools/find_chrome.cjs")();
   const base = path.join(os.homedir(), ".cache/hyperframes/chrome/chrome-headless-shell");
   try {
     for (const v of fs.readdirSync(base).sort().reverse()) {
@@ -65,7 +66,7 @@ const HIDE = ["#onetrust-banner-sdk", "#onetrust-consent-sdk", "#CybotCookiebotD
 
 const exe = chrome();
 process.env.CHROME = exe;                              // on Linux the shared launcher starts it, with the flags it needs there
-const browser = await puppeteer.launch({ executablePath: process.platform === "darwin" ? exe : SHARED_CHROME, headless: exe.includes("headless-shell") ? "shell" : true,
+const browser = await puppeteer.launch({ executablePath: process.platform === "linux" ? SHARED_CHROME : exe, headless: exe.includes("headless-shell") ? "shell" : true,
   args: ["--hide-scrollbars", "--force-color-profile=srgb", "--font-render-hinting=none"] });
 try {
   const page = await browser.newPage();

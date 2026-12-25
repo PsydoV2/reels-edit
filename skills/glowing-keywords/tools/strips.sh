@@ -1,4 +1,4 @@
-#!/bin/zsh
+#!/bin/bash
 # strip.sh in.mp4 start dur fps cols width out.jpg
 IN=$1; ST=$2; DU=$3; FPS=$4; COLS=$5; WD=$6; OUT=$7
 N=$(python3 -c "import math;print(math.ceil($DU*$FPS))"); ROWS=$(( (N + COLS - 1) / COLS ))

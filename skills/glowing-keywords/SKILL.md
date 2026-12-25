@@ -13,7 +13,7 @@ and the things that break. Also load the `hyperframes` skill for the render cont
 
 ## Needs
 
-- macOS with Xcode's command line tools, or Linux / WSL (`swiftc` builds the Apple Vision matte helper once), `ffmpeg`, Node
+- macOS with Xcode's command line tools, or Linux / WSL / Windows (`swiftc` builds the Apple Vision matte helper once), `ffmpeg`, Node
   (`npx hyperframes`, 0.10.41 was used) and the Python made by this repo's `install.sh`.
 - A clip that is **already cut** (retakes, ums and dead air out, no word clipped), 10 to 30 s, filmed wide (16:9, 4K
   is best) with plain wall above the speaker's head. Raw footage: cut it first with `long-video-to-reels`.

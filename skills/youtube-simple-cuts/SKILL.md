@@ -11,7 +11,7 @@ show proof (an article, a homepage, a comment), not decorate.
 ## Needs
 
 This is a style on top of **youtube-full-edit**: same setup, transcript, cut validator, voice chain, renderer and delivery. Install that skill,
-run its `scripts/setup.sh` once, and read its `SKILL.md` and `reference/pipeline.md`. macOS or Linux / WSL, `ffmpeg`, Node and this repo's Python environment
+run its `scripts/setup.sh` once, and read its `SKILL.md` and `reference/pipeline.md`. macOS or Linux / WSL / Windows, `ffmpeg`, Node and this repo's Python environment
 are listed there. This file only says what changes. Read `reference/style.md` before planning.
 
 See the style before you cut anything. This builds 40 seconds of invented lines with a stand-in for the footage:

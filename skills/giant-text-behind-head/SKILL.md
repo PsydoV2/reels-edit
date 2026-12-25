@@ -9,7 +9,7 @@ Worked example: `examples/cold-oven/` (18.8 s, nine scenes). Read `docs/style.md
 
 ## Needs
 
-- macOS with Xcode's command line tools (Apple Vision makes the cutout), or Linux / WSL, plus ffmpeg and Node 22 or newer.
+- macOS with Xcode's command line tools (Apple Vision makes the cutout), or Linux / WSL / Windows, plus ffmpeg and Node 22 or newer.
 - `install.sh` from this repo makes the Python environment (`~/.cache/reels-edit/venv`); `REELS_PYTHON` points the tool at another one.
 - HyperFrames 0.10.41, fetched with npx on the first build, and an internet connection at build time (the animation library loads from a CDN).
 - A cut or raw 16:9 clip of someone talking (4K is best, it is cropped to 9:16) with empty wall above the head. Pick 12 to 30 s that starts on a full thought and has

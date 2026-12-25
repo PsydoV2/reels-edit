@@ -7,7 +7,7 @@ description: Make a product video for an app or SaaS (teaser, demo, launch film,
 
 The film is HTML: the product's own UI rebuilt from its CSS and markup, animated with GSAP and motion-toolkit, rendered frame by frame with HyperFrames. Every timing is a number. Read the `hyperframes` skill before writing compositions and the `motion-toolkit` skill before writing motion.
 
-**Needs:** macOS (what this was built and tested on) or Linux / WSL, Node (for `npx`), `ffmpeg`, the reels-shared and motion-toolkit skills from this repo, HyperFrames' own skills, and the Python set up by the repo's installer. In every command here and in `references/`:
+**Needs:** macOS (what this was built and tested on) or Linux / WSL / Windows, Node (for `npx`), `ffmpeg`, the reels-shared and motion-toolkit skills from this repo, HyperFrames' own skills, and the Python set up by the repo's installer. In every command here and in `references/`:
 
 ```bash
 PY=~/.cache/reels-edit/venv/bin/python

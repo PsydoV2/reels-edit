@@ -1,11 +1,11 @@
-#!/bin/zsh
+#!/bin/bash
 # finish.sh <project> [gain_dB]: lint, render at 240 fps, blend to 29.97 fps with real motion blur, report.
 #   renders/master_240.mp4   the 239.76 fps master (delete it once the final is approved; it is only an intermediate)
 #   renders/final.mp4        the reel: 1080x1920, 29.97 fps, H.264 + AAC
 #   qa/final/sheet.jpg       two frames a second, to read the whole reel at a glance
 # gain_dB lifts or lowers the mix (aim for about -14 LUFS; the limiter holds peaks under -1 dBFS).
 set -e
-P=${1:A}; G=${2:-0}; H=${0:A:h}
+P=$(cd "$1" && pwd -P); G=${2:-0}; H=$(cd "$(dirname "$0")" && pwd -P)
 cd "$P"
 mkdir -p qa/final renders
 npx --yes hyperframes@0.10.41 check --json > qa/check.json 2>/dev/null || true

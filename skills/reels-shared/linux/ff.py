@@ -1,5 +1,5 @@
 """ffmpeg pipes shared by the Linux ports."""
-import fcntl, json, os, subprocess
+import json, os, subprocess
 from fractions import Fraction
 
 import numpy as np
@@ -27,8 +27,8 @@ def probe(src):
 
 def wide(f):
     """a 1 MB pipe instead of 64 KB, where the system allows it"""
-    try: fcntl.fcntl(f, 1031, 1 << 20)                                         # F_SETPIPE_SZ
-    except OSError: pass
+    try: import fcntl; fcntl.fcntl(f, 1031, 1 << 20)                           # F_SETPIPE_SZ
+    except (OSError, ImportError): pass
     return f
 
 

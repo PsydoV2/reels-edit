@@ -47,7 +47,7 @@ LANGS = {"en": "eng", "de": "deu", "es": "spa", "fr": "fra", "pt": "por", "it": 
 def ocr(a):
     """ocr <image|video> <out.json> [--at SECONDS] [--find "phrase"]...: text on a picture, with Tesseract. Same JSON as ocr.swift."""
     if len(a) < 2: raise SystemExit(ocr.__doc__)
-    if not shutil.which("tesseract"): raise SystemExit("missing tesseract: sudo apt install tesseract-ocr")
+    if not shutil.which("tesseract"): raise SystemExit("missing tesseract: " + ("winget install UB-Mannheim.TesseractOCR" if sys.platform == "win32" else "sudo apt install tesseract-ocr"))
     src, out, at, finds, i = a[0], a[1], 0., [], 2
     while i < len(a) - 1:
         if a[i] == "--at": at = float(a[i + 1]); i += 1

@@ -16,7 +16,7 @@ python3 ~/.claude/skills/youtube-hook-intro/scripts/hook_template.py --snap 1.5,
 
 ## Needs
 
-- macOS (on-device speech recognition, AVFoundation rendering) or Linux / WSL, Node, `ffmpeg` on PATH, and this repo's Python environment.
+- macOS (on-device speech recognition, AVFoundation rendering) or Linux / WSL / Windows, Node, `ffmpeg` on PATH, and this repo's Python environment.
 - **youtube-full-edit**: the engine (`ytkit.py`, `flowkit.py`), screen captures, grading and music. Run its `scripts/setup.sh` once.
 - **long-video-to-reels**: `render_reel` (built by its `scripts/setup.sh` into `~/reels/_tools`) and the word re-timing.
 - **demo-board-shorts** and **motion-toolkit** (motion code the engine loads) and **reels-shared** (sounds and music).

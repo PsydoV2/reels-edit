@@ -11,7 +11,7 @@ The **long-video-to-reels** engine does everything else: ingest, picking moments
 
 ## Needs
 
-- **macOS** with the Xcode command line tools (the cut-out uses Apple Vision), or Linux / WSL. Node 22+ and ffmpeg.
+- **macOS** with the Xcode command line tools (the cut-out uses Apple Vision), or Linux / WSL / Windows. Node 22+ and ffmpeg.
 - From this repo: `long-video-to-reels` (run its `scripts/setup.sh` once), `motion-toolkit` and `reels-shared`.
 - The repo's Python: `PY=~/.cache/reels-edit/venv/bin/python` (made by `install.sh`).
 - HyperFrames (`npx --yes hyperframes@0.10.41`) and its own skills.

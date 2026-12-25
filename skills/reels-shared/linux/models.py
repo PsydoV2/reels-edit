@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The models the Linux ports use. They are downloaded once into ~/.cache/reels-edit/models, not shipped with the repo.
+"""The models the Linux and Windows ports use. They are downloaded once into ~/.cache/reels-edit/models, not shipped with the repo.
 
     models.py            download all of them (install.sh does this)
 
@@ -12,15 +12,15 @@ import hashlib, os, platform, sys, tempfile, urllib.request
 DIR = os.path.expanduser(os.environ.get("REELS_MODELS") or "~/.cache/reels-edit/models")
 _GH = "https://github.com"
 _ARM = platform.machine() in ("aarch64", "arm64")
+_DF = (("deep-filter.exe", "x86_64-pc-windows-msvc.exe", "75e11fa16445f560cb6b021521ddb89e89270d13b83089705d98776f58fd7915") if sys.platform == "win32" else
+       ("deep-filter", "aarch64-unknown-linux-gnu", "14e02a1c0028f3ca0bdf83b62b3336e56ba0556894ef295a95e8573f06557166") if _ARM else
+       ("deep-filter", "x86_64-unknown-linux-musl", "70775e251eee44c0f2451a1e833326cf8bcbbe304d3e7cd12851e6fce72ef7da"))
 MODELS = {
     "rvm": ("rvm_mobilenetv3_fp32.onnx", f"{_GH}/PeterL1n/RobustVideoMatting/releases/download/v1.0.0/rvm_mobilenetv3_fp32.onnx",
             "88d4531297118f595bf2fd60f6f566aec2e559393802d1f436c380f0cbbd2828"),
     "isnet": ("isnet-general-use.onnx", f"{_GH}/danielgatis/rembg/releases/download/v0.0.0/isnet-general-use.onnx",
               "60920e99c45464f2ba57bee2ad08c919a52bbf852739e96947fbb4358c0d964a"),
-    "deepfilter": ("deep-filter", f"{_GH}/Rikorose/DeepFilterNet/releases/download/v0.5.6/deep-filter-0.5.6-"
-                   + ("aarch64-unknown-linux-gnu" if _ARM else "x86_64-unknown-linux-musl"),
-                   "14e02a1c0028f3ca0bdf83b62b3336e56ba0556894ef295a95e8573f06557166" if _ARM else
-                   "70775e251eee44c0f2451a1e833326cf8bcbbe304d3e7cd12851e6fce72ef7da"),
+    "deepfilter": (_DF[0], f"{_GH}/Rikorose/DeepFilterNet/releases/download/v0.5.6/deep-filter-0.5.6-{_DF[1]}", _DF[2]),
 }
 
 

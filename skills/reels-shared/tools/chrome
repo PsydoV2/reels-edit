@@ -7,6 +7,7 @@ find_chrome() {
   c="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"; [ -x "$c" ] && { echo "$c"; return; }
   c=$(ls -d "$HOME"/.cache/hyperframes/chrome/chrome-headless-shell/*/*/chrome-headless-shell 2>/dev/null | sort -V | tail -1)
   [ -n "$c" ] && { echo "$c"; return; }
+  for c in "$HOME"/.cache/hyperframes/chrome/chrome-headless-shell/*/*/chrome-headless-shell.exe "${PROGRAMFILES:-}/Google/Chrome/Application/chrome.exe" "${LOCALAPPDATA:-}/Google/Chrome/Application/chrome.exe" "${PROGRAMFILES:-} (x86)/Microsoft/Edge/Application/msedge.exe"; do [ -f "$c" ] && { echo "$c"; return; }; done
   for c in google-chrome google-chrome-stable chromium chromium-browser; do command -v "$c" && return; done
   return 1
 }

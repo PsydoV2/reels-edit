@@ -14,7 +14,7 @@ A full plan to copy from: `examples/bakery-page/plan.py`. Two other openings for
 
 ## Needs
 
-- macOS (Apple Vision finds the face and cuts the speaker out; `swiftc` comes with the Xcode command line tools) or Linux / WSL, `ffmpeg`, `npx`.
+- macOS (Apple Vision finds the face and cuts the speaker out; `swiftc` comes with the Xcode command line tools) or Linux / WSL / Windows, `ffmpeg`, `npx`.
 - The shared Python from this repo's `install.sh` (`~/.cache/reels-edit/venv`), and the `reels-shared` and `glowing-keywords` skills.
 - 16:9 footage of one person talking. 4K is best: punch-ins use the spare pixels. 1080p works but looks softer.
 - **Your own clips for the top half**, in a folder. Only use footage you filmed, licensed, have written permission for, or that is
@@ -63,9 +63,9 @@ Run long steps in the background.
    For the words too: `$PY build/words.py; $PY build/pic.py; $PY build/mix.py; bash build/snap.sh t 0.5,1.2,3.4 8 260`.
 7. **Sound.** `$PY build/mix.py`. The track is fitted to a whole number of bars so the reel loops. If it reports more than 2.5 % off
    speed, change `NF` by up to a second of real footage, or use another track (`assets/audio/music.wav`, and its bar length in `MUSIC`).
-8. **Watch it move.** `zsh build/preview.sh`, then `$PY build/strips.py preview_1080.mp4`. Open `qa/jumps.jpg`, `burns.jpg`, `slide.jpg`,
+8. **Watch it move.** `bash build/preview.sh`, then `$PY build/strips.py preview_1080.mp4`. Open `qa/jumps.jpg`, `burns.jpg`, `slide.jpg`,
    `loop.jpg`, `first7s.jpg` and `phone.jpg`. Stills hide a glitchy cut; the strips don't. Never skip this step.
-9. **Finish.** `zsh build/finish.sh` (240 fps, blended; several minutes), then `zsh build/qa.sh`. `qa/_w/qa.txt` must show: the transcript
+9. **Finish.** `bash build/finish.sh` (240 fps, blended; several minutes), then `bash build/qa.sh`. `qa/_w/qa.txt` must show: the transcript
    matching both channels, -14 LUFS, peak at or under -1.5, no black or frozen frames, no early word, last frame against first under 3.
    `lock: ok` means the room never moved between the planned moves.
 10. **Deliver** in `~/reels/<project>/final/`: `renders/final.mp4`, `qa/cover.jpg`, and `CREDITS.txt` naming each clip, its maker and why it may be

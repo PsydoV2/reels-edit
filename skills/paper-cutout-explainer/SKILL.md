@@ -11,7 +11,7 @@ sway, so nothing is a flat picture.
 
 ## Needs
 
-- macOS or Linux / WSL (the newspaper and the yellow tag use Bodoni, which macOS has; elsewhere they fall back to Georgia), `ffmpeg`, Node (for
+- macOS or Linux / WSL / Windows (the newspaper and the yellow tag use Bodoni, which macOS has; elsewhere they fall back to Georgia), `ffmpeg`, Node (for
   `npx`), and the Python environment from this repo's `install.sh`: `PY=~/.cache/reels-edit/venv/bin/python`
 - The `reels-shared` skill next to this one (sounds, music beds, speech to text). `install.sh` installs it.
 - A narration: a file you recorded, or any text-to-speech you have the rights to use. Optional for a first look.

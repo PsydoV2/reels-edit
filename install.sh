@@ -12,8 +12,16 @@ set -euo pipefail
 cd "$(dirname "$0")"
 DEST="${CLAUDE_SKILLS_DIR:-$HOME/.claude/skills}"; WORK="${REELS_HOME:-$HOME/reels}"; VENV="$HOME/.cache/reels-edit/venv"
 SETUP=1; NAMES=()
+OS=$(uname); case "$OS" in MINGW*|MSYS*|CYGWIN*) OS=Windows; export PYTHONUTF8=1;; esac
+# any Python 3 will do for reading skills.json. On Windows "python3" can be a stub that only opens the Microsoft Store.
+PYTHON=""; for c in python3 python; do "$c" -c 'import sys; sys.exit(sys.version_info < (3,))' >/dev/null 2>&1 && PYTHON=$c && break; done
+[ -n "$PYTHON" ] || { command -v uv >/dev/null && PYTHON="uv run -q --no-project --python 3.11 python"; }
+if [ -z "$PYTHON" ]; then
+  case "$OS" in Darwin) H="xcode-select --install";; Windows) H="winget install astral-sh.uv   and open a new Git Bash window";; *) H="sudo apt install python3";; esac
+  echo "missing python3: run  $H"; exit 1
+fi
 for a in "$@"; do case "$a" in
-  --list) python3 -c 'import json
+  --list) $PYTHON -c 'import json
 g=None
 for n,s in json.load(open("skills.json"))["skills"].items():
     if s["group"]!=g: g=s["group"]; print("\n"+g)
@@ -24,10 +32,7 @@ for n,s in json.load(open("skills.json"))["skills"].items():
   *) NAMES+=("$a");;
 esac; done
 
-OS=$(uname)
-if [ "$OS" = Darwin ]; then HINT="xcode-select --install"; else HINT="sudo apt install python3"; fi
-command -v python3 >/dev/null || { echo "missing python3: run  $HINT"; exit 1; }
-LIST=$(python3 - ${NAMES[@]+"${NAMES[@]}"} <<'PY'
+LIST=$($PYTHON - ${NAMES[@]+"${NAMES[@]}"} <<'PY'
 import json, sys
 d = json.load(open("skills.json")); S = d["skills"]; want = sys.argv[1:] or list(S); out = list(d["always"])
 bad = [n for n in want if n not in S and n not in out]
@@ -40,6 +45,7 @@ for n in want: add(n)
 print("\n".join(out))
 PY
 )
+LIST=${LIST//$'\r'/}
 
 mkdir -p "$DEST" "$WORK"
 STAMP=".installed-by-reels-edit"
@@ -55,20 +61,25 @@ need() { command -v "$1" >/dev/null || { echo "missing $1: $2"; MISSING=1; }; }
 if [ "$OS" = Darwin ]; then
   need ffmpeg "brew install ffmpeg"; need ffprobe "brew install ffmpeg"; need node "brew install node (22 or newer)"
   need swiftc "xcode-select --install (used to cut people out of their background)"
+elif [ "$OS" = Windows ]; then
+  new="and open a new Git Bash window"
+  need ffmpeg "winget install Gyan.FFmpeg   $new"; need node "winget install OpenJS.NodeJS.LTS   $new"; need uv "winget install astral-sh.uv   $new"
+  command -v tesseract >/dev/null || [ -f "$PROGRAMFILES/Tesseract-OCR/tesseract.exe" ] || { echo "missing tesseract: winget install UB-Mannheim.TesseractOCR"; MISSING=1; }
+  export npm_config_cache="$(cygpath -m "$HOME/.npm")"       # some styles look for the renderer there
 else
-  # Linux and WSL. The packages: ffmpeg, zsh (some tools are zsh scripts), Tesseract (reads text on screenshots), what
+  # Linux and WSL. The packages: ffmpeg, Tesseract (reads text on screenshots), what
   # OpenCV and headless Chrome link to, and fonts. Ubuntu 24.04 and Debian 13 renamed a few of them to ...t64.
   if command -v dpkg-query >/dev/null; then
     T=""; if apt-cache show libasound2t64 >/dev/null 2>&1; then T=t64; fi
     LACK=""; VPKG=""; command -v uv >/dev/null || VPKG=python3-venv
-    for p in $VPKG ffmpeg zsh tesseract-ocr libgl1 fonts-liberation fonts-noto-color-emoji fonts-urw-base35 \
+    for p in $VPKG ffmpeg tesseract-ocr libgl1 fonts-liberation fonts-noto-color-emoji fonts-urw-base35 \
       libnss3 libgbm1 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libpango-1.0-0 libcairo2 libdbus-1-3 \
       libglib2.0-0$T libasound2$T libatk1.0-0$T libatk-bridge2.0-0$T libatspi2.0-0$T libcups2$T; do
       dpkg-query -W -f='${Status}' "$p" 2>/dev/null | grep "ok installed" >/dev/null || LACK="$LACK $p"
     done
     if [ -n "$LACK" ]; then echo "missing packages: run  sudo apt update && sudo apt install -y$LACK"; MISSING=1; fi
   else
-    for c in ffmpeg ffprobe zsh tesseract flock; do need $c "install it with your package manager"; done
+    for c in ffmpeg ffprobe tesseract flock; do need $c "install it with your package manager"; done
   fi
   if command -v ffmpeg >/dev/null && ! ffmpeg -hide_banner -h full 2>/dev/null | grep -- "^-fps_mode" >/dev/null; then
     echo "ffmpeg is too old: 5.1 or newer is needed (Ubuntu 24.04 has 6.1)"; MISSING=1; fi
@@ -77,9 +88,20 @@ else
 fi
 if [ -z "${NODE_BAD:-}" ] && command -v node >/dev/null && [ "$(node -p 'process.versions.node.split(".")[0]')" -lt 22 ]; then echo "node is too old ($(node -v)): 22 or newer is needed"; MISSING=1; fi
 
-if ! "$VENV/bin/python" -c "import cv2, mediapipe, faster_whisper, scipy, fontTools, PIL, onnxruntime, sys; sys.platform == 'linux' and __import__('numba')" 2>/dev/null; then
+windows_python() {      # the names the skills use for Python, and the layer that lets their Python code run on Windows
+  local w="$HOME/.cache/reels-edit/win" p; mkdir -p "$VENV/bin" "$w"
+  p='#!/bin/bash
+export PYTHONUTF8=1
+exec "$HOME/.cache/reels-edit/venv/Scripts/python.exe" "$@"'
+  echo "$p" > "$VENV/bin/python"; echo "$p" > "$w/python3"; chmod +x "$VENV/bin/python" "$w/python3"
+  printf '@set PYTHONUTF8=1\r\n@"%%USERPROFILE%%\\.cache\\reels-edit\\venv\\Scripts\\python.exe" %%*\r\n' > "$w/python3.cmd"
+  "$VENV/bin/python" -c 'import sys; open(sys.argv[1], "w").write("import sys; sys.path.append(%s); import reels_win\n" % ascii(sys.argv[2]))' "$VENV/Lib/site-packages/reels_win.pth" "$DEST/reels-shared/windows"
+}
+if [ "$OS" = Windows ] && [ -f "$VENV/Scripts/python.exe" ]; then windows_python; fi
+if ! "$VENV/bin/python" -c "import cv2, mediapipe, faster_whisper, scipy, fontTools, PIL, onnxruntime, sys; sys.platform != 'darwin' and __import__('numba')" 2>/dev/null; then
   echo "setting up Python in $VENV (a few minutes, once)"
-  if command -v uv >/dev/null; then uv venv -q --clear --python 3.11 "$VENV"; uv pip install -q --python "$VENV/bin/python" -r requirements.txt
+  if [ "$OS" = Windows ]; then command -v uv >/dev/null && uv venv -q --clear --python 3.11 "$VENV" && uv pip install -q --python "$VENV/Scripts/python.exe" -r requirements.txt && windows_python || true
+  elif command -v uv >/dev/null; then uv venv -q --clear --python 3.11 "$VENV"; uv pip install -q --python "$VENV/bin/python" -r requirements.txt
   else
     PY=""; for c in python3.12 python3.11 python3.10; do command -v $c >/dev/null && PY=$c && break; done
     if [ -n "$PY" ]; then "$PY" -m venv --clear "$VENV" && "$VENV/bin/python" -m pip install -q -U pip && "$VENV/bin/python" -m pip install -q -r requirements.txt
@@ -87,15 +109,33 @@ if ! "$VENV/bin/python" -c "import cv2, mediapipe, faster_whisper, scipy, fontTo
   fi
   "$VENV/bin/python" -c "import cv2, mediapipe, faster_whisper" 2>/dev/null || { echo "the Python setup did not finish: see the messages above, then run this again"; MISSING=1; }
 fi
-if [ "$OS" = Linux ] && [ -x "$VENV/bin/python" ]; then
+if [ "$OS" != Darwin ] && [ -x "$VENV/bin/python" ]; then
   echo "getting the cutout and voice models (230 MB, once)"
   "$VENV/bin/python" "$DEST/reels-shared/linux/models.py" >/dev/null || { echo "the models did not download. Run this again, or they are fetched when a style first needs them."; MISSING=1; }
 fi
 if [ -z "${NODE_BAD:-}" ] && command -v npx >/dev/null; then echo "installing the HyperFrames skills (the renderer the styles use)"; npx --yes hyperframes@0.10.41 skills || { echo "HyperFrames skills did not install. Run:  npx hyperframes@0.10.41 skills"; MISSING=1; }
-  if [ "$OS" = Linux ]; then npx --yes hyperframes@0.10.41 browser ensure >/dev/null 2>&1 && "$DEST/reels-shared/tools/chrome" --version >/dev/null 2>&1 || { echo "Chrome for the renderer does not start. See:  npx hyperframes@0.10.41 doctor"; MISSING=1; }; fi
+  if [ "$OS" != Darwin ]; then npx --yes hyperframes@0.10.41 browser ensure >/dev/null 2>&1 && "$DEST/reels-shared/tools/chrome" --version >/dev/null 2>&1 || { echo "Chrome for the renderer does not start. See:  npx hyperframes@0.10.41 doctor"; MISSING=1; }; fi
+fi
+
+if [ "$OS" = Windows ]; then
+  # Claude Code on Windows prefers PowerShell, and these skills are written for bash. This starts it with Git Bash and the
+  # right paths, for this window only: no setting of yours is changed.
+  START="$WORK/Start Claude Code.cmd"
+  sed 's/$/\r/' > "$START" <<'CMD'
+@echo off
+rem Starts Claude Code for the reels-edit skills. Written by install.sh.
+set "PATH=%USERPROFILE%\.cache\reels-edit\win;%USERPROFILE%\.local\bin;%PATH%;%ProgramFiles%\Tesseract-OCR"
+set "PYTHONUTF8=1"
+set "npm_config_cache=%USERPROFILE%\.npm"
+set "CLAUDE_CODE_USE_POWERSHELL_TOOL=0"
+cd /d "%~dp0"
+call claude --append-system-prompt "Run the reels-edit skills with the Bash tool (Git Bash). Put double quotes around variables that hold paths, such as \"$PY\" and \"$S/tools/x.py\": the user folder can have a space in its name. Give paths to tools as C:/Users/... with forward slashes." %*
+if errorlevel 1 pause
+CMD
 fi
 
 echo; if [ "$MISSING" = 0 ]; then echo "Ready. Start Claude Code and say, for example:"; else echo "Install what is listed as missing above, then run this again. After that, start Claude Code and say, for example:"; fi
-CLIP="~/Movies/clip.mp4"; grep -qi microsoft /proc/version 2>/dev/null && CLIP="/mnt/c/Users/YOU/Videos/clip.mp4"
+CLIP="~/Movies/clip.mp4"; [ "$OS" = Windows ] && CLIP="C:/Users/YOU/Videos/clip.mp4"; grep -qi microsoft /proc/version 2>/dev/null && CLIP="/mnt/c/Users/YOU/Videos/clip.mp4"
 echo "  \"Edit $CLIP in the giant-text-behind-head style\""
 echo "Projects go in $WORK."
+if [ "$OS" = Windows ]; then echo "Always start Claude Code with this file (double-click it): $(cygpath -w "$START")"; fi

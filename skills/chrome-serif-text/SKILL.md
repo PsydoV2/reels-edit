@@ -11,7 +11,7 @@ file, `plan.json`; the tools build the page, the cutout and the sound. The look 
 
 ## Needs
 
-- macOS with Xcode's command line tools, or Linux / WSL (`swiftc`, for the Apple Vision mattes), `ffmpeg`, Node (`npx hyperframes`, 0.10.41
+- macOS with Xcode's command line tools, or Linux / WSL / Windows (`swiftc`, for the Apple Vision mattes), `ffmpeg`, Node (`npx hyperframes`, 0.10.41
   was used) and the Python made by this repo's `install.sh`.
 - **A 16:9 clip that is already cut**, 10 to 30 s, no word clipped. Raw footage: cut it first with `long-video-to-reels`.
 - **Wall above the head.** The words live there. A plain or dark wall with some light on it is best.
