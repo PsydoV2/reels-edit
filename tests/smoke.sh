@@ -1,6 +1,6 @@
 #!/bin/bash
 # smoke.sh <part>: runs the installed skills on a made-up clip. Run install.sh first. GitHub runs it on Linux and Windows.
-#   parts: engine  looks  cards  glass  speaker  board  podcast  faceless  youtube  long
+#   parts: engine  looks  cards  glass  speaker  board  stage  podcast  faceless  youtube  long
 # Keeps going after a failure and lists what failed at the end. Results: $REELS_HOME, logs: $REELS_HOME/_smoke
 cd "$(dirname "$0")"; T=$PWD; K=~/.claude/skills; PY=~/.cache/reels-edit/venv/bin/python; B=${REELS_HOME:-$HOME/reels}; L=$B/_smoke; mkdir -p "$L"; FAILED=""
 case "$(uname)" in MINGW*|MSYS*) export PATH="$HOME/.cache/reels-edit/win:$PATH:/c/Program Files/Tesseract-OCR" PYTHONUTF8=1 npm_config_cache="$(cygpath -m ~/.npm)"; WIN=1;; *) WIN=0;; esac
@@ -71,6 +71,11 @@ board() {
   t backdrop-new "$R" new backdrop "$L/talk.mp4"; t backdrop-listen "$R" listen backdrop; t backdrop-plan "$PY" "$T/plan.py" backdrop "$B/backdrop/film.json" "$L/words.json"; t backdrop-cut "$R" cut backdrop; t backdrop-matte "$R" matte backdrop; t backdrop-build "$R" build backdrop; t backdrop-snap "$R" snap backdrop 1,2
   R=$K/numbered-list-overlay/tools/list; t list-new "$R" new list "$L/tall.mp4"; t list-listen "$R" listen list; t list-plan "$PY" "$T/plan.py" list "$B/list/reel.json" "$L/words.json"; t list-cut "$R" cut list; t list-plan2 "$PY" "$T/plan.py" cards "$B/list/reel.json" "$L/words.json"; t list-cards "$R" cards list; t list-look "$R" look list; t list-render "$R" render list
   R=$K/split-screen-whiteboard/tools/board; t board-new "$R" new board "$L/tall.mp4"; t board-listen "$R" listen board; t board-plan "$PY" "$T/plan.py" board "$B/board/reel.json" "$L/words.json"; t board-cut "$R" cut board; t board-build "$R" build board; t board-sheet "$R" sheet board
+}
+stage() {
+  local R=$K/black-stage-pop-out/tools/stage
+  t stage-new "$R" new stage "$L/talk.mp4"; t stage-listen "$R" listen stage; t stage-plan "$PY" "$T/plan.py" stage "$B/stage/reel.json" "$L/words.json"; t stage-cut "$R" cut stage; t stage-matte "$R" matte stage
+  t stage-build "$R" build stage; t stage-check "$R" check stage; t stage-snap "$R" snap stage A 1,3; t stage-sheet "$R" sheet stage; t stage-render "$R" render stage; t stage-verify "$R" verify stage; t stage-file has "$B/stage/renders/A.mp4"
 }
 podcast() {
   cd "$K"/podcast-clip-styles; t podcast-doctor python3 clip.py doctor; t podcast-new python3 clip.py new pod --src "$L/talk.mp4" --from 0 --to 6 --aspect 9:16; t podcast-snap python3 clip.py snap pod --at 1,2; t podcast-draft python3 clip.py render pod --draft

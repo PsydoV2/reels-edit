@@ -1,0 +1,64 @@
+@font-face{font-family:Grot;src:url(assets/fonts/InterTight-Variable.ttf);font-weight:100 900}
+@font-face{font-family:Lockit;src:local("Didot Italic"),local("Didot-Italic"),url(assets/fonts/Fraunces-Italic.woff2);font-style:italic}
+:root{--bg:#040404;--clay:#d97757;--panel:#30302e;--line:#4a4945;--good:#2fd64a;--bad:#e0263a}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);font-family:Grot;color:#fff;-webkit-font-smoothing:antialiased}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--bg)}
+.abs{position:absolute}
+/* near-black plaster (tools/texture.py) that drifts very slowly, and a grid of dots over it */
+#tex{position:absolute;left:-60px;top:-60px;width:1200px;height:2040px;background:url(assets/tex/stage.jpg) 0 0/1200px 2040px}
+#dots{position:absolute;inset:0;background-image:radial-gradient(circle at 50% 50%,rgba(255,255,255,.17) 0 1.6px,transparent 2.4px);background-size:42px 42px}
+#stage{isolation:isolate;position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden}
+.scene{position:absolute;inset:0;opacity:0}
+.world{position:absolute;inset:0;transform-origin:540px 820px}
+/* graphics are written on y 440-1240 and shown a little smaller, so they clear the caption above the taller window */
+.fit{position:absolute;inset:0;transform:scale(.89);transform-origin:540px 425px}
+/* the speaker: one plate, seen through a rounded window or filling the frame. stage.js sets every number here from the time */
+#win,#pop{position:absolute;inset:0}
+#win{clip-path:inset(1328px 71px 0 71px round 42px 42px 0 0)}
+.plate{position:absolute;left:0;top:0;width:2352px;height:2040px;transform-origin:0 0}
+.plate video{position:absolute;left:0;top:0}
+#me{width:2352px;height:2040px}#cut{width:2352px;height:1200px}
+#caps{position:absolute;left:0;top:0;width:1080px;height:80px}
+.cap{position:absolute;left:0;width:1080px;top:0;height:80px;line-height:80px;text-align:center;font-weight:720;font-size:58px;letter-spacing:-.045em;opacity:0;white-space:nowrap;text-shadow:0 2px 14px rgba(0,0,0,.55)}
+/* the lockup: heavy grotesk, one light condensed italic, a line under it or a bar behind it */
+.lock{position:absolute;font-weight:720;letter-spacing:-.038em;line-height:.9;text-align:center;white-space:nowrap;font-size:66px}
+.lock .ln{position:relative;display:block;width:max-content;margin:0 auto;padding:0 .17em}
+.lock .ln>span.t{position:relative;z-index:2}
+.lock .c{display:inline-block;white-space:pre}
+.lock i{display:inline-block;font-family:Lockit,serif;font-style:italic;font-weight:400;font-size:1.08em;letter-spacing:-.02em;transform:scaleX(.76);transform-origin:0 50%;line-height:.8}
+.lock .under .m{position:absolute;left:0;right:0;bottom:-.075em;height:.075em;background:var(--acc);box-shadow:0 0 22px 3px color-mix(in srgb,var(--acc) 70%,transparent),0 10px 50px 6px color-mix(in srgb,var(--acc) 34%,transparent);transform-origin:0 50%;z-index:1}
+.lock .bar .m{position:absolute;left:0;right:0;top:-.02em;bottom:-.06em;background:var(--bar);transform-origin:0 50%;z-index:1}
+.lock .bar{margin-top:.1em}
+.title{left:0;width:1080px;top:266px}
+.lab{font-size:46px}
+/* parts */
+.glow{filter:drop-shadow(0 0 26px rgba(217,119,87,.42))}
+.tile{position:absolute;border-radius:24%;display:flex;align-items:center;justify-content:center;border:3px solid rgba(255,255,255,.92)}
+.tile.dark{background:#161616;border-color:rgba(255,255,255,.55)}
+.name{position:absolute;width:300px;text-align:center;font-weight:680;font-size:34px;letter-spacing:-.035em}
+.box{position:absolute;border:3px solid rgba(255,255,255,.88);border-radius:22px;background:#0c0c0c;box-shadow:0 0 60px rgba(255,255,255,.15),inset 0 0 0 16px #171717}
+.card{position:absolute;border-radius:12px;overflow:hidden;border:2.5px solid rgba(255,255,255,.7);background:#111}
+.card img,.card video{display:block;width:100%;height:100%;object-fit:cover}
+.tint{position:absolute;inset:0;mix-blend-mode:multiply;opacity:0}
+.tint.g{background:var(--good)}.tint.b{background:var(--bad)}
+.phone{position:absolute;border-radius:62px;background:#0a0a0a;border:3px solid #6d6d6d;box-shadow:inset 0 0 0 5px #000,inset 0 0 0 8px #3a3a3a,0 0 70px rgba(255,255,255,.09)}
+.phone .scr{position:absolute;inset:15px;border-radius:48px;overflow:hidden;background:#000}
+.phone .scr img,.phone .scr video{display:block;width:100%;height:100%;object-fit:cover}
+.phone .isl{position:absolute;left:50%;top:30px;width:104px;height:30px;margin-left:-52px;border-radius:15px;background:#000;z-index:3}
+.num{position:absolute;display:flex;align-items:center;gap:18px;font-weight:740;letter-spacing:-.04em;white-space:nowrap}
+.num .m{position:absolute;inset:0;background:var(--bar);transform-origin:0 50%}
+.num>*{position:relative}
+.word{position:absolute;display:flex;align-items:center;gap:22px;font-family:Grot;font-weight:500;letter-spacing:-.03em;color:#f5f4ee}
+.comp{position:absolute;background:var(--panel);border-radius:34px;border:2px solid #45443f;font-family:Grot;color:#f5f4ee}
+.comp .in{position:absolute;left:40px;font-size:38px;letter-spacing:-.01em;white-space:nowrap}
+.comp .model{position:absolute;right:118px;bottom:36px;font-size:30px;color:#c9c7bd}
+.comp .send{position:absolute;right:28px;bottom:24px;width:62px;height:62px;border-radius:16px;background:var(--clay);display:flex;align-items:center;justify-content:center}
+.comp .plus{position:absolute;left:36px;bottom:26px;font-size:52px;line-height:52px;font-weight:300;color:#c9c7bd}
+.pill{position:absolute;height:62px;padding:0 24px;border-radius:18px;background:#262624;border:2px solid #3b3a36;display:flex;align-items:center;gap:14px;font-family:Grot;font-size:29px;color:#d9d7cd;white-space:nowrap}
+.att{position:absolute;border-radius:18px;overflow:hidden;border:2px solid #66655f;background:#1f1f1d}
+.att img{display:block;width:100%;height:100%;object-fit:cover}
+.wire{fill:none;stroke:#6a6a6a;stroke-width:7;stroke-linecap:round}
+.hot{fill:none;stroke:var(--acc);stroke-width:7;stroke-linecap:round;filter:drop-shadow(0 0 10px var(--acc))}
+.hub{position:absolute;width:62px;height:62px;border-radius:50%;background:var(--bar);display:flex;align-items:center;justify-content:center;box-shadow:0 0 34px color-mix(in srgb,var(--acc) 60%,transparent)}
+.doc{position:absolute;background:#fff;color:#1b1b1b;border-radius:16px;overflow:hidden;font-family:Grot}

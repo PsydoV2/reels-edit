@@ -1,6 +1,6 @@
 # Reels Edit
 
-31 video editing styles for [Claude Code](https://claude.com/claude-code). Each one is a skill: you give Claude your footage or an idea, name a style, and it plans, builds and renders the edit in code. No editing app.
+32 video editing styles for [Claude Code](https://claude.com/claude-code). Each one is a skill: you give Claude your footage or an idea, name a style, and it plans, builds and renders the edit in code. No editing app.
 
 There are styles for talking to camera, podcast clips, faceless explainers and long YouTube videos.
 
@@ -15,7 +15,7 @@ Pick the way that fits your computer:
 | Windows 10 or 11 | [Windows with WSL](#windows-with-wsl) | A small Ubuntu Linux inside Windows. More to set up, and closest to how the skills were written |
 | Linux | [Linux](#linux) | Ubuntu 24.04 or newer |
 
-All 31 styles install on each of them. On Windows, start with the native way. If a style gives you trouble there, WSL is the second option, and the two can sit side by side: each has its own folders.
+All 32 styles install on each of them. On Windows, start with the native way. If a style gives you trouble there, WSL is the second option, and the two can sit side by side: each has its own folders.
 
 ### Mac
 
@@ -256,6 +256,7 @@ Claude will transcribe the clip, plan the scenes from what you say, build them, 
 | Skill | What it looks like |
 |---|---|
 | `split-screen-whiteboard` | You on the bottom half, a paper whiteboard on top that draws what you say |
+| `black-stage-pop-out` | Graphics on a textured black stage, you in a window below with your head breaking out of the top |
 | `numbered-list-overlay` | A numbered list builds above your head, one example card per item |
 | `gradient-backdrop-explainer` | You cut out on a dark gradient, with simple diagrams and words behind you |
 | `giant-text-behind-head` | One huge headline behind your head, twice, solid and outlined |

@@ -1,0 +1,21 @@
+{
+ "d1": [["Our bakery", 2], ["made this", 2], ["and our", 2], ["last", 1], ["60 shorts,", 2], ["and this", 2], ["one sold", 2], ["240", 1], ["loaves.", 1]],
+ "d2": [["This is", 2], ["the video", 2], ["making", 1], ["system", 1], ["that most", 2], ["apps lock", 2], ["behind a", 2], ["monthly plan.", 2]],
+ "setup": [["So here's", 2], ["the whole", 2], ["setup.", 1]],
+ "s1": [["Step one,", 2], ["get set up", 3], ["with", 1], ["Claude Code.", 2]],
+ "files": [["It runs", 2], ["in a folder", 3], ["you pick,", 2], ["so it can", 3], ["read the", 2], ["recipes", 1], ["inside it.", 2]],
+ "s2": [["Step two,", 2], ["then add", 2], ["these", 1], ["three", 1], ["free tools.", 2]],
+ "whisper": [["Whisper", 1], ["types out", 2], ["each word", 2], ["you say.", 2]],
+ "ffmpeg": [["FFmpeg", 1], ["trims the", 2], ["long pauses.", 2]],
+ "hyper": [["HyperFrames", 1], ["can animate", 2], ["your titles.", 2]],
+ "s3": [["Step three,", 2], ["show it", 2], ["a style", 2], ["you like.", 2]],
+ "send": [["Share a link", 3], ["to one", 2], ["cooking short,", 2], ["and a video", 3], ["you like", 2], ["too.", 1]],
+ "study": [["Claude will", 2], ["note", 1], ["the pace,", 2], ["the captions,", 2], ["the layout.", 2]],
+ "s4": [["Step four,", 2], ["start filming.", 2]],
+ "mess": [["You can", 2], ["stumble", 1], ["and start", 2], ["again,", 1], ["and it", 2], ["will keep", 2], ["only the", 2], ["good take.", 2]],
+ "s5": [["Step five,", 2], ["then drop", 2], ["the new clip", 3], ["into", 1], ["Claude Code.", 2]],
+ "scene": [["Then it", 2], ["draws", 1], ["the picture", 2], ["for what", 2], ["you are", 2], ["saying", 1], ["right when", 2], ["you say it.", 3]],
+ "watch": [["Play back", 2], ["the first", 2], ["draft,", 1], ["then tell it", 3], ["what to", 2], ["change.", 1]],
+ "final": [["And", 1], ["nothing's", 1], ["shared", 1], ["until we", 2], ["say so.", 2]],
+ "cta": [["Comment", 1], ["the word", 2], ["LOAF", 1], ["and we'll", 2], ["send you", 2], ["the recipe", 2], ["card so", 2], ["you can", 2], ["try it", 2], ["in your", 2], ["own kitchen.", 2]]
+}

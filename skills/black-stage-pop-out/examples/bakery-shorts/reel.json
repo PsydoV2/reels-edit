@@ -1,0 +1,32 @@
+{
+ "title": "Bakery shorts",
+ "clips": {"talk-1": "~/footage/talk-1.mov", "talk-2": "~/footage/talk-2.mov"},
+ "names_said": "Claude Code, Whisper, FFmpeg, HyperFrames.",
+ "takes": {
+  "d1": ["talk-2", 2.0, 8.59],
+  "d2": ["talk-2", 10.19, 14.38],
+  "setup": ["talk-1", 13.05, 14.43],
+  "s1": ["talk-1", 29.86, 32.2],
+  "files": ["talk-1", 33.8, 36.88],
+  "s2": ["talk-1", 38.48, 40.79],
+  "whisper": ["talk-1", 42.39, 44.43],
+  "ffmpeg": ["talk-1", 46.03, 48.15],
+  "hyper": ["talk-1", 49.75, 52.02],
+  "s3": ["talk-1", 53.62, 56.05],
+  "send": ["talk-1", 57.65, 60.48],
+  "study": ["talk-1", 62.08, 65.55],
+  "s4": ["talk-1", 67.15, 68.58],
+  "mess": ["talk-1", 70.18, 73.94],
+  "s5": ["talk-1", 75.54, 78.29],
+  "scene": ["talk-1", 79.89, 83.21],
+  "watch": ["talk-1", 84.81, 87.65],
+  "final": ["talk-1", 89.25, 91.79],
+  "cta": ["talk-1", 93.39, 97.43]
+ },
+ "body": ["s1", "files", "s2", "whisper", "ffmpeg", "hyper", "s3", "send", "study", "s4", "mess", "s5", "scene", "watch", "final", "cta"],
+ "versions": {"A": ["d1", "d2", "setup"]},
+ "names": {"A": "Bakery shorts"},
+ "head": {"final": 0.38},
+ "speed": 1.08,
+ "close_ups": [["d2", -0.2, "s1", -0.25], ["s4", -0.2, "mess", 1.42], ["final", -0.2, "cta", -0.25]]
+}
