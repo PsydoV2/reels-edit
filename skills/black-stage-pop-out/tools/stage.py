@@ -500,7 +500,7 @@ def verify(vs):
     for v, n, I, pk, black, diff, strip in R:
         print(f"{v}: {n * F:.1f} s, {n} frames (want {round(P[v]['dur'] / F)}), {I} LUFS, peak {pk} dBFS, black frames {black}"); [print("   word check:", d) for d in diff]; S += strip
         if not diff: print("   every word heard, first to last")
-    tile(S, "qa/final_strips.jpg", 18, 118)
+    if S: tile(S, "qa/final_strips.jpg", 18, 118)               # none without close-ups
 
 
 def deliver(folder):
