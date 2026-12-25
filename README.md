@@ -1,6 +1,6 @@
 # Reels Edit
 
-31 video editing styles for [Claude Code](https://claude.com/claude-code). Each one is a skill: you give Claude your footage or an idea, name a style, and it plans, builds and renders the edit in code. No editing app.
+32 video editing styles for [Claude Code](https://claude.com/claude-code). Each one is a skill: you give Claude your footage or an idea, name a style, and it plans, builds and renders the edit in code. No editing app.
 
 There are styles for talking to camera, podcast clips, faceless explainers and long YouTube videos.
 
@@ -59,6 +59,7 @@ Claude will transcribe the clip, plan the scenes from what you say, build them, 
 | Skill | What it looks like |
 |---|---|
 | `split-screen-whiteboard` | You on the bottom half, a paper whiteboard on top that draws what you say |
+| `black-stage-pop-out` | Graphics on a textured black stage, you in a window below with your head breaking out of the top |
 | `numbered-list-overlay` | A numbered list builds above your head, one example card per item |
 | `gradient-backdrop-explainer` | You cut out on a dark gradient, with simple diagrams and words behind you |
 | `giant-text-behind-head` | One huge headline behind your head, twice, solid and outlined |

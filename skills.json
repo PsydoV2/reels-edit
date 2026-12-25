@@ -7,6 +7,10 @@
       "group": "On camera (vertical)",
       "needs": []
     },
+    "black-stage-pop-out": {
+      "group": "On camera (vertical)",
+      "needs": []
+    },
     "numbered-list-overlay": {
       "group": "On camera (vertical)",
       "needs": []
